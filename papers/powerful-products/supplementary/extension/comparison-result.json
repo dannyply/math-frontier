@@ -1,0 +1,24 @@
+{
+  "changed_minimum_width_to_two": "mismatch",
+  "comparator_sha256": "01df717056c9efc5107c42a8cf36d5f17a89b1e7c3dd780990b6dc13769bb2ba",
+  "comparison": {
+    "axiom_audit": true,
+    "builtin_kernel_replay": false,
+    "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+    "declarations": 48273,
+    "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+    "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_version": "4.33.1",
+    "proof_accepted": false,
+    "schema": "jocelyn.comparator-diagnostics.v1",
+    "statement_comparison": true,
+    "theorem_name": "E137Cert.all_widths"
+  },
+  "control_export_sha256": "5eb47ff8f7f20a193a05d0fabff0f609b5bee389c0b2b4d1731d4fdaead3e810",
+  "exporter_sha256": "f6d3227aea5b3d57dab1923db15d99c1d81853f7a6a1c9f58fd6f38ab9571384",
+  "proof_export_sha256": "822bd94674ad762182a0818d3050b39072baebb482efc4f87b7ee2d391e48809",
+  "reference_export_sha256": "ab4fb98c8253fa41a9cb373961a56052763e92b3ec0582d09bae30cc6005664a",
+  "reference_sha256": "fb68d45f3b51a30a8e75b7441222dc8769c0388a27eced07eeaa00e4146396ca",
+  "scope": "Statement of all_widths only. Shared premise definitions. No verification of the premises.",
+  "target": "E137Cert.all_widths"
+}

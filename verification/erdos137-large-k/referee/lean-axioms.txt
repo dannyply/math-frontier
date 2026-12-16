@@ -1,0 +1,12 @@
+'JocelynWorkspace.Erdos137.LargeWidth.ES75.SubcubicAllKRootReduction.es75_subcubic_all_k' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JocelynWorkspace.Erdos137.LargeWidth.ES75.SubcubicBelow507.es75_l2_even_large_prime_impossible_small_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JocelynWorkspace.Erdos137.LargeWidth.ES75.L2EvenLargePrimeImpossibleBand.es75_l2_even_large_prime_impossible_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JocelynWorkspace.Erdos137.LargeWidth.ES75.SubcubicAllKRootReduction.es75_l2_even_large_prime_impossible_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

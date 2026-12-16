@@ -1,0 +1,8 @@
+12 rows with 746 centre entries. All height and b cutoffs passed.
+6 900 {'full': 324, 'blocks': 64, 'step': 64, 'old': 32} 0
+7 900 {'full': 468, 'blocks': 112, 'step': 100, 'old': 44} 0
+8 44100 {'full': 7956, 'blocks': 2272, 'step': 2008, 'old': 872} 0
+9 44100 {'full': 14364, 'blocks': 1224, 'step': 1008, 'fresh': 528, 'mapped': 670, 'prior pair': 176, 'scaled exclusion': 210} 576
+10 44100 {'full': 22500, 'blocks': 3592, 'step': 3004, 'fresh': 1488, 'mapped': 1960, 'prior pair': 486, 'scaled exclusion': 530} 746
+Distinct eligible entries encountered: 746
+Rejected a missing family, two lowered b cutoffs and a lowered height.

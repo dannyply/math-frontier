@@ -65,6 +65,20 @@ A13 also directly uses the powerful-product width-three estimate: for a square
 This is a precise example of one proved counting result supplying a component
 of another proof.
 
+## Erdős Problem #137
+
+The [Erdős Problem #137 preprint](papers/powerful-products/main.pdf) returns
+to the same product. Even a very good counting estimate can allow one
+exception. The preprint uses a separate arithmetic result from Jocelyn to
+bound the largest term of any such exception from below. For $k\ge1050$
+the spectral estimate places the largest term strictly below that bound.
+
+For widths 11–28, §8 retains information about primes occurring to odd
+exponents. This bounds the product of two squarefree kernels and makes a
+continued-fraction search possible. The [evidence by width](verification/erdos137-small-widths/README.md)
+explains where the arithmetic inputs, external estimates and computations
+enter this conditional argument. The all-width result remains a candidate.
+
 ## What this evidence establishes
 
 The scientific advance is a broader set of statements and reusable proof

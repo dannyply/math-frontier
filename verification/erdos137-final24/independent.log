@@ -1,0 +1,4 @@
+D, shifts, G, primes 10 [1, 2, 5, 8, 9] 9972987 [2, 3, 5]
+verified p, period 2 256
+verified p, period 3 81
+verified p, period 5 125

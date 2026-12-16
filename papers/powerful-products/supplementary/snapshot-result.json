@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "scope": "The 17 base modules and data readers only. The original Lean sources and both input manifests match replay-summary.json. No search rerun, coverage proof, kernel replay or statement comparison is implied by this check.",
+  "base_replay": "bash papers/powerful-products/supplementary/replay.sh",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": [
+    "Branches",
+    "Consequences",
+    "Cutoffs",
+    "Descent",
+    "Endpoints",
+    "Four",
+    "Lucas",
+    "Manifest",
+    "MorePrimes",
+    "Partition",
+    "Primes",
+    "Sectors",
+    "Soundness",
+    "Stopping",
+    "Tail",
+    "ThreeFactor",
+    "Traversal"
+  ],
+  "axiom_reports": 41,
+  "missing_residue": "rejected",
+  "data_check": "python3 -B papers/powerful-products/supplementary/check_snapshot.py",
+  "data_check_output": [
+    "29 distinct inputs. Six Lean files and both manifests match the original replay.",
+    "Production filters and short-interval bounds match the supplied Lean tables.",
+    "Rejected changed input: verification/erdos137-gap-closure/cert3.json",
+    "Rejected changed input: verification/erdos137-final24/bindings.json",
+    "Rejected changed input: verification/erdos137-final24/configs.json"
+  ],
+  "inputs_matching_original_revision": 29,
+  "original_revision": "9ba15198e54020f37c5676353e9cb657402da4a4",
+  "sha256": {
+    "replay-summary.json": "3c1cbadab2e1aa23910d36dee4a876453259a28ffc08d098fa53e2336e72d272",
+    "replay.sh": "82234fc469dbf0fce872ced5efa560128ed1d250ad5478f7530b5c72e6e4bde5",
+    "emit.py": "f84e6f31b28f95a67ae5e9c6f97ef4fad6a456ad068f2c7814be31c4ce26d385",
+    "partitions.py": "e76a707981acf3367dbd9befc256078eec3f6690827194d22048774c08e70bc3",
+    "extension/filters.py": "61661ec308bd40487d440c80898b7cb3b19ebb0671c7185dbda3fd492043034d",
+    "check_snapshot.py": "a533429142795032243962ba91a1d6a9c675f91b94533f1a47b941058e3204a6",
+    "witnesses.sha256": "d7a8325644b4be69a7458467aa4cf8f83559d2c7e8ad245a5d0c458dded06809",
+    "partitions.sha256": "a06368ec7d3e6d04c4a7e1d36e2fcaffa508a48125e40c5eed63d57ddc167844"
+  }
+}

@@ -1,0 +1,453 @@
+{
+ "verdicts_sha": "d2136c105939adf729295d5a0fa6766f7189ed9e90ecc5e6c64b3f7130830e3f",
+ "pairs": [
+  {
+   "slot": 0,
+   "path": "lattice/AfterTails.lean",
+   "english": "The square of the prime does not divide the product of integers from n+1 through n+k inclusive.",
+   "lean": "¬ p^2 ∣ ∏ r ∈ Finset.Ico n (n+k), r",
+   "edit": "lean",
+   "before": "Ioc",
+   "after": "Ico",
+   "reason": "The changed interval includes n and omits n+k.",
+   "id": "Q01",
+   "review": {
+    "verdict": "mismatch",
+    "why": "Ico n (n+k) starts at n and ends before n+k. The English shifts each factor forward by one."
+   },
+   "correct": true
+  },
+  {
+   "slot": 9,
+   "path": "lattice/AfterTails.lean",
+   "english": "The length lies between 33 and 359 inclusive and M is at least the cube of k.",
+   "lean": "33 ≤ k → k ≤ 359 → k^3 ≤ a+k-1",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q02",
+   "review": {
+    "verdict": "match",
+    "why": "As successive guards, the two length bounds include 33 and 359, and k³ ≤ M includes equality. A complete standalone implication would be a different reading."
+   },
+   "correct": true
+  },
+  {
+   "slot": 4,
+   "path": "lattice/Late.lean",
+   "english": "The residue class of b modulo 210 is retained.",
+   "lean": "b%105 ∈ f.keep",
+   "edit": "lean",
+   "before": "210",
+   "after": "105",
+   "reason": "This drops the parity component.",
+   "id": "Q03",
+   "review": {
+    "verdict": "mismatch",
+    "why": "Lean tests the remainder modulo 105. English specifies 210."
+   },
+   "correct": true
+  },
+  {
+   "slot": 6,
+   "path": "extension/Pairs.lean",
+   "english": "The square of the common divisor gcd(u,v) is at most the distance limit r.",
+   "lean": "(u.gcd v)^3 ≤ r",
+   "edit": "lean",
+   "before": "^2",
+   "after": "^3",
+   "reason": "Cubes would omit eligible multipliers.",
+   "id": "Q04",
+   "review": {
+    "verdict": "mismatch",
+    "why": "Lean cubes the gcd. English squares it."
+   },
+   "correct": true
+  },
+  {
+   "slot": 11,
+   "path": "extension/Bands.lean",
+   "english": "The natural logarithm of M is bounded above by the row numerator divided by a million.",
+   "lean": "Real.log (a+k-1 : ℕ) ≤ (b.num:ℝ)/10^6",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q05",
+   "review": {
+    "verdict": "match",
+    "why": "Real.log is the natural logarithm, the argument is M, and the inclusive upper bound is the numerator divided by 10⁶."
+   },
+   "correct": true
+  },
+  {
+   "slot": 12,
+   "path": "extension/CubeBands.lean",
+   "english": "Left and right must both succeed with radius floor((l−1)/2) at the same prime multiple.",
+   "lean": "Left u ((l-1)/2) (p^3*j) ∧ Right u ((l-1)/2) (p^3*j)",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q06",
+   "review": {
+    "verdict": "match",
+    "why": "Both tests use the same u, natural-number radius and centre p³j. I take the prime multiple to mean that indicated centre."
+   },
+   "correct": true
+  },
+  {
+   "slot": 13,
+   "path": "bridges/Average.lean",
+   "english": "For each index starting at zero and up to and including k−1950.",
+   "lean": "∀ i < k-1950",
+   "edit": "math",
+   "before": "strictly below",
+   "after": "up to and including",
+   "reason": "There are only k−1950 centres.",
+   "id": "Q07",
+   "review": {
+    "verdict": "mismatch",
+    "why": "The strict upper bound omits k−1950. English includes it."
+   },
+   "correct": true
+  },
+  {
+   "slot": 3,
+   "path": "extension/Short.lean",
+   "english": "Either this centre is on the earlier list or the centre alone has a simple prime.",
+   "lean": "N ∈ ThreeFactor ∨ Hit 0 (block a k)",
+   "edit": "math",
+   "before": "the whole interval product",
+   "after": "the centre alone",
+   "reason": "The whole block is tested.",
+   "id": "Q08",
+   "review": {
+    "verdict": "mismatch",
+    "why": "The second disjunct tests the block. English tests only the centre."
+   },
+   "correct": true
+  },
+  {
+   "slot": 12,
+   "path": "extension/CubeBands.lean",
+   "english": "Multipliers run from one through floor(cap/p³), including the upper limit.",
+   "lean": "1 ≤ j → j < cap / p^3",
+   "edit": "lean",
+   "before": "j ≤ cap",
+   "after": "j < cap",
+   "reason": "This drops the last multiplier.",
+   "id": "Q09",
+   "review": {
+    "verdict": "mismatch",
+    "why": "The strict upper guard excludes the integer quotient floor(cap/p³)."
+   },
+   "correct": true
+  },
+  {
+   "slot": 8,
+   "path": "extension/Pairs.lean",
+   "english": "The two consecutive guards demand distance at most r and largest term strictly below the cap.",
+   "lean": "y-x ≤ r → a+k-1 ≤ cap",
+   "edit": "lean",
+   "before": "a+k-1 <",
+   "after": "a+k-1 ≤",
+   "reason": "Equality now allowed at cap.",
+   "id": "Q10",
+   "review": {
+    "verdict": "mismatch",
+    "why": "The distance guard agrees, but Lean permits M equal to the cap."
+   },
+   "correct": true
+  },
+  {
+   "slot": 13,
+   "path": "bridges/Average.lean",
+   "english": "13,307,938 times log M is at most 32,000,000 plus the total bill for that shift.",
+   "lean": "13307938 * Real.log (a+k-1 : ℕ) ≤ 32000000 + bill a k i lines",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q11",
+   "review": {
+    "verdict": "match",
+    "why": "The coefficient, logarithm argument, inclusive comparison, constant and shift-dependent bill all agree."
+   },
+   "correct": true
+  },
+  {
+   "slot": 5,
+   "path": "lattice/AfterTails.lean",
+   "english": "The pair test uses distance at most eight, inclusive budget 65,000,000, and strict cap 2^208.",
+   "lean": "HasPair a k 8 64999999 (2^208)",
+   "edit": "math",
+   "before": "64,999,999",
+   "after": "65,000,000",
+   "reason": "This is the search budget, one above the hypothesis.",
+   "id": "Q12",
+   "review": {
+    "verdict": "mismatch",
+    "why": "The inclusive Lean budget is 64,999,999, one below the English budget."
+   },
+   "correct": true
+  },
+  {
+   "slot": 1,
+   "path": "lattice/Early.lean",
+   "english": "An odd cofactor is required when d is eight.",
+   "lean": "(d=8 → Odd M)",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q13",
+   "review": {
+    "verdict": "match",
+    "why": "Both require oddness when d = 8, reading cofactor as the M tested here. Ambiguous because the fragment gives no cofactor identity. If cofactor means M/d, the verdict flips."
+   },
+   "correct": true
+  },
+  {
+   "slot": 2,
+   "path": "extension/Short.lean",
+   "english": "For d one or two both scaled neighbours must lie in the interval [a,a+k).",
+   "lean": "(d=1 ∨ d=2) ∧ a+d ≤ d*N ∧ d*N+d ≤ a+k",
+   "edit": "lean",
+   "before": "d*N+d <",
+   "after": "d*N+d ≤",
+   "reason": "Right endpoint is excluded.",
+   "id": "Q14",
+   "review": {
+    "verdict": "mismatch",
+    "why": "Lean allows the upper neighbour dN+d to equal a+k, outside the half-open interval."
+   },
+   "correct": true
+  },
+  {
+   "slot": 4,
+   "path": "lattice/Late.lean",
+   "english": "The lower bound on h is seventeen and b is at most 3,282,021.",
+   "lean": "(17 ≤ h ∧ b ≤ 3282021)",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q15",
+   "review": {
+    "verdict": "match",
+    "why": "Both give h ≥ 17 and b ≤ 3,282,021."
+   },
+   "correct": true
+  },
+  {
+   "slot": 2,
+   "path": "extension/Short.lean",
+   "english": "All lengths from three through k−1 must already be excluded.",
+   "lean": "(∀ j, 3 ≤ j → j < k → Closed j)",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q16",
+   "review": {
+    "verdict": "match",
+    "why": "The guarded j range is exactly 3 ≤ j < k, with Closed required at each such length."
+   },
+   "correct": true
+  },
+  {
+   "slot": 9,
+   "path": "extension/Assembly.lean",
+   "english": "For lengths 40 to 48, the cutoff in this branch is eleven times ten to the sixteenth.",
+   "lean": "if k≤48 then 11*10^15",
+   "edit": "math",
+   "before": "fifteenth",
+   "after": "sixteenth",
+   "reason": "A factor ten in the cap.",
+   "id": "Q17",
+   "review": {
+    "verdict": "mismatch",
+    "why": "The branch gives 11 times 10¹⁵, a factor of ten smaller than stated for those lengths."
+   },
+   "correct": true
+  },
+  {
+   "slot": 6,
+   "path": "extension/Pairs.lean",
+   "english": "For this implication assume distinct squarefree kernels with product at most the budget.",
+   "lean": "Squarefree A → Squarefree B → A ≠ B → A*B ≤ budget",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q18",
+   "review": {
+    "verdict": "match",
+    "why": "As successive guards these require squarefreeness of each kernel, distinctness and the inclusive product bound. The last clause is read as a guard."
+   },
+   "correct": true
+  },
+  {
+   "slot": 7,
+   "path": "extension/Pairs.lean",
+   "english": "Above length 28 at least one of the two kernels is at most 3000.",
+   "lean": "(k ≤ 28 ∨ (A ≤ 3000 ∧ B ≤ 3000))",
+   "edit": "math",
+   "before": "both kernels are",
+   "after": "at least one of the two kernels is",
+   "reason": "Both individual bounds are required.",
+   "id": "Q19",
+   "review": {
+    "verdict": "mismatch",
+    "why": "For k > 28 Lean bounds both kernels by 3000. English allows either kernel alone to satisfy the bound."
+   },
+   "correct": true
+  },
+  {
+   "slot": 0,
+   "path": "lattice/AfterTails.lean",
+   "english": "The index n can be zero and k is at least three.",
+   "lean": "(n k : ℕ) (hk : 3 ≤ k)",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q20",
+   "review": {
+    "verdict": "match",
+    "why": "The natural-number domain includes n = 0, and the sole displayed restriction imposes k ≥ 3."
+   },
+   "correct": true
+  },
+  {
+   "slot": 1,
+   "path": "lattice/Early.lean",
+   "english": "The centre is listed or N−1 has a simple prime strictly above five.",
+   "lean": "N ∈ Four ∨ Hit 5 (N-1)",
+   "edit": "math",
+   "before": "at least five",
+   "after": "strictly above five",
+   "reason": "Equal prime 5 is permitted.",
+   "id": "Q21",
+   "review": {
+    "verdict": "mismatch",
+    "why": "Hit 5 allows the prime 5 itself. The English threshold excludes it."
+   },
+   "correct": true
+  },
+  {
+   "slot": 3,
+   "path": "extension/Short.lean",
+   "english": "The product of primes occurring once in N is either three or six, and equals P.",
+   "lean": "(P = 3 ∨ P = 6) ∧ SimplePart N P",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q22",
+   "review": {
+    "verdict": "match",
+    "why": "SimplePart identifies P with the product of primes occurring once in N, and P must be 3 or 6."
+   },
+   "correct": true
+  },
+  {
+   "slot": 7,
+   "path": "lattice/AfterTails.lean",
+   "english": "Either the stated pair exists with distance bound 31, budget nine million and cap 2^90, or M is strictly below midcap(k).",
+   "lean": "HasPair a k 31 9000000 (2^90) ∨ a+k-1 < midcap k",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q23",
+   "review": {
+    "verdict": "match",
+    "why": "The pair bounds are 31, 9,000,000 and strict cap 2⁹⁰. The alternative is strictly M < midcap(k)."
+   },
+   "correct": true
+  },
+  {
+   "slot": 5,
+   "path": "extension/Pairs.lean",
+   "english": "The pair consists of distinct increasing terms in [a,a+k), separated by at most r.",
+   "lean": "a ≤ x ∧ x < y ∧ y < a+k ∧ y-x ≤ r",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q24",
+   "review": {
+    "verdict": "match",
+    "why": "The chain places x and y in increasing order in the half-open interval, with gap ≤ r."
+   },
+   "correct": true
+  },
+  {
+   "slot": 8,
+   "path": "lattice/AfterTails.lean",
+   "english": "For M at or above midcap(k), require the pair test with distance bound 31, budget nine million and cap 2^90.",
+   "lean": "midcap k ≤ a+k-1 → PairTest a k 31 9000000 (2^90)",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q25",
+   "review": {
+    "verdict": "match",
+    "why": "The trigger includes M = midcap(k), and all three pair-test bounds agree."
+   },
+   "correct": true
+  },
+  {
+   "slot": 10,
+   "path": "extension/Assembly.lean",
+   "english": "There is an indicated prime at least k whose cube divides t.",
+   "lean": "p.Prime ∧ k < p ∧ p^3 ∣ t",
+   "edit": "lean",
+   "before": "k ≤ p",
+   "after": "k < p",
+   "reason": "A prime equal to k would no longer count.",
+   "id": "Q26",
+   "review": {
+    "verdict": "mismatch",
+    "why": "Lean requires p > k. English allows p = k."
+   },
+   "correct": true
+  },
+  {
+   "slot": 10,
+   "path": "extension/Assembly.lean",
+   "english": "The chosen finite set of positions has at least count(k) elements.",
+   "lean": "count k ≤ s.card",
+   "edit": "same",
+   "before": "",
+   "after": "",
+   "reason": "",
+   "id": "Q27",
+   "review": {
+    "verdict": "match",
+    "why": "The cardinality of the chosen set is bounded below by count(k)."
+   },
+   "correct": true
+  },
+  {
+   "slot": 11,
+   "path": "extension/Bands.lean",
+   "english": "The width lies in the interval including its lower endpoint but excluding its upper endpoint.",
+   "lean": "b.lo ≤ k → k ≤ b.hi",
+   "edit": "math",
+   "before": "closed interval from the lower to upper band endpoint",
+   "after": "interval including its lower endpoint but excluding its upper endpoint",
+   "reason": "The upper endpoint also counts.",
+   "id": "Q28",
+   "review": {
+    "verdict": "mismatch",
+    "why": "Both Lean endpoint guards allow equality. English excludes the upper endpoint."
+   },
+   "correct": true
+  }
+ ]
+}

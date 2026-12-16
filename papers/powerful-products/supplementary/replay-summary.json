@@ -1,0 +1,229 @@
+{
+  "scope": "Lean type checks in a clean directory. Fifteen modules and the missing-residue control ran first, followed by Sectors and Cutoffs in the same environment. For separate Nanoda results see kernel-result.json. No C++ rerun or statement comparison.",
+  "date": "2026-12-15",
+  "toolchain": "Lean 4.33.1 arm64-apple-darwin24.6.0",
+  "evidence_revision": "9ba15198e54020f37c5676353e9cb657402da4a4",
+  "command": "bash papers/powerful-products/supplementary/replay.sh",
+  "regeneration_matches": true,
+  "missing_residue_control": "rejected",
+  "seconds_per_module": {
+    "Branches": 6.49,
+    "Consequences": 53.68,
+    "Descent": 4.64,
+    "Endpoints": 13.98,
+    "Four": 23.91,
+    "Lucas": 24.97,
+    "Manifest": 10.08,
+    "MorePrimes": 29.3,
+    "Partition": 3.0,
+    "Primes": 27.77,
+    "Soundness": 46.72,
+    "Stopping": 8.12,
+    "Tail": 65.55,
+    "ThreeFactor": 11.46,
+    "Traversal": 5.92,
+    "Sectors": 1.41,
+    "Cutoffs": 1.22
+  },
+  "sum_module_seconds": 338.22,
+  "axioms": {
+    "E137Cert.Branches.sign_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.excluded_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.excluded_three_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.excluded_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.familyC_cap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.Branches.interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.seven_to_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.eleven_to_ten": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.Four_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsOdd1_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsOdd2_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsA1_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsB1_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsB2_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsC1_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsC2_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsOld3_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsOld6_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew6_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew10_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew0_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew1_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew2_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew3_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew7_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew8_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew9_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.bandsNew11_covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.covered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.hit_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.tighten_three": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.Branches.finite_tree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.Branches.rayTwo_disc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.Branches.rayThree_disc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.Tail_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.ThreeFactor_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.final24_loops": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E137Cert.Sectors.reaches_primitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E137Cert.Sectors.short_choice": [
+      "propext"
+    ],
+    "E137Cert.Cutoffs.height_safe": [
+      "propext"
+    ],
+    "E137Cert.Cutoffs.both_sides": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "sha256": {
+    "Branches.lean": "17b6c0cdc2b5a4e043a1755526470940089ededa1bbcfd48d3fb6a3a6193b329",
+    "Consequences.lean": "fd5c29494f1be700cc9e72ac5fd5039e18d48aa4637d180c5548a11c018f68ca",
+    "Descent.lean": "fd11a14cf234ba0ef779a62249636443dab603308bfbb596ec42260776841b7a",
+    "Endpoints.lean": "6bbe0e29275c9463abe26af085a0c7a0d42a74b77a89d02b7abcc10cda988085",
+    "Four.lean": "f1135ba05682759d833daeaea3e00a9a2577b36eb7b814144bc00b68e7155247",
+    "Lucas.lean": "4054894e7625cccb95e86e0867c0efad64741fb959c5ea0090285b724201377c",
+    "Manifest.lean": "05edaaf9cea91d221c6129ee06aad37a6d782c3a753c052f7c293f7dc4431b5f",
+    "MorePrimes.lean": "2120fb4e385adb7901103ee6e4158e24b592d558b376b225e8b622447911a1ee",
+    "Partition.lean": "ae4633bdd4b31af0ae1900c5d4111861d765758d0e47f73e70be40aa06ddb616",
+    "Primes.lean": "ff74692edcd3fcd922b7ac0727ae04974ba404bf1625019c65762463aa4f4ee7",
+    "Soundness.lean": "0f6b003f8913d21fb030390bdacc77ec978a5e36a2720d8670e53ef8591705b2",
+    "Stopping.lean": "7004778336e7b0dbaef96a4b005fc4034b11c92d2b2e1e2935443b3e90cde049",
+    "Tail.lean": "8a503d6d95c61a65451f034ddb61d781940a4d752bae5aee4fb589a2faff427b",
+    "ThreeFactor.lean": "8b7e29a128d02e7c38e562e7feae0bb697925e6da2f48e1124f6733e0b990a62",
+    "Traversal.lean": "1c9f42a8407e440d52a86e795556332b696feb3b20ded296f8e348331c087397",
+    "emit.py": "1efc25a11d428f1ad0634a64806ce32bf24dbca23ceefbff4c1c0d7ba12131c3",
+    "partitions.py": "2e186403f2c3b1c690a306ea474547fb48554018d0729a74ef4dd1119ed9e62e",
+    "partitions.sha256": "a06368ec7d3e6d04c4a7e1d36e2fcaffa508a48125e40c5eed63d57ddc167844",
+    "witnesses.sha256": "d7a8325644b4be69a7458467aa4cf8f83559d2c7e8ad245a5d0c458dded06809",
+    "replay.sh": "82234fc469dbf0fce872ced5efa560128ed1d250ad5478f7530b5c72e6e4bde5",
+    "Sectors.lean": "4acfa6a88792a5088d8526db9eb58529845ff618f2fb53882803bedc07a985ca",
+    "Cutoffs.lean": "ac51e02d42a4ee603afc1bc398c5fe35ddfb94a38adfab6585f798f7077f4871"
+  }
+}

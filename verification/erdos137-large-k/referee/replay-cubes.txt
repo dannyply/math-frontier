@@ -1,0 +1,6 @@
+600-1049 cap=20000000000000 primes=2867 multiples=4047179 unresolved_sides=0
+510-599 cap=600000000000000 primes=8123 multiples=162451271 unresolved_sides=0
+480-509 cap=1300000000000000 primes=10285 multiples=404757875 unresolved_sides=0
+460-479 cap=4500000000000000 primes=15014 multiples=1577502959 unresolved_sides=0
+450-459 cap=17000000000000000 primes=22519 multiples=6137601814 unresolved_sides=0
+440-449 cap=100000000000000000 primes=38684 multiples=38358609122 unresolved_sides=0

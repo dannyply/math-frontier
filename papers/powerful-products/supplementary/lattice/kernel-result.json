@@ -1,0 +1,123 @@
+{
+ "checked_declarations": 49943,
+ "export": {
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "bytes": 598850594,
+  "declarations": 49943,
+  "lines": 11409255,
+  "meta": {
+   "exporter": {
+    "name": "lean4export",
+    "version": "3.1.0"
+   },
+   "format": {
+    "version": "3.1.0"
+   },
+   "lean": {
+    "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "version": "4.33.1"
+   }
+  },
+  "sha256": "ee52f4ca2e59670c4a566e54f94666482056f166edfa5b7c5c9d26020d12aa81"
+ },
+ "named_theorems": 65,
+ "permitted_axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "replay_sha256": "85adfd651dbe6ebc2fdfd0ab7f0f327a6c02efc65cea1bd354925a9994049a36",
+ "scope": "Lattice reductions, early loop models and the two older worker height cutoffs. Includes all four conditional deductions. Does not execute the searches or verify their premises.",
+ "source_sha256": {
+  "../bridges/ReuseHeight.lean": "9287c181a5b9ea1c8e75c7453d9c46ac04dc12375b9c64674902e869821cda0d",
+  "AfterTails.lean": "c23e662b7d168c94942e09f47e35df9799bd1bd8d69c63fb8d8b394388d1757b",
+  "CubeBits.lean": "864995e6b25f3bbe473bae73673da0da715a7f0aa149d7f028fe5fd38e3e5ca6",
+  "CubeClosure.lean": "471069eaf6c4db8d1b68027bcabffeb75de31df85c9cf78d7ec6dc3976d86167",
+  "CubeData.lean": "d698659056e8bbe526feeb0a346b68235c58fd7c62297a5c91e7e55b51c2845f",
+  "CubePrime.lean": "44bd73a01e332266f9c7fd02a9308ebb4080a610477016c269694e9d31dc9afe",
+  "CubeSound.lean": "ba4c40a6fa4a9fc43939ffc020352483469673de986fbbc5e70b1c263aa327ce",
+  "Early.lean": "a238e3409378d655bf116e713b513e53a101cc31031601baad37eb97938c3911",
+  "EarlyLoops.lean": "4058204818905e12e7618a03e3563d034798666d7092c31dbdddd0f850ca22db",
+  "JobCounts.lean": "31dfee19a1b325bec009df9a87b4cf73e98ed22d09cc4655d7f3caffffb6ce4a",
+  "Late.lean": "20d94485ffd7e390ccb208ba40302b4c929556a4e2f6375f9b3cd0678120f800",
+  "Routing.lean": "cb35d5dc86aff3904b9192c68a958877ccaed346e578f82485d55a18ea82cbf7",
+  "ShortBounds.lean": "d91ab05ffb926908dd795e1364813910a63631c4e85cb4796cca2f8b43255fdb",
+  "Tails.lean": "b9a112f9d820e3f5cafc5fa8c7aff135ee71d9fbcccecf9bd64743f49e5d3bb7"
+ },
+ "status": "pass",
+ "theorems": [
+  "E137Cert.Cube.at_point",
+  "E137Cert.Cube.cubes",
+  "E137Cert.Cube.factor",
+  "E137Cert.Cube.g1",
+  "E137Cert.Cube.g10",
+  "E137Cert.Cube.g105",
+  "E137Cert.Cube.g14",
+  "E137Cert.Cube.g15",
+  "E137Cert.Cube.g2",
+  "E137Cert.Cube.g21",
+  "E137Cert.Cube.g210",
+  "E137Cert.Cube.g3",
+  "E137Cert.Cube.g30",
+  "E137Cert.Cube.g35",
+  "E137Cert.Cube.g42",
+  "E137Cert.Cube.g5",
+  "E137Cert.Cube.g6",
+  "E137Cert.Cube.g7",
+  "E137Cert.Cube.g70",
+  "E137Cert.Cube.grid_exists",
+  "E137Cert.Cube.in_chunk",
+  "E137Cert.Cube.in_grid",
+  "E137Cert.Cube.in_row",
+  "E137Cert.Cube.large31939683961921",
+  "E137Cert.Cube.large68689333483",
+  "E137Cert.Cube.small",
+  "E137Cert.Cube.sound_prime",
+  "E137Cert.Lattice.all_widths_reduced",
+  "E137Cert.Lattice.b_bound",
+  "E137Cert.Lattice.cap",
+  "E137Cert.Lattice.counts",
+  "E137Cert.Lattice.cutoffs",
+  "E137Cert.Lattice.earlier_loops",
+  "E137Cert.Lattice.four",
+  "E137Cert.Lattice.four_mode",
+  "E137Cert.Lattice.four_parts",
+  "E137Cert.Lattice.four_tail",
+  "E137Cert.Lattice.halves",
+  "E137Cert.Lattice.height",
+  "E137Cert.Lattice.initial_reduced",
+  "E137Cert.Lattice.lift_residue",
+  "E137Cert.Lattice.low",
+  "E137Cert.Lattice.minima",
+  "E137Cert.Lattice.no_cube",
+  "E137Cert.Lattice.odd_mode",
+  "E137Cert.Lattice.odd_tail",
+  "E137Cert.Lattice.ordinary",
+  "E137Cert.Lattice.ranges",
+  "E137Cert.Lattice.recover",
+  "E137Cert.Lattice.reduced_half",
+  "E137Cert.Lattice.reduced_loops",
+  "E137Cert.Lattice.retain",
+  "E137Cert.Lattice.round_height",
+  "E137Cert.Lattice.scale",
+  "E137Cert.Lattice.short",
+  "E137Cert.Lattice.shortened",
+  "E137Cert.Lattice.table",
+  "E137Cert.Lattice.tail",
+  "E137Cert.Lattice.three",
+  "E137Cert.Reuse.dyadic",
+  "E137Cert.Reuse.fits",
+  "E137Cert.Reuse.sharpen",
+  "E137Cert.all_widths",
+  "E137Cert.all_widths_after_scan",
+  "E137Cert.all_widths_from_local"
+ ],
+ "tool_sha256": {
+  "exporter": "f6d3227aea5b3d57dab1923db15d99c1d81853f7a6a1c9f58fd6f38ab9571384",
+  "kernel": "d6bd1d292f1036c12f89b34121a6006db3b2c321efac143d404a1af5d1df3938"
+ }
+}

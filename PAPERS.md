@@ -13,6 +13,7 @@ Lean interface. Its appendix supplies the correspondence.
 |---|---|---|---|
 | 0 | [Counting powerful products of consecutive integers](papers/powerful-counting/main.pdf) | Theorems 1.1–1.3 and supporting release declarations | Admitted result; [published preprint](https://doi.org/10.5281/zenodo.23614742) |
 | 1 | [Powerful values of quadratic polynomials](papers/powerful-polynomial-values/main.pdf) · [TeX](papers/powerful-polynomial-values/main.tex) | A1–A4, A11–A13 | Written manuscript with independent AI statement and proof-route reviews; admitted with integrated Lean/Comparator/Nanoda verification; [published preprint, version 1.0.0](https://doi.org/10.5281/zenodo.24292371) |
+| Preprint v1.0.0 | [Simple prime factors of products of consecutive integers](papers/powerful-products/main.pdf) · [TeX](papers/powerful-products/main.tex) | Conditional answer to Erdős Problem #137 for every width $k\ge3$ | [Candidate](registry/erdos137-small-widths.json) · [Evidence by width](verification/erdos137-small-widths/README.md) |
 
 ## Paper 1 and the role of Paper 0
 
@@ -53,13 +54,33 @@ s-full member is counted, with positive shifts to the r-full member in A12
 and the reverse neighbour in A13. They are not a theorem for every signed
 shift in both orientations.
 
+## Erdős Problem #137
+
+The [preprint](papers/powerful-products/main.pdf) asks whether any of the
+products counted in Paper 0 can be powerful when $k\ge3$. Theorem 1.1
+assumes the estimates of the Erdős–Mollin–Walsh preprint specified in §3
+and the arithmetic inputs of §2.2. The proof also uses finite searches.
+[Prior work](verification/erdos137-small-widths/prior-art.md) explains the
+distinction between counting, finiteness and exclusion.
+
+Section 13 and the appendices distinguish the [seven registry statements](replay/receipts/erdos137-small-widths.json)
+from the [four conditional all-width deductions](papers/powerful-products/supplementary/README.md#conditional-deductions).
+The latter have independent kernel checks and statement comparisons using
+shared predicate definitions. A [separate statement review](papers/powerful-products/supplementary/translation/README.md)
+starts with the paper and checks the conclusion in both directions.
+Lean also derives the rounded cost bound from Proposition 10.1.
+Appendix B lists the 13 premises of the reduced deduction. The [evidence guide](verification/erdos137-small-widths/README.md)
+identifies the searches and estimates still outside Lean. The paper has
+had AI review only. Its version is 1.0.0. Reference [18] identifies the
+supporting records in math-frontier v1.2.0 by a [file list](verification/erdos137-small-widths/SHA256SUMS).
+
 ## Reading the verification status
 
 The [Paper 0 registry](registry/powerful-counting.json) binds its admitted
 claims to committed replay receipts. The [shared registry](registry/consecutive-counting.json)
 maps claims to their Lean declarations and external premises. The
-publication manifest selects 29 verification targets: 22 for Paper 0 and
-seven for Paper 1. Each is covered by the bound receipts. The retained shared
+manifest selects 36 verification targets. Of these, 22 are for Paper 0,
+seven are for Paper 1 and seven are for the Erdős candidate. The retained shared
 replay checks 38 interfaces; its broader scope is preserved as recorded evidence.
 
 The integrated build and axiom/type audit pass for the complete library. The
@@ -84,6 +105,7 @@ composed formal routes and written refinements.
 |---|---|
 | Paper 0 | [BibTeX](papers/powerful-counting/citation.bib); DOI `10.5281/zenodo.23614742` |
 | Paper 1 | [BibTeX](citations/powerful-polynomial-values.bib); [DOI 10.5281/zenodo.24292371](https://doi.org/10.5281/zenodo.24292371), published preprint, version 1.0.0 |
+| Erdős #137 | [BibTeX](papers/powerful-products/citation.bib) · Preprint v1.0.0, candidate |
 | Repository | [CITATION.cff](CITATION.cff); concept DOI `10.5281/zenodo.23614471` |
 
 Paper 1 is published on Zenodo as version 1.0.0, dated 16 November 2026.

@@ -1,6 +1,6 @@
 # Results
 
-The admitted results presented in the paper guide, with headline summaries,
+The admitted results and the Erdős #137 candidate, with headline summaries,
 the theorems from the literature they assume, and links to their papers and
 registry records. The records in `registry/` give the Lean declarations, how each assumption was
 checked against its source, the replay receipts and the open items.
@@ -17,9 +17,11 @@ checked against its source, the replay receipts and the open items.
 Paper 1 uses seven admitted formal interfaces, A1–A4 and A11–A13, in the
 [shared registry](registry/consecutive-counting.json). The integrated build,
 axiom/type audit, independent release replay and negative control have passed.
-The publication manifest selects 29 targets: 22 for Paper 0 and these
-seven for Paper 1. The retained shared replay covers 38 interfaces and includes
-every selected target; its full scope exceeds the manuscript scope. Paper 1 is intended
+The manifest includes 29 admitted targets, 22 for Paper 0 and these
+seven for Paper 1. The seven candidate statements for Erdős #137 have a
+[separate receipt](replay/receipts/erdos137-small-widths.json).
+The retained shared replay covers 38 interfaces and includes
+every admitted target; its full scope exceeds the manuscript scope. Paper 1 is intended
 for a standalone deposit; admission is a verification status, not publication.
 
 A4 and A11 are supporting verified interfaces, not independent discoveries;

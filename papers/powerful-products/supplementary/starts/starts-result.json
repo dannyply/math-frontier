@@ -1,0 +1,53 @@
+{
+  "axiom_reports": {
+    "E137Cert.Starts.all_slabs": [
+      "propext"
+    ],
+    "E137Cert.Starts.verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.all_widths_after_scan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.small_starts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "extension_receipt_sha256": "c44823177a8c28b88aead72242f63fa8687e5a99a0965bbdce9c218181269366",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "missing_witness_rejected": true,
+  "scope": "Lean proof of the small-start premise and conditional deduction with 13 premises.",
+  "source_sha256": {
+    "AfterScan.lean": "6143d00e1781029289bc8de7fb94020643a4c02e5d038946112b90465ba8b6f5",
+    "ScanApply.lean": "1d592ead6892f35bfd5ead1694f167787af5fae35390bc4c2c9c5b56d6971cfd",
+    "ScanBits.lean": "53fb4fe3b83ad60414da4c77c209ebf8741d075c341dbbcfc48d712ccae3354d",
+    "ScanData.lean": "8b26d905869db1aa4756eebc9ccb8e34313cd0641a633141277003f92efbddb4",
+    "ScanSound.lean": "7c9f17c0409fa4aae7bb15d60f363da163d9afac4403299fda32871dd0947f1d",
+    "SlabGroup00.lean": "c618427dae2109f68fbf17a5ae7cfe674118cd2d2948437eb1fb7006e652267b",
+    "SlabGroup01.lean": "1b2260b7b005b464530605fe41175a77d6301543231a677a5a065580a0ec0e49",
+    "SlabGroup02.lean": "2aa6896a0403515c3d15a706992e48838ccc80d3cae4493ad7f7e2802d5d8eab",
+    "SlabGroup03.lean": "2e9749e774a7546b317ef3433d768e854887d010ff5f0b34f5f8e0357ddb31f1",
+    "SlabGroup04.lean": "50c8194aad3c911a16812c04e9475c4f300fac3a3291b0b6939a718d4c928904",
+    "SlabGroup05.lean": "d0066275272e7fddd648e85b531f0fbc8bad151432441c2424299f48489109f3",
+    "SlabGroup06.lean": "175f6ef072f02fb8f1b8323f5d37ae9d21ec988903e8a58501f0ca1289ba4a14",
+    "SlabGroup07.lean": "786da2e92fc4b5876c5edba6a7d9923eccafd587cfa392f0497effc8e4d64667",
+    "SlabGroup08.lean": "35cd48ab0c130529068af761d56fbc1625e36ff2b9b74634a27dfa5580bb5e2e",
+    "SlabGroup09.lean": "935ce016c6d3cd5e5f4e1133394502029507b9db3a74a7581019741a9750c611",
+    "SlabGroup10.lean": "121874473b5ce8fce9c034cb461ae7cedd44b7d8cc1c863de8cb2090062bbebb",
+    "SlabGroup11.lean": "f276cf12e8ac5fb848faed3e792020b031a5ab1ec557d6259607a22272c0c330",
+    "SlabGroup12.lean": "858da78eceb54decfa3fdda6852aed785a25be30bc681445c5d1e07a9a8dbc7b",
+    "SlabGroup13.lean": "73b708da02d280950f636d454ea7a5073e03d0d30ec5d2f9da2cf16b8f0f07c7",
+    "SlabGroup14.lean": "214a083ab7a063210935e1cadb0f2eadfcf970ae0eaddbef20cdafc35a770de8",
+    "SlabGroup15.lean": "345a6b221815ad02355bad4b274dbfc289e8f9c75e4a8e5a57e070c8689a5171",
+    "SlabGroup16.lean": "c869da395fdc001de48b3e8a518b66f51d90544dbabbffcd9cd304c97528b847",
+    "SlabGroup17.lean": "d24ef06400a0fb57b5972f37ca580e243e2dd954f4133b150e75f053e84d09a6",
+    "SlabGroup18.lean": "5895586ee38f816f4acba4004b2ddf70eb158af56211c34d308e0f12cf76beb7",
+    "SlabGroup19.lean": "5bf2e985e1aa1f3e196e530db03e11813d957bca5fa987af18729efe2aa5e8aa"
+  }
+}

@@ -1,0 +1,38 @@
+import Assembly
+
+/- Statement challenge only. No import of AllWidths or SectionTwo.
+   The fourteen premise interfaces are shared with the extension.
+   The conclusion writes out the product of n+1 through n+k twice. -/
+namespace E137Cert
+open JocelynWorkspace.Erdos137.WidthThree.CompleteClosure
+
+theorem all_widths
+    (short : Short.First)
+    (choiceOfCentre : Short.Selection)
+    (earlierCases : Short.OldList)
+    (residueCases : Short.Filtered)
+    (initial : ∀ x l : Nat, 2 ≤ x → 12 ≤ l → l ≤ 28 → x ≤ 500000000 →
+      Hit 0 (block x l))
+    (kernels : ∀ x l : Nat, 500000000 < x → 12 ≤ l → l ≤ 28 → l^3 ≤ x+l-1 →
+      IsPowerful (block x l) → Pairs.HasPair x l 8 64999999 (2^208))
+    (fractions : ∀ x l : Nat, 500000000 < x → 12 ≤ l → l ≤ 28 →
+      Pairs.PairTest x l 8 64999999 (2^208))
+    (alternative : ∀ x l : Nat, 1 ≤ x → 29 ≤ l → l ≤ 32 → l^3 ≤ x+l-1 →
+      IsPowerful (block x l) →
+      Pairs.HasPair x l 31 9000000 (2^90) ∨ x+l-1 < Assembly.midcap l)
+    (second : ∀ x l : Nat, 1 ≤ x → 29 ≤ l → l ≤ 32 → Assembly.midcap l ≤ x+l-1 →
+      Pairs.PairTest x l 31 9000000 (2^90))
+    (caps : ∀ x l : Nat, 1 ≤ x → 33 ≤ l → l ≤ 359 → l^3 ≤ x+l-1 →
+      IsPowerful (block x l) → x+l-1 < Assembly.midcap l)
+    (placements : ∀ x l : Nat, 1 ≤ x → 29 ≤ l → l ≤ 359 → x+l-1 < Assembly.midcap l →
+      Assembly.Carriers x l → Hit 0 (block x l))
+    (envelopes : Bands.FiniteEstimates Bands.actual)
+    (multiples : Bands.Sieve Bands.actual)
+    (asymptotic : Bands.TailEstimate)
+    (offset width : Nat) (length : 3 ≤ width) :
+    ∃ q : Nat, Nat.Prime q ∧
+      q ∣ (∏ t ∈ Finset.Ioc offset (offset + width), t) ∧
+      ¬ q ^ 2 ∣ (∏ t ∈ Finset.Ioc offset (offset + width), t) :=
+  REFERENCE_ONLY
+
+end E137Cert

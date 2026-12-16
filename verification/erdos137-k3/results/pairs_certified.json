@@ -1,0 +1,754 @@
+{
+  "theorem": "No odd powerful N > 1 with N * b^3.09 <= 2^131.30 has both odd(N-1) and odd(N+1) powerful",
+  "source_sha256": "e5721c599abbffbc3088ecc680aa1f219826f3fa69fb94171da3d647dbd0a30d",
+  "H_exp": "131.30",
+  "B_MAX": 3081255,
+  "num_shards": 418,
+  "raw_hits": 259,
+  "distinct_pairs": 54,
+  "survivors": 0,
+  "pairs": [
+    {
+      "b": 1,
+      "N": "49",
+      "h": "7",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 3,
+      "N": "675",
+      "h": "15",
+      "N_mod_8": 3,
+      "hit_multiplicity": 12,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 337
+    },
+    {
+      "b": 1,
+      "N": "1681",
+      "h": "41",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 23,
+      "N": "12167",
+      "h": "23",
+      "N_mod_8": 7,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c22"
+      ],
+      "witness_prime": 7
+    },
+    {
+      "b": 1,
+      "N": "57121",
+      "h": "239",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 5,
+      "N": "1431125",
+      "h": "535",
+      "N_mod_8": 5,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 357781
+    },
+    {
+      "b": 1,
+      "N": "1940449",
+      "h": "1393",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 1,
+      "N": "19740249",
+      "h": "4443",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 11
+    },
+    {
+      "b": 1,
+      "N": "65918161",
+      "h": "8119",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 5
+    },
+    {
+      "b": 1,
+      "N": "2239277041",
+      "h": "47321",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 5
+    },
+    {
+      "b": 3,
+      "N": "4931691075",
+      "h": "40545",
+      "N_mod_8": 3,
+      "hit_multiplicity": 12,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 383
+    },
+    {
+      "b": 7,
+      "N": "5425069447",
+      "h": "27839",
+      "N_mod_8": 7,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c21",
+        "c22"
+      ],
+      "witness_prime": 643
+    },
+    {
+      "b": 1,
+      "N": "76069501249",
+      "h": "275807",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 1,
+      "N": "2584123765441",
+      "h": "1607521",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 79,
+      "N": "11968683934831",
+      "h": "389233",
+      "N_mod_8": 7,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 23,
+      "N": "28821995554247",
+      "h": "1119433",
+      "N_mod_8": 7,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c22"
+      ],
+      "witness_prime": 19
+    },
+    {
+      "b": 3,
+      "N": "48689748233307",
+      "h": "4028637",
+      "N_mod_8": 3,
+      "hit_multiplicity": 12,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 24344874116653
+    },
+    {
+      "b": 1,
+      "N": "87784138523761",
+      "h": "9369319",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 1,
+      "N": "2982076586042449",
+      "h": "54608393",
+      "N_mod_8": 1,
+      "hit_multiplicity": 8,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 7,
+      "N": "17050177433963583",
+      "h": "49353213",
+      "N_mod_8": 7,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 3583
+    },
+    {
+      "b": 3,
+      "N": "36005300067391875",
+      "h": "109552575",
+      "N_mod_8": 3,
+      "hit_multiplicity": 6,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 23
+    },
+    {
+      "b": 1,
+      "N": "101302819786919521",
+      "h": "318281039",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 5
+    },
+    {
+      "b": 5,
+      "N": "2008417352949756125",
+      "h": "633785035",
+      "N_mod_8": 5,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 19
+    },
+    {
+      "b": 1,
+      "N": "3441313796169221281",
+      "h": "1855077841",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 5
+    },
+    {
+      "b": 5,
+      "N": "33172543728943101125",
+      "h": "2575754015",
+      "N_mod_8": 5,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 251
+    },
+    {
+      "b": 5,
+      "N": "46897872650144505125",
+      "h": "3062609105",
+      "N_mod_8": 5,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 19
+    },
+    {
+      "b": 1,
+      "N": "116903366249966604049",
+      "h": "10812186007",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 19,
+      "N": "3887785221910670811499",
+      "h": "14304554339",
+      "N_mod_8": 3,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 1,
+      "N": "3971273138702695316401",
+      "h": "63018038201",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 23,
+      "N": "68272646647195749782087",
+      "h": "54482804087",
+      "N_mod_8": 7,
+      "hit_multiplicity": 1,
+      "subcases": [
+        "c22"
+      ],
+      "witness_prime": 7
+    },
+    {
+      "b": 1,
+      "N": "123077281502161146162249",
+      "h": "350823718557",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 79
+    },
+    {
+      "b": 1,
+      "N": "134906383349641674153601",
+      "h": "367296043199",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 3,
+      "N": "262867566742609807743075",
+      "h": "296011017105",
+      "N_mod_8": 3,
+      "hit_multiplicity": 6,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 47
+    },
+    {
+      "b": 1,
+      "N": "4582845760749114225906049",
+      "h": "2140758220993",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 1,
+      "N": "32299775512096947759169225",
+      "h": "5683289145565",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 1,
+      "N": "155681849482120242006652081",
+      "h": "12477253282759",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 5
+    },
+    {
+      "b": 15,
+      "N": "191478489107270936785743375",
+      "h": "3572846569215",
+      "N_mod_8": 7,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 18119
+    },
+    {
+      "b": 1,
+      "N": "5288600036631339114000264721",
+      "h": "72722761475561",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 5
+    },
+    {
+      "b": 11,
+      "N": "9922557919251935832255612099",
+      "h": "30034159217997",
+      "N_mod_8": 3,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 7
+    },
+    {
+      "b": 1,
+      "N": "179656719395983409634002348449",
+      "h": "423859315570607",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 3,
+      "N": "1919144057009543164290193704675",
+      "h": "799821658665135",
+      "N_mod_8": 3,
+      "hit_multiplicity": 6,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 577
+    },
+    {
+      "b": 7,
+      "N": "2554676357655727907786187326407",
+      "h": "604114033423649",
+      "N_mod_8": 7,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c21",
+        "c22"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 17,
+      "N": "5795614515903483168248122457297",
+      "h": "583882266330721",
+      "N_mod_8": 1,
+      "hit_multiplicity": 1,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 13
+    },
+    {
+      "b": 1,
+      "N": "6103039859426804588442079582561",
+      "h": "2470433131948081",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 7,
+      "N": "63546770978485202245472331026967",
+      "h": "3012990232274841",
+      "N_mod_8": 7,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c21",
+        "c22"
+      ],
+      "witness_prime": 54121
+    },
+    {
+      "b": 23,
+      "N": "161722121962021270972777151960327",
+      "h": "2651678073794857",
+      "N_mod_8": 7,
+      "hit_multiplicity": 1,
+      "subcases": [
+        "c22"
+      ],
+      "witness_prime": 7
+    },
+    {
+      "b": 1,
+      "N": "207323698501115372597396703458641",
+      "h": "14398739476117879",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 5,
+      "N": "1536839682550020319802427382653125",
+      "h": "17531911946790175",
+      "N_mod_8": 5,
+      "hit_multiplicity": 2,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 179
+    },
+    {
+      "b": 1,
+      "N": "7042902709178495863723045838011249",
+      "h": "83922003724759193",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 1,
+      "N": "239251368413567743993986161788923841",
+      "h": "489133282872437279",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 5
+    },
+    {
+      "b": 1,
+      "N": "8127503623352124799931806454985399361",
+      "h": "2850877693509864481",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 5
+    },
+    {
+      "b": 3,
+      "N": "14011290769703123885369432169674556675",
+      "h": "2161117825702177665",
+      "N_mod_8": 3,
+      "hit_multiplicity": 6,
+      "subcases": [
+        "c20"
+      ],
+      "witness_prime": 191
+    },
+    {
+      "b": 1,
+      "N": "276095871825558675453687433307714654449",
+      "h": "16616132878186749607",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 3
+    },
+    {
+      "b": 1,
+      "N": "767367059973695908389028616715231006249",
+      "h": "27701390939331835443",
+      "N_mod_8": 1,
+      "hit_multiplicity": 4,
+      "subcases": [
+        "c1"
+      ],
+      "witness_prime": 379
+    }
+  ],
+  "pratt_certificates": {
+    "2": {
+      "p": 2,
+      "method": "trial_division"
+    },
+    "3": {
+      "p": 3,
+      "method": "trial_division"
+    },
+    "5": {
+      "p": 5,
+      "method": "trial_division"
+    },
+    "7": {
+      "p": 7,
+      "method": "trial_division"
+    },
+    "11": {
+      "p": 11,
+      "method": "trial_division"
+    },
+    "13": {
+      "p": 13,
+      "method": "trial_division"
+    },
+    "19": {
+      "p": 19,
+      "method": "trial_division"
+    },
+    "23": {
+      "p": 23,
+      "method": "trial_division"
+    },
+    "31": {
+      "p": 31,
+      "method": "trial_division"
+    },
+    "47": {
+      "p": 47,
+      "method": "trial_division"
+    },
+    "53": {
+      "p": 53,
+      "method": "trial_division"
+    },
+    "59": {
+      "p": 59,
+      "method": "trial_division"
+    },
+    "79": {
+      "p": 79,
+      "method": "trial_division"
+    },
+    "179": {
+      "p": 179,
+      "method": "trial_division"
+    },
+    "191": {
+      "p": 191,
+      "method": "trial_division"
+    },
+    "251": {
+      "p": 251,
+      "method": "trial_division"
+    },
+    "337": {
+      "p": 337,
+      "method": "trial_division"
+    },
+    "379": {
+      "p": 379,
+      "method": "trial_division"
+    },
+    "383": {
+      "p": 383,
+      "method": "trial_division"
+    },
+    "577": {
+      "p": 577,
+      "method": "trial_division"
+    },
+    "613": {
+      "p": 613,
+      "method": "trial_division"
+    },
+    "643": {
+      "p": 643,
+      "method": "trial_division"
+    },
+    "3583": {
+      "p": 3583,
+      "method": "trial_division"
+    },
+    "18119": {
+      "p": 18119,
+      "method": "trial_division"
+    },
+    "34141": {
+      "p": 34141,
+      "method": "trial_division"
+    },
+    "54121": {
+      "p": 54121,
+      "method": "trial_division"
+    },
+    "357781": {
+      "p": 357781,
+      "method": "trial_division"
+    },
+    "24344874116653": {
+      "p": 24344874116653,
+      "method": "pratt",
+      "z": 2,
+      "p_minus_1_factors": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          59,
+          1
+        ],
+        [
+          613,
+          1
+        ],
+        [
+          34141,
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -23,6 +23,11 @@
       "id": "consecutive-counting",
       "title": "Powerful values of quadratic polynomials",
       "description": "Paper 1 interfaces A1–A4 and A11–A13, with Stewart, CCDN and Gelfond as explicit premises. A13 retains positive constants and saving. All entries are unchanged subsets of the retained replay evidence; see the result registry for admission status."
+    },
+    {
+      "id": "erdos137-small-widths",
+      "title": "Erdős Problem #137",
+      "description": "Candidate reductions for widths three through five and a separate large-width implication under an averaged abc hypothesis. The all-width spectral argument has its own conditional Lean deductions and verification records."
     }
   ],
   "declarations": [
@@ -634,6 +639,153 @@
       ],
       "native_axioms": [],
       "evidence_level": "conditional"
+    },
+    {
+      "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+      "family": "erdos137-small-widths",
+      "result": "erdos137-small-widths",
+      "title": "All 54 certified odd-center k = 3 pairs have a simple odd prime dividing N - 1 (kernel-verified Pratt certificates)",
+      "role": "support",
+      "headline": false,
+      "hypothesis": null,
+      "finite_certificate": true,
+      "module": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure",
+      "kind": "theorem",
+      "statement": "∀ N ∈ JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.certifiedOddPairs,\n  ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.OddPartPowerful (N - 1)",
+      "statement_sha256": "9e041c2c3d5853dad9c1cd0af2edee26d5fdd23188c22be52084ebc5a9267208",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_axioms": [],
+      "evidence_level": "finite_certificate"
+    },
+    {
+      "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+      "family": "erdos137-small-widths",
+      "result": "erdos137-small-widths",
+      "title": "Width k = 3 complete closure of Erdős Problem #137 (conditional on EMW Thm 1.1, Thm 15.3, and odd-center lattice enumeration)",
+      "role": "headline",
+      "headline": true,
+      "hypothesis": "EMWConsecutiveTriple, EMWOddCenterHeightBound, OddLatticeEnumerationComplete",
+      "finite_certificate": false,
+      "module": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure",
+      "kind": "theorem",
+      "statement": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.EMWConsecutiveTriple →\n  JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.EMWOddCenterHeightBound →\n    JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.OddLatticeEnumerationComplete →\n      ∀ (N : ℕ),\n        2 ≤ N →\n          ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful ((N - 1) * N * (N + 1))",
+      "statement_sha256": "d358af8c240246abdbb2aeeed4da27739b02767f495a79abaa743cbbdfc3122c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_axioms": [],
+      "evidence_level": "conditional"
+    },
+    {
+      "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+      "family": "erdos137-small-widths",
+      "result": "erdos137-small-widths",
+      "title": "Unconditional 30/36 mod-36 reduction of width k = 4 from width k = 3",
+      "role": "support",
+      "headline": false,
+      "hypothesis": null,
+      "finite_certificate": false,
+      "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+      "kind": "theorem",
+      "statement": "(∀ (N : ℕ),\n    2 ≤ N →\n      ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful ((N - 1) * N * (N + 1))) →\n  ∀ {n : ℕ},\n    1 ≤ n →\n      JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful\n          (n * (n + 1) * (n + 2) * (n + 3)) →\n        n % 36 = 3 ∨ n % 36 = 9 ∨ n % 36 = 12 ∨ n % 36 = 21 ∨ n % 36 = 24 ∨ n % 36 = 30",
+      "statement_sha256": "6d70166a94cb15e0d2502971b0fc851fba2f6ca0061ea247fb9243fd0bd8377d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_axioms": [],
+      "evidence_level": "lean_nanoda_standard"
+    },
+    {
+      "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+      "family": "erdos137-small-widths",
+      "result": "erdos137-small-widths",
+      "title": "Width k = 4 complete closure of Erdős Problem #137 (conditional on width-3 closure and six-class mod-36 enumeration)",
+      "role": "headline",
+      "headline": true,
+      "hypothesis": "WidthFourSixClassesClosed, width-3 closure",
+      "finite_certificate": false,
+      "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+      "kind": "theorem",
+      "statement": "(∀ (N : ℕ),\n    2 ≤ N →\n      ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful ((N - 1) * N * (N + 1))) →\n  JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.WidthFourSixClassesClosed →\n    ∀ (n : ℕ),\n      1 ≤ n →\n        ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful\n            (n * (n + 1) * (n + 2) * (n + 3))",
+      "statement_sha256": "c820b3665d3776ee12b70f0c5b95c76118524fb2cac6ef2f446e89d2bc255872",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_axioms": [],
+      "evidence_level": "conditional"
+    },
+    {
+      "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+      "family": "erdos137-small-widths",
+      "result": "erdos137-small-widths",
+      "title": "Unconditional deduction: width k = 4 closure implies width k = 5 closure",
+      "role": "support",
+      "headline": false,
+      "hypothesis": null,
+      "finite_certificate": false,
+      "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ),\n    1 ≤ n →\n      ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful\n          (n * (n + 1) * (n + 2) * (n + 3))) →\n  ∀ (n : ℕ),\n    1 ≤ n →\n      ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful\n          (n * (n + 1) * (n + 2) * (n + 3) * (n + 4))",
+      "statement_sha256": "65bddcc7c095db0867eb2aff1a955b16848557ebe0491206613a8ffa8e9c605d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_axioms": [],
+      "evidence_level": "lean_nanoda_standard"
+    },
+    {
+      "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+      "family": "erdos137-small-widths",
+      "result": "erdos137-small-widths",
+      "title": "Width k = 5 complete closure of Erdős Problem #137 (conditional on width-4 closure)",
+      "role": "headline",
+      "headline": true,
+      "hypothesis": "WidthFourSixClassesClosed, width-3 closure",
+      "finite_certificate": false,
+      "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+      "kind": "theorem",
+      "statement": "(∀ (N : ℕ),\n    2 ≤ N →\n      ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful ((N - 1) * N * (N + 1))) →\n  JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.WidthFourSixClassesClosed →\n    ∀ (n : ℕ),\n      1 ≤ n →\n        ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful\n            (n * (n + 1) * (n + 2) * (n + 3) * (n + 4))",
+      "statement_sha256": "a8c76ccf17128ce8a66a1b715d9443beee3984eba287cb6427a4771da59852c9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_axioms": [],
+      "evidence_level": "conditional"
+    },
+    {
+      "name": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed",
+      "family": "erdos137-small-widths",
+      "result": "erdos137-small-widths",
+      "title": "Explicit all-large-k closure of Erdős Problem #137 from super-cubic lower bound and averaged abc upper bound",
+      "role": "headline",
+      "headline": true,
+      "hypothesis": "LinearLogLowerBound, AbcAveragedUpperBound",
+      "finite_certificate": false,
+      "module": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc",
+      "kind": "theorem",
+      "statement": "∀ {K_lo C₁ N_abc C₂ : ℕ},\n  JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.LinearLogLowerBound K_lo C₁ →\n    JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.AbcAveragedUpperBound N_abc C₂ →\n      ∀ (k n : ℕ),\n        JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.explicitWidthThreshold K_lo C₁ N_abc\n              C₂ ≤\n            k →\n          ¬JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.IsPowerful\n              (JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.windowProd n k)",
+      "statement_sha256": "8896510dbc0b61f22e8297a8a0d8a642f303fa07e4c40f63523322f73cba4351",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_axioms": [],
+      "evidence_level": "conditional"
     }
   ],
   "definitions": [],
@@ -643,12 +795,13 @@
     "replay": "scripts/replay.sh"
   },
   "counts": {
-    "declarations": 29,
+    "declarations": 36,
     "definitions": 0,
-    "headlines": 10,
+    "headlines": 14,
     "by_evidence_level": {
-      "lean_nanoda_standard": 11,
-      "conditional": 18
+      "lean_nanoda_standard": 13,
+      "conditional": 22,
+      "finite_certificate": 1
     }
   }
 }

@@ -1,0 +1,35 @@
+{
+  "checked_declarations": 50411,
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 608601534,
+    "declarations": 50411,
+    "lines": 11590310,
+    "meta": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "version": "4.33.1"
+      }
+    },
+    "sha256": "d0d2d6fe1ea2e165663ff03da16bc20de6ca3b102831c7f1b06ef74185c11aaf"
+  },
+  "named_roots": 99,
+  "replay_sha256": "9737d3d5943ed0291847d294f654138451c44761ed13cb5e2bcbb306e9bbcc06",
+  "scope": "Independent paper-side statement and deduction, comparison with the released conclusion, rounding implication and negative controls. All thirteen premises remain.",
+  "status": "pass",
+  "tool_sha256": {
+    "exporter": "f6d3227aea5b3d57dab1923db15d99c1d81853f7a6a1c9f58fd6f38ab9571384",
+    "kernel": "d6bd1d292f1036c12f89b34121a6006db3b2c321efac143d404a1af5d1df3938"
+  }
+}

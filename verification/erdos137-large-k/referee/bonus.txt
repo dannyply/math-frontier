@@ -1,0 +1,1 @@
+360-439 cap=120000000000000000 primes=40940 multiples=70316704845 unresolved_sides=0

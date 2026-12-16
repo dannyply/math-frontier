@@ -1,0 +1,115 @@
+{
+ "checked_declarations": 30060,
+ "elapsed_export_s": 14.43,
+ "elapsed_kernel_s": 19.48,
+ "export": {
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "bytes": 167066440,
+  "declarations": 30060,
+  "lines": 3118209,
+  "meta": {
+   "exporter": {
+    "name": "lean4export",
+    "version": "3.1.0"
+   },
+   "format": {
+    "version": "3.1.0"
+   },
+   "lean": {
+    "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "version": "4.33.1"
+   }
+  },
+  "sha256": "68bb5675d662071e3283c91c4f6916de0e7da8e78cf9bc6c5d35506b0d453d71"
+ },
+ "named_theorems": 57,
+ "permitted_axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "scope": "Local scope. Conditional assembly using arithmetic hypotheses, the carrier count and supporting reductions. Excludes SectionTwo and AllWidths. No statement comparison or C++ run.",
+ "source_sha256": {
+  "Assembly.lean": "58c6191af202a7d6ea094af1ad8e7303f375fd97e8dd9a9c827a9ceabd4fb4f6",
+  "Bands.lean": "90acf333615a9b228185d7d473bf7017424d3d16686264c62baf29233a8e6790",
+  "Carriers.lean": "c6d6a53dadd71286cef41ef0247deb21cb6990156fde40d99b85ccfb1a4994bf",
+  "Coverage.lean": "92576e201f18e5a7a100adbb8162b6006bff20107c9e6d3a888f6bf2a76e0c37",
+  "CubeBands.lean": "535204ecdd5b88bf8bd1df6a4fc48cb727f52a1196ca8d17892ff5f9200c4ffa",
+  "Decompose.lean": "7cb058d9ecc584a178e804d3572e750740b183c870add9f120159633229428ac",
+  "Envelope.lean": "82e8bdf33d5a7cdd8c0457901d634a3387d196711096cf475f00c923af21e4d7",
+  "InfiniteTail.lean": "12c81b5a25f2ea5e687ef5be794fb17daea87525e4e40d068f6047983d8d1515",
+  "KernelFilter.lean": "404ef6407fcbe487583fa690a4a3ddcc54a5668475f78cc03a729ce954ac82f2",
+  "Pairs.lean": "43cd914a68fbe4103d7fece6c5d5ce317af01f23c1e60a55ff352ba8c1114d55",
+  "Production.lean": "a15f93e5796bafaee66aa84dc48ba0e294b470777f8cb43e39d70d63a80bcb12",
+  "Short.lean": "c0711dfc0b5c188a002a1f585b523b4539761d66689349cf5d919318932f075b",
+  "TableNine.lean": "36f42e476438fdb7a961913e45ca3b8e1d2c3b8eba90ef426d6c28f55fc5b711"
+ },
+ "status": "pass",
+ "theorems": [
+  "E137Cert.Assembly.closes",
+  "E137Cert.Assembly.hit_excludes",
+  "E137Cert.Assembly.statement",
+  "E137Cert.Bands.envelope",
+  "E137Cert.Bands.large",
+  "E137Cert.Bands.pick",
+  "E137Cert.Bands.safe_upper",
+  "E137Cert.Coverage.add_class",
+  "E137Cert.Coverage.at28",
+  "E137Cert.Coverage.at30",
+  "E137Cert.Coverage.at32",
+  "E137Cert.Coverage.capacity",
+  "E137Cert.Coverage.cost",
+  "E137Cert.Coverage.cube_of_factor",
+  "E137Cert.Coverage.divisors",
+  "E137Cert.Coverage.enough",
+  "E137Cert.Coverage.listed",
+  "E137Cert.Coverage.mult_bound",
+  "E137Cert.Coverage.primpos",
+  "E137Cert.Coverage.shrink",
+  "E137Cert.CubeBands.band_excludes",
+  "E137Cert.CubeBands.both_windows",
+  "E137Cert.CubeBands.cube_in_term",
+  "E137Cert.CubeBands.right_multiple",
+  "E137Cert.Decompose.entry",
+  "E137Cert.Decompose.powerful_form",
+  "E137Cert.Decompose.remainder",
+  "E137Cert.Decompose.split_square",
+  "E137Cert.Decompose.sq_dvd",
+  "E137Cert.InfiniteTail.contradiction",
+  "E137Cert.InfiniteTail.cost_bound",
+  "E137Cert.InfiniteTail.log_factorial_upper",
+  "E137Cert.InfiniteTail.log_threshold",
+  "E137Cert.KernelFilter.all_safe",
+  "E137Cert.KernelFilter.allowed",
+  "E137Cert.KernelFilter.filter_safe",
+  "E137Cert.KernelFilter.local_check",
+  "E137Cert.KernelFilter.ok0",
+  "E137Cert.KernelFilter.ok1",
+  "E137Cert.KernelFilter.ok10",
+  "E137Cert.KernelFilter.ok11",
+  "E137Cert.KernelFilter.ok2",
+  "E137Cert.KernelFilter.ok3",
+  "E137Cert.KernelFilter.ok4",
+  "E137Cert.KernelFilter.ok5",
+  "E137Cert.KernelFilter.ok6",
+  "E137Cert.KernelFilter.ok7",
+  "E137Cert.KernelFilter.ok8",
+  "E137Cert.KernelFilter.ok9",
+  "E137Cert.KernelFilter.tag_mod",
+  "E137Cert.Pairs.multiplier",
+  "E137Cert.Pairs.pair_excludes",
+  "E137Cert.Pairs.separated",
+  "E137Cert.Pairs.start_big",
+  "E137Cert.Short.initial",
+  "E137Cert.Short.routed",
+  "E137Cert.Short.six_classes"
+ ],
+ "tool_sha256": {
+  "exporter": "f6d3227aea5b3d57dab1923db15d99c1d81853f7a6a1c9f58fd6f38ab9571384",
+  "kernel": "d6bd1d292f1036c12f89b34121a6006db3b2c321efac143d404a1af5d1df3938"
+ }
+}

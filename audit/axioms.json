@@ -294,6 +294,76 @@
     "propext"
    ],
    "statement_sha256": "e81892a96e87038d77c072ff9c0f946096002434c711a2db634170ff8b366d55"
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+   "module": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "statement_sha256": "9e041c2c3d5853dad9c1cd0af2edee26d5fdd23188c22be52084ebc5a9267208"
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+   "module": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "statement_sha256": "d358af8c240246abdbb2aeeed4da27739b02767f495a79abaa743cbbdfc3122c"
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "statement_sha256": "6d70166a94cb15e0d2502971b0fc851fba2f6ca0061ea247fb9243fd0bd8377d"
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "statement_sha256": "c820b3665d3776ee12b70f0c5b95c76118524fb2cac6ef2f446e89d2bc255872"
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "statement_sha256": "65bddcc7c095db0867eb2aff1a955b16848557ebe0491206613a8ffa8e9c605d"
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "statement_sha256": "a8c76ccf17128ce8a66a1b715d9443beee3984eba287cb6427a4771da59852c9"
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed",
+   "module": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "statement_sha256": "8896510dbc0b61f22e8297a8a0d8a642f303fa07e4c40f63523322f73cba4351"
   }
  ]
 }

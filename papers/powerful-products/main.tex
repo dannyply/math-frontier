@@ -1,0 +1,1973 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+
+\hypersetup{pdftitle={Simple prime factors of products of consecutive integers},pdfauthor={Danny Plymesser}}
+\newcommand{\Real}{\operatorname{Re}}
+
+\title{Simple prime factors of products of consecutive integers}
+\author{Danny Plymesser}
+\date{Version 1.0.0, 16 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We give a conditional proof of Erd\H{o}s Problem~\#137.
+Assuming the spectral and progression results of OpenAI on the
+Erd\H{o}s--Mollin--Walsh conjecture and the arithmetic results of
+Section~\ref{sec:inputs}, we show that every
+product of at least three consecutive positive integers has a prime
+divisor of multiplicity one. For intervals of length at least $1050$, a reciprocal quadratic
+construction forces the largest term of a counterexample to be less
+than the cube of the length, contradicting the arithmetic lower bound. At intermediate lengths the spectral
+inequality can fall short of bounding the largest term. By retaining
+the contribution of odd valuations we bound the product of two
+squarefree kernels instead. For lengths $11$ through $28$ a single
+continued-fraction calculation then suffices above a fixed threshold.
+Ideal lattices and divisibility by prime cubes give finite searches
+for the other lengths. The supplement includes Lean proofs of the
+arithmetic inputs and a deduction for all lengths conditional on
+further estimates and finite search results. AI systems contributed to the discoveries,
+proofs and exposition. Section~\ref{sec:status} describes their use and
+the scope of verification. There has been no human mathematical review.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A positive integer $m$ is \emph{powerful} if $p^2\mid m$ for every prime
+$p\mid m$. Write $p\parallel m$ if $p$ divides $m$ exactly once, and put
+\[
+ F_k(n)=(n+1)(n+2)\cdots(n+k).
+\]
+Erd\H{o}s and Selfridge \cite{ES} proved that $F_k(n)$ is never a
+perfect power for $n\ge1$ and $k\ge2$. Erd\H{o}s asked whether
+$F_k(n)$ must have a prime divisor of multiplicity one for every
+$k\ge3$ \cite[Problem~\#137]{Bloom}.
+
+\subsection{Consecutive powerful numbers}
+The solutions of $u^2-8v^2=1$ with $v>0$ give infinitely many pairs
+$8v^2,u^2$ of consecutive powerful numbers \cite{Golomb,Walker}.
+For three terms there are two questions. One asks whether three
+consecutive integers can each be powerful \cite{Erdos76,ErdosManitoba}.
+The other asks whether their product can be powerful. If the centre
+is even, the three terms are pairwise coprime and the questions
+coincide. If it is odd, one neighbour is divisible by $2$ exactly
+once and the other by at least $4$. The prime $2$ then obstructs
+the first condition but gives no obstruction to the second.
+This distinction persists at larger lengths, where every prime
+below $k$ can divide more than one term.
+
+\subsection{Results}
+The counting argument of \cite{Counting} bounds the number of
+exceptional starts up to $x$ by $O_\varepsilon(x^{77/320+\varepsilon})$
+uniformly in $k\ge3$. We give the following conditional answer to
+Erd\H{o}s Problem~\#137. Under the stated hypotheses the count is zero.
+
+\begin{theorem}\label{thm:main}
+Assume Theorems~1.1, 3.5 and 15.3 and Lemmas~2.7 and 15.12 of
+\cite{EMW}, with the normalizations of Sections~\ref{sec:cited}
+and~\ref{sec:spectral}, and the arithmetic results in
+Section~\ref{sec:inputs}. For every $n\ge0$ and $k\ge3$ there is a
+prime $p$ such that $p\parallel F_k(n)$.
+\end{theorem}
+
+The proof also uses the finite computations in
+Sections~\ref{sec:short}--\ref{sec:lattice} and~\ref{sec:pair}--\ref{sec:large}.
+Section~\ref{sec:status} specifies which parts have been checked independently.
+
+\subsection{Method}
+The spectral inequality of \cite{EMW} assigns a gain to each of
+several terms of the interval. A total gain above one bounds the
+height of the largest term. At $k=11$ the gain obtained here is only
+$0.9972987$. We retain the contribution of primes with odd valuation.
+It bounds the product of two squarefree kernels tightly enough to
+enumerate the corresponding pairs by continued fractions.
+For shorter intervals we enumerate possible centres in ideal lattices.
+For longer ones we use divisibility by prime cubes to test the
+intervals left by the height bound.
+
+\subsection{What is not claimed}
+The conclusion concerns a single simple prime factor. The question
+whether the minimum number of such factors tends to infinity with $k$
+\cite[p.~27]{Erdos82} is stronger. The argument uses no $abc$
+hypothesis. It is conditional on the inputs in Theorem~\ref{thm:main}
+and uses finite computations. In particular, the results we use
+from the preprint \cite{EMW} of 14 December 2026 are external
+hypotheses. We have no independent verification of their proofs,
+and the Lean formalization here assumes their consequences.
+
+\subsection{Formal status}\label{sec:formalstatus}
+The Lean proofs include the arithmetic inputs, the count of terms
+divisible by prime cubes and the deduction for all lengths from
+explicit hypotheses. These hypotheses include spectral estimates
+and completeness of finite searches. A further Lean deduction supplies
+the small-start search at lengths $12$--$28$, leaving $13$ premises.
+A separate formalization of Appendix~\ref{app:premises} gives
+the same conclusion (Section~\ref{sec:status}).
+
+\begin{table}[htbp]
+\caption{Proof of Theorem~\ref{thm:main} by length. The inputs
+(i) and (ii) are given in Section~\ref{sec:inputs}. The three-term
+estimate \eqref{eq:three} and the spectral inequality \eqref{eq:spec}
+come from \cite{EMW}.}\label{tab:map}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.265\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.285\linewidth}@{}}
+\toprule
+$k$ & Input and method & Restriction & Last step\\
+\midrule
+3--5 & Progressions, \eqref{eq:three} and ideal lattices
+ & $54$ odd centres at three, six classes at four
+ & Test neighbours and delete an endpoint at five (Sections~\ref{sec:short}--\ref{sec:lattice}).\\
+\addlinespace
+6--10 & Residues, progressions and \eqref{eq:three}
+ & A centre at scale one or two
+ & Lattices for small $b$, direct tests above the cutoff (Section~\ref{sec:short}).\\
+\addlinespace
+11--28 & (i), \eqref{eq:three} and \eqref{eq:spec} with $D=10$
+ & Two kernels of product below $65\cdot10^6$ for $a>5\cdot10^8$
+ & Continued fractions and a sieve for small starts (Section~\ref{sec:pair}).\\
+\addlinespace
+29--32 & (i) and \eqref{eq:spec} with $D=28$
+ & Two kernels at most $3000$ each, or $M<31\cdot10^{16}$
+ & Pair search or four prime cubes (Sections~\ref{sec:pair}--\ref{sec:cubes}).\\
+\addlinespace
+33--359 & (i) and \eqref{eq:spec} with three forms
+ & Height bounds and at least three prime cubes
+ & Test placements of cubes (Section~\ref{sec:cubes}).\\
+\addlinespace
+360--1049 & (i), (ii) and the reciprocal quadratic in \eqref{eq:spec}
+ & A term divisible by $p^3$ with $p\ge k$
+ & Sieve its multiples below the height bound (Section~\ref{sec:large}).\\
+\addlinespace
+$\ge1050$ & (i) and the reciprocal quadratic in \eqref{eq:spec}
+ & $M<k^3$ & Contradiction to (i), with no search over starts.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Set-up}\label{sec:setup}
+\subsection{Notation}
+
+Write $a=n+1$, $M=n+k$ and $H=\log M$, with natural logarithms. Put
+\[
+ P(x)=\prod_{p\parallel x}p,\qquad
+ K(x)=\prod_{v_p(x)\ {\rm odd}}p,\qquad
+ T(x)=\prod_{p^3\mid x}p .
+\]
+Thus $x/K(x)$ is a square. If $F_k(n)$ is powerful and $p\ge k$,
+then in each term the valuation at $p$ is zero or at least two,
+and an odd valuation is at least three.
+
+\begin{table}[htbp]
+\caption{Notation by section. The interval is always $[a,M]$,
+of length $k$ and height $H$. A letter without an argument,
+such as $P$, may denote a value of the corresponding function.}\label{tab:notation}
+\centering
+\begin{tabular}{@{}lp{.71\linewidth}@{}}
+\toprule
+Sections & Quantities used there\\
+\midrule
+\ref{sec:short}--\ref{sec:lattice}
+& At the centre $N$, $P=P(N)$, $R=P(N+1)$ and $S=P(N-1)$.
+Here $h^2=N/(P b^3)$. In Section~\ref{sec:lattice}, $m$ is an ideal norm and $s,t$ are vectors.\\
+\addlinespace
+\ref{sec:spectral}--\ref{sec:forms}
+& $L$ is the spectral parameter, $R=L-1$ and $h_j$ is a target length.
+$D$ separates the branch terms, $g$ is the content and $m=k-D$ counts translations.\\
+\addlinespace
+\ref{sec:pair}--\ref{sec:cubes}
+& In Section~\ref{sec:pair}, $A,B$ are kernels and $\rho=(u,v)$
+is the common multiplier. In Section~\ref{sec:cubes}, $A,B$ are cube
+moduli and $N_k$ counts terms.\\
+\addlinespace
+\ref{sec:large}
+& $N_X/D_X=X/d$ in lowest terms, $g_X=(X,d)$ and $R=L-1$.
+There are $m=k-2x_0$ centres. The primitive target length is
+$h=\sqrt{u^2+v^2}$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Arithmetic inputs}\label{sec:inputs}
+We use the following separately formalized results obtained by the
+Erd\H{o}s--Selfridge method.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $k\ge3$ and $F_k(n)$ is powerful, then $M\ge k^3$.
+\item If $360\le k\le1049$ and $n\ge k^2$, then some prime $p\ge k$
+has odd valuation in $F_k(n)$.
+\end{enumerate}
+In particular the kernels of the terms of a putative example are
+distinct. Indeed consecutive numbers of the form $b u^2$ for fixed
+$b$ are spaced by more than $2\sqrt a$ once the smaller is at least
+$a$, and $2\sqrt a>k$ by (i). In Section~\ref{sec:large},
+(i) supplies the lower bound which contradicts the spectral upper
+bound for every $k\ge1050$. For $360\le k\le1049$, (ii) forces a
+prime cube in the interval, which makes a search over multiples
+of such cubes sufficient.
+
+\section{Results from the literature}\label{sec:cited}
+
+\subsection{Counting and finiteness}
+Tao \cite{Tao} studies products of consecutive integers with
+restrictions on their prime factors, including powerful products.
+The upper bounds in \cite{Counting} address the same counting
+problem. For an approach to finiteness in Lean under a
+Granville--Langevin radical bound see Hughes \cite{Hughes}.
+Prizmic \cite{Prizmic} reports a Lean proof of finiteness using
+OpenAI's $abc$ theorem. Finiteness still allows exceptional products.
+The role of $abc$ in questions about squarefree values and powerful
+binomial coefficients is discussed by Granville
+\cite{Granville,GranvilleBinomial}. Assuming $abc$, Venkat
+\cite[Theorem~1.1]{Venkat} identifies, for all sufficiently large
+$k$, the minimum number of simple prime factors of $F_k(n)$ with
+the number of Ramanujan primes at most $k$. We do not use these
+conditional estimates or the effective $abc$ estimate of \cite{ABC}.
+
+\subsection{Progressions and products}
+Bajpai, Bennett and Chan \cite{BBC} study arithmetic progressions of
+squarefull numbers. Chan \cite{Chan} treats a restricted case of
+three consecutive powerful numbers with a cube in the middle.
+Sahir \cite[\S10]{Sahir} gives the parity reduction for the product
+of three consecutive integers. The computational review in
+\cite{Community} reports an exclusion for centres $1<N\le10^{18}$.
+For bounded ranges and particular families see also Kawane
+\cite{Kawane} and, for triples containing a cube-full term, Jain
+\cite{Jain}.
+We use the parity reduction. Our treatment of odd centres uses a
+kernel-dependent height bound and covers the full resulting range
+without assuming that finite check.
+
+\subsection{The estimates used here}
+We use Theorem~1.1 of \cite{EMW} for progressions of three powerful
+numbers of common difference one or two. We also use the spectral
+inequality of \cite[Theorem~3.5]{EMW}, with the local estimate of
+\cite[Lemma~15.12]{EMW}. We give its normalizations in
+Section~\ref{sec:spectral}, where we choose the quadratic forms to
+which it is applied. For short intervals the following consequence
+from the same paper suffices.
+
+For $N\ge2$ set
+\[
+ E_+(N)=\prod_{p^m\parallel N,\ m\ge4}p^{m-3},\qquad
+ W_*(N)=N T(N)^{3.09}E_+(N)^{1.801}.
+\]
+With $A_0=2-19/(6\sqrt3)$ and $Y=2-2/\sqrt3$, the case $D=1$
+of \cite[Theorem~15.3]{EMW} gives
+\begin{equation}\label{eq:three}
+ A_0\log W_*(N)<C_2+Y\log P(N)+\frac{7}{2\sqrt3}\log P(N^2-1).
+\end{equation}
+The upper bounds for $C_2$ at $v_2(N)=0,1,2,\ge3$ are respectively
+$15.625,14.22431,13.1952,13.3491$. Throughout the short-interval
+argument write
+\begin{equation}\label{eq:bh}
+ N=P b^3 h^2,\qquad P=P(N),\qquad b=K(N)/P .
+\end{equation}
+Here $b$ is squarefree, $(P,bh)=1$, and
+$P b^{6.09}h^2\le W_*(N)$. Hence a bound on $W_*$ first bounds $b$,
+and for each $b$ it bounds $h$.
+
+\section{Short intervals}\label{sec:short}
+
+\subsection{Three, four and five terms}
+For three terms write $N=a+1$. If $N$ is even the three terms are
+pairwise coprime, so each is powerful. This contradicts
+\cite[Theorem~1.1]{EMW}. For $N$ odd one neighbour has a simple
+factor $2$, which ceases to be simple in the product since $4$ divides
+the other neighbour \cite[after Theorem~1.2]{EMW}. Here we use
+$(N,N^2-1)=1$, which gives $P(N)=P(N^2-1)=1$. Thus $\log_2 W_*(N)<131.27$ by
+\eqref{eq:three}. Since $N=b^3h^2$, this implies
+$b^{609}<2^{13127}<3\,081\,088^{609}$.
+We enlarge the search to $b\le3\,081\,255$ and
+$N b^{3.09}\le2^{131.30}$, imposing both cutoffs independently.
+Within this range we enumerate $N>1$ for which $N$ and the odd part
+of $N+1$ are powerful.
+The enumeration in Section~\ref{sec:lattice} gives $54$ distinct
+centres. For each there is a certified odd prime $p\parallel N-1$.
+
+For four terms the only primes which can occur simply in a term
+are $2$ and $3$. Neither triple can have powerful product. Testing
+these two assertions for $a$ modulo $36$ leaves the following cases.
+The centre is $N=a+1$ for $a\equiv3,9,21$ and $N=a+2$ otherwise.
+The last two columns give the relaxed bound on $\log_2(Nb^{3.09})$
+and the number of nontrivial records, counting a centre once
+for each search mode in which it occurs.
+\[
+\begin{array}{cccrr}
+\toprule
+ a\bmod36&P(N)&P(N^2-1)&\text{bound}&\text{records}\\
+\midrule
+9,24&2&1&124.50&12\\
+3,30&1&3&130.85&59\\
+12,21&2&3&143.12&26\\
+\bottomrule
+\end{array}
+\]
+Here $N$ is even. In the middle row \eqref{eq:three} gives
+\[
+ \log_2(N b^{3.09})<
+ \frac{13.3491+7\log3/(2\sqrt3)}{A_0\log2}<130.80.
+\]
+The integer part of $2^{13080/609}$ is $2\,920\,598$, since
+\[
+ 2\,920\,598^{609}<2^{13080}<2\,920\,599^{609}.
+\]
+The search used the slightly larger cutoff $b\le2\,935\,005$.
+The relaxed exponent $130.85$ applies within that range.
+The search allows extra centres. There are $86$ distinct values of
+$N$ among the $97$ records. Imposing the indicated centre residues
+modulo $36$ leaves $9,4,1$ records respectively. Already for the
+full list, each $N-1$ has a simple prime at least $5$.
+In the last row it suffices to search $b\le9\,930\,005$. Above this limit
+$18b^{6.09}>2^{143.12}$, so $h$, which is odd, equals one.
+But $2b^3\equiv0,2,7\pmod9$ whereas $N\equiv4,5\pmod9$.
+
+\subsection{Deleting an endpoint}
+Suppose that the product of $s+1$ consecutive terms is powerful.
+A prime $p$ occurring simply after deletion of an endpoint must
+divide that endpoint as well, so $p\le s$. The remaining product
+is divisible by $s!$, so $p^2\nmid s!$. For $s=4,6,10$ the only
+possibilities are respectively $3,5,7$. In each case $p\nmid s$,
+so one may delete an endpoint not divisible by $p$. This leaves
+a powerful product of length $s$. In particular the exclusion at
+length four implies that at five, and six implies seven. The
+implication from ten to eleven gives a second check at the first
+length treated in Section~\ref{sec:pair}.
+
+\subsection{Choosing a centre}\label{s:centres}
+For $6\le k\le10$ inspect $a$ modulo $\prod_{p<k}p^2$. Reject a
+residue if some $p<k$ divides just one term and divides it simply.
+In any remaining interval a subproduct is powerful precisely when
+there is no such single simple occurrence within the subinterval,
+under our assumption about primes $p\ge k$. Reject a residue if
+it forces a powerful subproduct of an already excluded length, or
+three individually powerful terms in progression of difference two
+\cite[Theorem~1.1]{EMW}. We can also use the preceding searches
+at any interior even centre with their prescribed simple parts.
+
+One qualification is needed here. The congruence modulo $9$ used
+in the last row of the table need no longer hold. In the omitted
+range up to $b=10\,538\,837$ we still have $N=2b^3$. For an
+unscaled centre one tests the four possible interior positions of
+$N$ in a six-term interval. A simple occurrence of a prime at least
+$11$ in each such placement suffices, since the prime occurs only
+once in the full interval. This test, including the explicit witnesses
+for the last $162$ values of $b$, excludes the additional range.
+
+For $k=6,7,8$ testing subintervals of lengths three through five and the
+step-two progressions leaves an even interior centre $N$ with
+\[
+ P(N)=3\ \text{or}\ 6,\qquad P(N-1)=P(N+1)=1,\qquad
+ N\equiv2,3\pmod5
+\]
+whenever none of the preceding exclusions applies. The modulus is
+$900$ for $k=6,7$ and $44100$ for $k=8$. For $P=3,6$ respectively,
+\eqref{eq:three} gives $b\le709\,330,\,2\,559\,690$. For $P=3$ the lattice search through
+$b=10\,000$ gives $14$ centres. For $P=6$ it gives none through
+$b=100\,000$. Each of the $14$ has a simple odd prime on
+the left. Direct enumeration of $(b,h)$ above the two cutoffs gives
+no remaining placement.
+
+For $k=9,10$ the same residue tests give the counts below. The
+columns successively impose the condition on the entire product,
+the exclusions at lengths $3$ through $8$, the progression test,
+and the previous unscaled centre exclusions.
+\[
+\begin{array}{crrrr}
+\toprule
+ k&\text{entire product}&\text{subintervals}&\text{progressions}
+ &\text{centres}\\
+\midrule
+ 9&14\,364&1\,224&1\,008&528\\
+ 10&22\,500&3\,592&3\,004&1\,488\\
+\bottomrule
+\end{array}
+\]
+The first modulus is $44100=2^2 3^2 5^2 7^2$. We need one more
+binary digit to examine the even terms after division by two.
+For each surviving residue $a_0$ test $a_0$ and $a_0+44100$ modulo
+$88200$. For $d=1,2$ the resulting list runs from
+$\lceil a/d\rceil$ to $\lfloor M/d\rfloor$.
+
+\smallskip\noindent\emph{Claim.} These two lifts suffice for the simple-prime
+tests on both lists.
+\begin{proof}
+Shifting $a$ by $88200$ shifts both endpoints and each intervening
+entry by $88200/d$, a multiple of all four prime squares. Thus the
+positions at which each of $2,3,5,7$ occurs simply are unchanged.
+Any larger prime divides at most one original term and is prime to
+$d$, so it cannot occur simply in either list of a counterexample.
+\end{proof}
+Apply the
+subinterval and progression tests to each list. Among the interior
+even centres $N$ of either list choose one covered by an earlier
+pair search if possible, then one with least upper bound from
+\eqref{eq:three}. The following table gives the remaining possibilities.
+Here $R=P(N+1)$, $S=P(N-1)$, $N b^{3.09}<2^E$, and $b_0$ is the
+last value assigned to the lattice search. Both orders of unequal
+$R,S$ are included.
+\begin{equation}\label{eq:shortrange}
+\begin{array}{ccrrr}
+\toprule
+ P&R,S&E& b_{\max}&b_0\\
+\midrule
+ 1&1,5&140&7\,836\,395&100\,000\\
+ 1&1,7&146&15\,013\,062&150\,000\\
+ 2&1,3&144&10\,538\,837&9\,930\,005\\
+ 3&1,1&120&709\,330&10\,000\\
+ 3&1,5&148&15\,900\,800&200\,000\\
+ 6&1,1&133&2\,559\,690&100\,000\\
+ 7&1,1&126&1\,224\,203&8\,192\\
+ 14&1,1&139&4\,417\,663&100\,000\\
+\bottomrule
+\end{array}
+\end{equation}
+For example the bounds on $b$ are the integer parts of
+\[
+ \exp\left(\frac{C_2+(Y-A_0)\log P+
+             7\log(RS)/(2\sqrt3)}{6.09 A_0}\right),
+\]
+taking $C_2=14.22431$ for even $P$ and $13.3491$ otherwise.
+For each allowable $N\bmod44100$ we retain the classes of $b\bmod210$
+for which \eqref{eq:bh} is possible modulo the four prime squares.
+At an odd prime a unit lift changes the right side by a square
+factor, and a nonunit cube vanishes. At $2$ use that $N$ is even.
+
+On $2^i\le b<2^{i+1}$ a safe integer cutoff for $N$ is
+$\lfloor 2^{E+16}/(b^3\lfloor 2^{16+0.09i}\rfloor)\rfloor$.
+The inner floor is obtained by taking an integer hundredth root.
+For $P=3,6$, $R=S=1$ and $b\le b_0$, the search reuses
+the earlier pair list when $P b\equiv2,3\pmod5$. In these rows
+$5\nmid N$ by the centre table, so $N=P b(bh)^2$ also lies in
+one of these two classes. To check the earlier height cutoffs,
+retain the constants in \eqref{eq:three} before rounding to $E$.
+Here $N b^{3.09}$ still contains $P$. The coefficient of
+$\log P$ is $Y$ in this comparison, whereas dividing by $P$
+to bound $b^{6.09}$ above gives $Y-A_0$. Since $RS=1$,
+\[
+ \log_2(N b^{3.09})<
+ \frac{C_2+Y\log P}{A_0\log2}
+ <\begin{cases}119.96&P=3,\\132.23&P=6.\end{cases}
+\]
+Both fit the earlier searches, since $119.96<120$ and
+$2^{132.23}<20\cdot2^{128}$. Every centre on the earlier lists
+has a simple prime in $N-1$ itself. This excludes the pair even
+when the centre was obtained after division by two.
+
+Above $b_0$ enumerate $h$ in the permissible residue classes. A
+witness in a six-term interval around $N$ need not transfer to
+$2N$. We therefore check these ranges afresh for scaled centres.
+A simple prime at least $11$ within distance $d$ of $dN$ excludes
+every placement with this centre. So do two such occurrences on
+opposite sides at distances with sum at most $9$. Otherwise test
+$(N+1)/R$ and $(N-1)/S$ for powerfulness. After trial division up
+to the next possible prime $p$, a powerful remainder below $p^5$
+must be a square or a cube. An odd exponent would require at least
+three factors and a different prime at least two more.
+The direct part of \eqref{eq:shortrange} comprises $731\,130\,596$
+trials with $31\,766$ further checks, none unresolved.
+
+\subsection{Shortening the searches}\label{sec:shorten}
+
+We can shorten the enumeration by using both neighbours of a
+centre, even when the search tests only the right neighbour.
+
+\begin{lemma}\label{lem:cuberoot}
+For each integer $3\le b\le16\,000\,000$ there is a prime
+$p\ge11$ occurring simply in $b^3-1$ or $b^3+1$.
+\end{lemma}
+\begin{proof}
+If $p\ge11$ occurs simply in $b-1$, it does not divide
+$b^2+b+1=(b-1)(b+2)+3$, so it occurs simply in $b^3-1$.
+Otherwise write $b-1=cz^2$ with $c$ squarefree. Put $e=(c,210)$
+and $u=c/e$. Every prime of $u$ exceeds $7$ and divides $z$.
+Consequently
+\[
+ b=1+eu^3v^2,\qquad e\mid210,\quad u,v\ge1.
+\]
+The sum of $\lfloor\sqrt{15\,999\,999/(eu^3)}\rfloor$ over $e,u$
+is $51\,597$, where we sum over every $u\ge1$, including those
+divisible by $2,3,5$ or $7$. This enlarges the set to be checked
+and counts repetitions as well as the single case $b=2$.
+For each remaining entry the certificate gives a prime and checks
+both divisibility and nondivisibility by its square. The proof of
+\path{Cube.cubes} in \path{lattice/CubeClosure.lean} verifies that
+the tables run through the full ranges of $u$ and $v$.
+\end{proof}
+
+At length three, $h$ is odd and the lemma excludes $h=1$.
+At length four, substituting $P b^3h^2$ for $N$ modulo $36$
+gives the three lower bounds on $h$ below. For example, if
+$N\equiv10,26\pmod{36}$, then $P=2$, $h$ is odd and
+$2b^3h^2\equiv\pm1\pmod9$. Thus $h\equiv\pm2\pmod9$, so $h\ge7$.
+
+At lengths nine and ten, all the retained centre residues with
+$P=1$ satisfy $N\equiv\pm1\pmod9$ and $5\nmid N$. Hence
+$h\equiv\pm1\pmod9$. If $h=1$, then $b\ge3$ by $M\ge k^3$.
+Lemma~\ref{lem:cuberoot} excludes both placements, since doubling
+a neighbour preserves its simple odd prime. This gives $h\ge8$.
+When $RS=5$ the centre table further gives $2\le N\bmod7\le5$.
+For $h=8$ we would have $N\equiv b^3\equiv0,\pm1\pmod7$.
+The next possibility, $h=10$, contradicts $5\nmid N$.
+
+Write $m$ for the resulting lower bound on $h$ and $E$ for an
+upper bound on $\log_2(Nb^{3.09})$. Each entry $B$ in the last
+column satisfies
+\[
+ (Pm^2)^{100}b^{609}\le N^{100}b^{309}\le 2^{100E}
+      <(Pm^2)^{100}(B+1)^{609}.
+\]
+\[
+\begin{array}{clcrrr}
+\toprule
+k&\text{Centre condition}&P&m&E&B\\
+\midrule
+3& N\text{ odd}&1&3&131.27&2\,147\,899\\
+4& N\equiv10,26\pmod{36}&2&7&124.50&671\,575\\
+4& N\equiv4,32\pmod{36}&1&2&130.80&2\,326\,009\\
+4& N\equiv14,22\pmod{36}&2&5&143.12&6\,244\,174\\
+9,10& RS=5&1&17&140&3\,282\,021\\
+9,10& RS=7&1&8&146&8\,322\,039\\
+\bottomrule
+\end{array}
+\]
+The bounds $b\le B$ apply to a counterexample. The counts above
+refer to the original, larger ranges.
+
+\section{The pair enumeration}\label{sec:lattice}
+
+We give the details of the finite search used in Section~\ref{sec:short}.
+It is an adaptation of \cite[\S16]{EMW}. Factoring the right neighbour
+in an imaginary quadratic order avoids a search over units of positive
+rank.
+
+\begin{lemma}\label{lem:pair}
+Let $N=P b^3 h^2$ be even as in \eqref{eq:bh}, and suppose that
+$R=P(N+1)$ is one or a prime. Put $K=P b$, $\omega=\sqrt{-K}$
+and $\mathcal O=\Z[\omega]$. There are ideals $I,J$ of norms $R,m$
+respectively, where
+\[
+ J=(m,x+\omega),\quad mc=x^2+K,\quad
+ 0\le2x\le m\le c,\quad (m,2x,c)=1,
+\]
+and primitive vectors $t\in\bar I J^3$, $s\in I\bar J^2$ such that
+\begin{equation}\label{eq:lattice}
+ \Real(t^2s^3)=\pm R^2m^6,\qquad
+ q(t)^2 q(s)^3=(N+1)/R .
+\end{equation}
+Here $q$ on an ideal is the squared complex absolute value divided
+by its index in $\mathcal O$.
+\end{lemma}
+
+\begin{proof}
+The element $\alpha=1+bh\omega$ has odd norm $N+1$ prime to $K$.
+Its ideal and the conjugate ideal are coprime since their sum contains
+$2$. All prime divisors are away from the possible conductor $2$.
+Writing each exponent at least two as a sum of twos and threes gives
+\[
+ (\alpha)=I U^2 V^3 .
+\]
+Take $I=\mathcal O$ if $R=1$. Otherwise the possibilities are
+$(R,r+\omega)$ for the roots of $r^2\equiv-K\pmod R$.
+
+Take an integral invertible ideal $J$ of least norm in the class
+$[UV]^{-1}$. It is primitive. The gcd of the second coordinates of
+its elements divides the first coordinates too, by multiplication
+by $\omega$, so this gcd is one. Triangular reduction gives the
+displayed basis with $|2x|\le m$, and we can conjugate the whole
+factorization. The conjugate of $(x+\omega)J^{-1}$ is integral in
+the class of $J$, giving $c\ge m$. The relation $J\bar J=m\mathcal O$
+gives the primitivity condition on $(m,2x,c)$. In particular $3m^2\le4K$.
+
+Both $U\bar I J^3$ and $VI\bar J^2$ are principal by the class
+relation $[I][U]^2[V]^3=1$. For generators $t,s$, their product
+$t^2s^3$ generates $(\alpha)R^2m^6$. Units can be absorbed in the
+generators since $(2,3)=1$. Division of either vector by a rational
+prime in its lattice would put that prime as an ideal factor into $U$
+or $V$, which is impossible by coprimality with the conjugate.
+Taking real parts and norms proves \eqref{eq:lattice}.
+\end{proof}
+
+\subsection{Odd centres at length three}
+Here $P=1$, $K=b$. For $b\equiv1\pmod4$, the prime
+$I=(2,1+\omega)$ satisfies $I^2=(2)$ and occurs once in $(\alpha)$.
+Write $(\alpha)=IU^2V^3$ and take $[J]=[IUV]^{-1}$.
+The principal ideals are now $UJ^3,VI\bar J^2$. The right sides
+in \eqref{eq:lattice} become $\pm2m^6$ and $(N+1)/2$.
+
+For $b\equiv3\pmod4$ take the maximal order and $\alpha/2$, of trace
+one and norm $(N+1)/4$. The simple part of this norm is $R=1$ unless
+$v_2(N+1)=3$, when $R=2$ and we try both primes above $2$.
+The preceding proof applies with trace in place of real part,
+right sides $\pm R^2m^6,(N+1)/(4R)$, and
+$J=(m,(r+\omega)/2)$, $4mc-r^2=b$, $1\le r\le m\le c$,
+$(m,r,c)=1$.
+
+\subsection{Enumeration and completeness}
+At least one normalized norm in \eqref{eq:lattice} is at most the
+fifth root of the upper bound on the right. Try both choices.
+A reduced lattice basis $u,v$ with
+$-|u|^2/2\le\langle u,v\rangle\le0$ and $|u|\le|v|$
+gives three sectors with successive rays $u,u+v,v,-u$.
+They cover up to sign and consecutive rays form a basis with
+nonnegative inner product. Enumerate the primitive short vectors
+in these coordinates. For the other lattice test boundary rays
+and insert sums of adjacent rays recursively. The subtractive
+Euclidean algorithm reaches each primitive interior vector, and
+the norm of the sum is a lower bound for all interior norms.
+
+For fixed short vector the remaining real-part or trace equation,
+divided by its right-hand factor, is a binary form equal to $\pm1$.
+The coefficients before binomial factors are integral by ideal
+multiplication. If all have the same weak sign there is no interior
+solution. A nonzero mixed term has multiplicity at least two, and
+two nonzero endpoint terms also suffice. A sole endpoint monomial
+is impossible since the real part of a nonzero scalar times a
+second or third power has distinct real projective zeros.
+These two stopping tests suffice for the subdivision.
+
+In the real-part case write the two rays as $u+v\omega,w+z\omega$, where
+$\omega^2=-K$, and the multiplier as $r+s\omega$. Before division
+by the common denominator, the real-part forms have discriminants
+in the following normalizations, with $D=uz-vw$ and $Q=r^2+Ks^2$.
+For coefficients $(a,2b,d)$ and $(a,3b,3c,d)$ one obtains
+\[
+ ad-b^2=-KQD^2,\qquad
+ a^2d^2-6abcd+4ac^3+4b^3d-3b^2c^2=-4K^3Q^2D^6.
+\]
+Neither vanishes. Dividing by a nonzero common factor preserves
+nonvanishing, as does either substitution $(i,j)\mapsto(i+j,j)$
+or $(i,j)\mapsto(i,i+j)$. Thus the same sign test is valid at every
+stage. The norm of the inserted ray increases strictly down either
+branch because the adjacent inner products are nonnegative.
+
+\subsection{An integral version of the reduction}
+The Lean proof uses an alternative to the least-ideal argument.
+Let $\alpha$ denote the element of the order used above (the
+element of trace one in the half-integral case). Put
+$\operatorname{Norm}(\alpha)=R u^2v^3$ and $g=uv$.
+In the ordinary even-centre and trace-one cases start with
+\[
+ J=(g,\bar\alpha),\qquad t=u\bar\alpha,\qquad s=\alpha.
+\]
+For instance $\alpha t=R g^3$. Since the trace of $\alpha$ is
+coprime to $g$, the factor $\alpha$ is invertible modulo $J^3$.
+This gives $t\in J^3$, and $t\in(R,\bar\alpha)$ supplies the
+remaining coprime factor. Likewise $\bar\alpha s$ is a multiple
+of $g^2$. In the ramified case at two take $R=2$ and double the
+initial index and both vectors. Here $(2,\alpha)^2$ contains
+$2$ since it contains both $4$ and $\operatorname{Norm}(\alpha)$,
+twice an odd number.
+
+Write $J=(m,z)$ with second coordinate of $z$ equal to $\pm1$.
+Translate $z$ by an integral multiple of $m$ to make
+$|\operatorname{Tr}(z)|\le m$. If $\operatorname{Norm}(z)=mc$
+with $c<m$, put $J'=(c,\bar z)$. The identity
+$mJ'=\bar z J$ gives integral vectors
+\[
+ t'=(\bar z/m)^3t,\qquad s'=(z/m)^2s .
+\]
+The norms divided by the new lattice indices are unchanged, and
+the product $t^2s^3$ is multiplied by $(c/m)^6$. Since $m$ decreases,
+the process reaches a reduced form. This is the descent checked
+in \path{Entry.reduce}.
+
+The lattice bases used in the sign test can be chosen independently
+of the sought vectors. Among pairs of positive determinant take one
+of least determinant. Division with remainder in each coordinate
+shows that this pair spans the lattice. Order its vectors $x,y$ by
+norm and choose the sign of $y$ so that $p=-\langle x,y\rangle\ge0$.
+With $d=\operatorname{Norm}(x)$, if $2p>d$, replace $y$ by $y+nx$,
+where $n=\lfloor p/d+1/2\rfloor$. This preserves the span and
+changes the sum of norms by $n(nd-2p)<0$. Iteration gives
+$2p\le d$, the condition for the three sectors above.
+
+For the sign test the formal proof uses the identity
+\[
+ \operatorname{Norm}(y)x^2-\operatorname{Tr}(x\bar y)xy+
+ \operatorname{Norm}(x)y^2=0
+\]
+for adjacent rays $x,y$. Apply the real part or the trace after
+multiplication by the fixed factor. In degree three first multiply
+also by $x$ or $y$. If all mixed coefficients vanish, this relation
+precludes a single nonzero endpoint coefficient. It works in
+both orders without a separate discriminant calculation.
+
+For \eqref{eq:shortrange} the searches for $P=2$ use the earlier
+pair results. The cases $(P,R,S)=(3,1,1),(7,1,1)$ have respectively
+$66$ and $128$ further pieces. The other $2\,548$ pieces divide
+the ranges of $b$ and the first coordinate of the short vector into
+disjoint intervals and residue classes. All $2\,548$ return zero
+candidates. These searches complete the exclusions for $k=9,10$.
+
+\section{The spectral inequality}\label{sec:spectral}
+
+A square divisor of a term contributes a gain on a rational
+line. The inequality below adds such gains provided no single
+line takes too much of the total weight. After summation the
+gains supply a multiple $GH$ of the height against a cost with
+leading term $H$. If $G>1$ this can bound $H$. When $G<1$,
+we must keep track of which terms supplied the gain.
+
+We give the normalizations, since an error in the coefficient of the
+height would change the conclusion at the shortest lengths. We use
+\cite[Definitions~3.1--3.4 and Theorem~3.5]{EMW} over $\Q$.
+The parameters here replace those of the ideal lattice. In particular
+$R$ will denote the length parameter $L-1$ throughout the spectral
+argument. Let $L>1$, $B=\log L$, $R=L-1$ and
+\[
+ \Theta=\frac{L(1-\gamma+\log(L/(L-1)))+\log(L-1)}{2(L-1)}
+                 -\tfrac12\log(2\pi\exp(1)),
+\]
+where $\gamma$ is Euler's constant. In a totally imaginary Galois
+field $E/\Q$ of degree $e$, let $T_\lambda$ consist of the conjugates
+of an integral row $\lambda$ of length two. We require $T_\lambda$ to have rank two.
+Put
+\[
+ \Xi=I_2+\exp(-4B/e)T_\lambda^*T_\lambda,\quad
+ j_\lambda=\tfrac12\operatorname{avg}\log\det\Xi,\quad
+ S_v=\tfrac12j_\lambda+\operatorname{avg}
+                  \log\|\alpha_v\Xi^{-1/2}\|_2 ,
+\]
+where the averages are over the complex embeddings. At $v\mid p$
+write $n_v=[E_v:\Q_p]/e$ and let $\delta_v$ be the smaller of the two
+entry valuations, in units with $\nu_v(p)=\log p$.
+Complete the primitive row $\alpha_v$ to a unimodular basis
+$(\alpha_v,\beta_v)$ and write $\lambda=r(\alpha_v+s\beta_v)$.
+For clarity, the two local bounds of \cite[Definition~3.2]{EMW} are
+\[
+ \nu_v(s)\ge c_v,\qquad \nu_v(\theta b_s)\ge d_v,\qquad
+ s=[s^\flat]+\xi b_s\pmod{\xi^2},
+\]
+where $c_v\ge0$ and $d_v\le c_v$. On the left of the congruence
+we use the canonical algebraic lift. The bracket is the Teichm\"uller lift of a compatible system
+of $p$-power roots, with $\theta([s^\flat])=s$. Here $\xi$ generates
+the kernel of evaluation. The bounds must hold for every embedding inducing $v$.
+The lift may depend on the embedding, but the flag and $s$ are fixed
+at $v$. For weights $w_v\ge0$ put
+\[
+ \Psi_v=\int_{1/L}^1\min(w_v,2c_v/u-w_v,d_v/u)\,\frac{du}{u}.
+\]
+The three parameters vanish outside a finite set. If half the total
+weight $\sum n_v w_v$ exceeds the largest weight on one rational line
+by more than $R$, then
+\begin{equation}\label{eq:spec}
+ \frac1R\sum_{v\ {\rm finite}}n_v(\Psi_v-w_v S_v)
+ \le j_\lambda-2\sum_{v\ {\rm finite}}n_v\delta_v
+          +2B+4B/e+4\Theta .
+\end{equation}
+
+\subsection{Local contributions}
+Suppose $s$ is locally rational with $v_p(s)=c\ge2$.
+By \cite[Lemma~15.12]{EMW} we can use $c_v=c\log p$ and
+$d_v=y c_v$ with $y=1-1/l$, $2\le l\le c$ integral.
+Indeed the local estimate is $(c-1)\log p$, which is at least
+$yc_v$. For a reference length $1\le h<L$ take $w_v=t c_v$. In units of $c_v$ the minimum is $t$ up to $y/t$, then
+$y/u$ up to $(2-y)/t$, and $2/u-t$ thereafter, with each interval
+restricted to $[1/L,1]$. Integrating gives the following choices
+and values of $g_l(h)=(\Psi_v-w_v\log h)/(R c_v)$.
+\begin{equation}\label{eq:gain}
+\begin{array}{ccc}
+\toprule
+ &t&g_l(h)\\
+\midrule
+ h\le Ly/(2-y)&\sqrt{y(2-y)L/h}&(2t-2)/R\\
+ h>Ly/(2-y)&Ly/h&y(L/h-1)/R\\
+\bottomrule
+\end{array}
+\end{equation}
+Indeed the logarithmic terms are respectively
+$t\log(y(2-y)L/(ht^2))$ and $t\log(Ly/(ht))$, both zero.
+The choices maximize the integral less the length term, by
+differentiation on either side of the second breakpoint. Thus the
+gain increases weakly with $l$, also clear from the pointwise minimum.
+Write $[x]=10^{-7}\lfloor10^7x\rfloor$. For a target of length
+$h_j$ we use
+\begin{equation}\label{eq:v}
+ v_j=[g_2(h_j)],\qquad d_j=3([g_3(h_j)]-v_j),\qquad G=\sum_j v_j .
+\end{equation}
+The distinction between the first two orders is the source of the
+kernel estimate below.
+
+At an inactive place use the coordinate order making the ratio
+integral, with $w_v=c_v=0$. The integrand before the factor $du/u$
+is then $d_v/u$, since $d_v\le0$. Thus $\Psi_v=(L-1)d_v$ and moving
+this term to the right of \eqref{eq:spec} costs $-n_v d_v$.
+
+\begin{lemma}[Inactive places]\label{lem:loss}
+For a primitive integral binary quadratic of nonzero discriminant
+$\delta$, the inactive loss $-d_v/\log p$ can be bounded as follows
+at a place over $p$. At odd $p$ the loss is zero except for
+$v_p(\delta)=1$, when it is at most $1/2$. At $2$ it is zero
+for odd $\delta$. For even $\delta$ the bounds are
+\[
+\begin{array}{c|ccccc}
+ v_2(\delta/4)&0&1&2&3&\ge4\\ \hline
+ \mathrm{loss}&1&3/2&1&1/2&0 .
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Normalize $v_p(p)=1$. Simple
+projective roots lift over an unramified extension and have zero
+defect by \cite[Lemma~15.12]{EMW}. This includes the case where
+both outside coefficients are nonunits, for then the middle
+coefficient is a unit by primitivity. Otherwise, after interchanging
+coordinates if necessary, we have a unit leading coefficient.
+
+Write $w^2=A$ with $0\ne A\in\mathbb Z_p$, and put $r=v_p(w)$.
+Fix an embedding into $\C_p$. The base field $F_0$ of
+\cite[Definition~3.2]{EMW} is the closure of $F=\Q$, so we use
+$A_{\Q_p}$ with uniformizer $p$ even when $r=1/2$ and
+$\Q_p(w)/\Q_p$ is ramified. By \cite[Lemma~2.7]{EMW} the
+algebraic number $w$ has a canonical lift in $\mathcal D_{\Q_p}$.
+Choose compatible $p$-power roots of $w$ in $\C_p$, giving a bracket
+lift $Z=[w^\flat]\in A_{\Q_p}$. Write $\theta$ for evaluation,
+$\xi$ for the generator of its kernel and $G_{\rm loc}$ for the
+Gauss valuation. Thus $G_{\rm loc}(Z)=r$ and
+$G_{\rm loc}(\xi)=v_p(p)=1$.
+Since $\theta(A-Z^2)=0$, write $A-Z^2=\xi U$ in the integral ring.
+Both summands on the left have Gauss valuation $2r$. Dividing
+by $\xi$ loses at most one unit. Independently, integrality gives
+$G_{\rm loc}(U)\ge0$, a bound we need at $p=2$ when $r=0$. Hence
+\[
+ v_p(\theta U)\ \ge\ G_{\rm loc}(U)\ \ge\ \max(0,2r-1).
+\]
+Write the canonical lift of $w$ as $Z+\xi u$ modulo $\xi^2$.
+Squaring gives $A-Z^2=2Z\xi u$ modulo $\xi^2$. Cancelling $\xi$
+and applying $\theta$ gives $2w\,\theta u=\theta U$. Thus
+\[
+ v_p(\theta u)\ge \max(0,2r-1)-r-v_p(2).
+\]
+We retain only the negative part of this bound. The transfer lemma
+\cite[Lemma~15.12]{EMW} shows that adding an integral rational
+element and dividing by a rational unit preserve the defect bound.
+
+At an odd prime the quadratic formula permits $A=\delta$. Only
+$r=1/2$ gives a loss. At two an odd discriminant gives simple
+reduction. Otherwise the middle coefficient is even and completing
+the square gives $A=\delta/4$ without dividing the resulting root
+by two. Substituting $r=0,1/2,1,3/2$ and $r\ge2$ gives the five
+entries in the table.
+\end{proof}
+
+\section{Quadratic forms and squarefree kernels}\label{sec:forms}
+
+We use the two roots of a quadratic to collect contributions on
+two lines at a single shift. Each root must be close to a different
+line. Lemma~\ref{lem:lines} gives the precise separation needed.
+
+Use the following forms $F_X=A u^2+B_1uv+C v^2$. The last two
+columns give the factor $d_Q$ in the discriminant and a multiple
+$g_0$ of the content $g=(A,B_1,C)$.
+\begin{equation}\label{eq:forms}
+\begin{array}{rllcrr}
+\toprule
+ D&F_X& L&G&d_Q&g_0\\
+\midrule
+10 &(X+5)(u^2+v^2)-10uv&8 &0.9972987&4&10\\
+28 &(X+28)(u^2-uv)+(X+7)v^2&11&1.1823966&3&21\\
+99 &(X+99)u^2+2Xv^2&18&1.2835966&8&198\\
+130&X(u^2+v^2)-130uv&17&1.4856906&4&130\\
+\bottomrule
+\end{array}
+\end{equation}
+Write $\Delta=-d_Q X_-X_+$, with $(X_-,X_+)=(X,X+D)$ except
+in the last row where $(X_-,X_+)=(X-65,X+65)$. Take all $m=k-D>0$
+translations $X_i$ for which $X_-=a+i$, $0\le i<m$. For each
+interior shift $j$ for which $F_{-j}$ splits over $\Q$, use the two
+primitive zeros $\alpha,\beta$, up to sign. Their values under the
+coefficient form of $X$ agree, say $q_j$, so
+$F_X(\alpha)=F_X(\beta)=q_j(X+j)$. Put
+$s_j=|\det(\alpha,\beta)|$ and $h_j^2=2q_j/\sqrt{d_Q}$.
+For example the first row gives
+\[
+\begin{array}{c|rrrrr}
+ j&1&2&5&8&9\\ \hline
+ q_j&5&10&1&10&5\\
+ s_j&3&8&1&8&3
+\end{array}
+\]
+and the second gives $j=1,3,7,12,16,21,25,27$.
+A line determines its shift, since $q_j>0$.
+
+\subsection{The height cost}
+Take $E=\Q(z)$ where $F_X(z,1)=0$, and $\lambda=t(Az,A)$ for
+positive integers $t$ tending to infinity. Then $e=2$ and
+\[
+ \Xi=I_2+\exp(-2B)t^2 A
+  \begin{pmatrix}2C&-B_1\\-B_1&2A\end{pmatrix},
+ \qquad
+ \sum_v n_v\delta_v=\log(tA)+\tfrac12\log(g/A)
+\]
+with the sum over finite places. The second identity follows by
+multiplicativity of the Gauss norm applied to the two linear factors
+and the leading coefficient. The determinant of the displayed inner
+matrix is $-\Delta$. Taking its inverse and the limit gives
+\begin{align*}
+ j_\lambda-2\sum_v n_v\delta_v
+    &=\tfrac12\log(-\Delta)-\log g-2B+o(1),\\
+ S_v&=\tfrac12\log(2F_X(\alpha)/\sqrt{-\Delta})+o(1)
+ \le\log h_j+\tfrac12\log(M/(M-k))+o(1).
+\end{align*}
+Thus the cost on the right of \eqref{eq:spec} is at most
+$H-\log g+2B+4\Theta+\tfrac12\log d_Q$ in the limit.
+
+\subsection{Primes at which two lines can be used}
+Set $u=v_p(g)$, $s=v_p(s_j)$, $e_j=v_p(X+j)$ and
+\[
+ c=e_j+v_p(q_j)-u-s .
+\]
+\begin{lemma}[Separation of two lines]\label{lem:lines}
+For the two primitive lines at shift $j$, suppose $c>s$ and $c\ge2$.
+The two roots of $F_X$ are rational over $\Q_p$. They can be
+matched bijectively to the lines with determinant valuation $c$
+on each match and $s$ on each crossed pair.
+\end{lemma}
+\begin{proof}
+Normalize the two root
+vectors to have local sup norm one. The sum of the determinant
+valuations against either target is $c+s$ by the Gauss norm formula.
+Since $c+s>2s$, each target has a root at determinant valuation
+greater than $s$. To see that these roots are distinct, complete
+$\alpha$ to an integral unimodular basis $(\alpha,\gamma)$. Write
+a root in the first ball as $U=x\alpha+y\gamma$ and the other
+target as $\beta=b\alpha+d\gamma$. Then
+\[
+ v_p(y)>s,\qquad v_p(x)=0,\qquad v_p(d)=s,\qquad
+ v_p(\det(U,\beta))=v_p(xd-yb)=s .
+\]
+Here $x$ is a unit by normalization, and $b$ is integral. Thus $U$
+cannot belong to the second ball. Exchanging the targets shows that
+each ball contains exactly one root, and subtracting the cross
+valuation $s$ from $c+s$ gives the matching valuation $c$. Each
+ball is invariant under local Galois, so its unique projective root
+is rational over $\Q_p$. The local parameter is $y/x$, of valuation
+$c$. This argument uses no division by $2$.
+\end{proof}
+
+Choose at most one such shift per prime. Each line of its pair
+then carries half the weight, and \eqref{eq:gain} allows
+$c[g_{\min(c,10)}(h_j)]\log p$. Otherwise pay the inactive loss
+of Section~\ref{sec:spectral} for $\delta=\Delta/g^2$.
+
+For $D=10$ we use this calculation when $11\le k\le28$, $H\ge20$,
+and for the other forms when $k\le359$, $H\ge35$.
+Replacing $S_v$ by $\log h_j$ and $\log(X+j)$ by $H$ costs
+less than $0.001$ per translation. Indeed $t$ in \eqref{eq:gain}
+is below $5$, and the total contact at a shift is at most
+$H+\log g_0$. Bounds in the two ranges are
+\[
+ (1+25(H+\log10))\frac{28}{\exp H-28},\qquad
+ (2+85(H+\log198))\frac{359}{\exp H-359}.
+\]
+If the strict weight condition in \eqref{eq:spec} fails, remove the
+heaviest line and its companion. The remaining weight is at most
+$2R$, giving at most $2B$ since $\Psi_v\le B w_v$ and $h_j\ge1$.
+The removed shift contributes at most $0.52(H+\log10)$ or
+$(H+\log198)/2$, respectively, by \eqref{eq:gain}.
+In either range their sum is below $H-\log g_0$. Thus the same
+bound for the rounded gains holds also in this case.
+
+\subsection{Summing over the interval}
+\begin{proposition}[Kernel inequality]\label{prop:kernelgain}
+Suppose $F_k(n)$ is powerful. For $D=10$ take $11\le k\le28$
+and $H\ge20$. For the other rows of \eqref{eq:forms} take $D<k\le359$
+and $H\ge35$. Select any subset $J_i$ of the targets in each
+translation. With the local costs $A_p$ specified below and
+$C_Q=2B+4\Theta+\tfrac12\log d_Q+0.001$ we obtain
+\begin{equation}\label{eq:kernel}
+ m(G-1)H+\sum_{i=0}^{m-1}\sum_{j\in J_i}d_j\log K(X_i+j)
+ \le m C_Q+\sum_{p<k} A_p\log p .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We give the rational costs $A_p$ by a finite maximization.
+Start with $v_j\log(X_i+j)$ at every target. At
+$p\ge k$ any nonzero valuation is at least two. If it is odd, the
+gain above this starting amount is at least $d_j\log p$ by
+\eqref{eq:v}. No other target competes at this prime in that
+translation. Thus the kernel term in \eqref{eq:kernel} costs
+nothing at these primes.
+
+For the four forms call the primes up to $5,7,11,13$ respectively
+exceptional. Outside these sets the target coefficients and
+determinants are units and no two target shifts coincide modulo
+$p^2$, as one checks by splitting $F_{-j}$. For ordinary $p<k$
+give each target weight $v_j$, plus $d_j$ if selected, and each
+branch term weight $1/2$. Add weights at the same position across
+translations to give $W_i$ at $a+i$. Take
+\[
+ A_p=\max_{0\le r<\min(p,k-p)}
+          \sum_{\substack{0\le i<k\\i\equiv r\bmod p}} W_i .
+\]
+This charges even the nonsimple occurrences. A sole multiple cannot
+be simple, and its higher valuation already pays for any kernel
+term. Hence it suffices to consider residues with at least two
+multiples.
+
+For each exceptional prime use the following periods, in increasing
+order of primes.
+\[
+\begin{array}{r|rrrrrr}
+ D&2&3&5&7&11&13\\ \hline
+ 10&256&81&125\\
+ 28&256&729&625&343\\
+ 99&1024&729&625&2401&1331\\
+ 130&4096&729&3125&2401&14641&2197
+\end{array}
+\]
+At each translation start with $\sum_j v_j e_j-u$. Subtract the
+largest available rounded gain in prime units, or add the inactive
+loss if there is no choice. Add $d_j$ for every selected multiple,
+omitting valuation exactly two when $D=10$. Take the maximum over
+$a$ modulo the period \emph{after} summing the translations.
+
+For clarity, truncate $e_j$ at the exponent $r$ of the period $p^r$.
+If a target reaches $r$, force that choice. It is unique since
+$r>v_p(j-j')$ for distinct targets. With $f=v_p(g_0)$ we have
+$r\ge2s+f-v_p(q_j)+2$, so it qualifies. Each further unit of
+valuation increases the gain by at least $v_j$, and the extra
+kernel charge is unchanged. Also $r\ge f+2$ at odd primes and
+$r\ge f+6$ at $2$, which suffices for the content and inactive loss.
+This proves that the finite maxima are valid for all lifts and
+completes the derivation of \eqref{eq:kernel}.
+\end{proof}
+
+For example, take $D=10$, $k=11$ and select every target. There is
+just one translation. At $p=2$ and $a=2$ the five valuations are
+$(0,2,0,1,0)$ and $u=0$. No target qualifies, and
+$\Delta/4=-24$ costs $1/2$ at $2$. Thus the cost is
+$2v_2+v_8+d_8+1/2$, where the subscripts denote shifts.
+Maximizing over $256$ residues gives this same value, $0.9282086$.
+At $3$ and $5$ the maxima are $0.8099540$ and $0.1002914$,
+attained at $a=1$ and $15$, respectively. With several translations
+the same residue of $a$ must be used in all of them.
+
+\section{Two small squarefree kernels}\label{sec:pair}
+
+At length eleven, $G-1=-0.0027013$. Instead of dividing by this
+negative quantity, we move the small height deficit to the right
+of \eqref{eq:kernel}, where even a coarse upper bound on $H$ pays
+for it. The left side retains a weighted sum of logarithms of
+kernels. If every nearby pair had large kernel product, that sum
+would be too large. This restricts the ratios of square roots
+which need to be approximated, even for very distant intervals.
+
+\begin{proposition}\label{prop:kernels}
+Suppose $F_k(n)$ is powerful.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $11\le k\le28$ and $a>5\cdot10^8$, then $M<2^{208}$ and
+there are two terms at distance at most eight with kernel product
+below $65\,000\,000$.
+\item If $29\le k\le32$, then $M<2^{90}$. Either two terms have
+kernels at most $3000$ each or $M<31\cdot10^{16}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The cutoff in (i) ensures $H\ge\log a>20$ as required for
+$D=10$ in Section~\ref{sec:forms}. Smaller starts are checked
+separately. Sum \eqref{eq:three} over the $k-2$ interior centres.
+Maximize the constant and the contribution at $2$ together modulo
+$8$. For each odd $p<k$ give each centre weight $Y$ and each of
+its neighbours weight $7/(2\sqrt3)$. Count multiples of $p$ less
+multiples of $p^2$, with these weights, maximizing over the starting
+residue modulo $p^2$. This works because the neighbours differ by
+two. The resulting bound on the mean of $\log_2 N$ is below $207$
+throughout, giving $M<2^{208}$ and $H<145$.
+
+Now take $D=10$ and select all five targets. In their natural order
+the values of $10^7d_j$ are
+\[
+ 1\,244\,871,\quad1\,003\,896,\quad1\,861\,515,\quad
+ 1\,003\,896,\quad1\,244\,871 .
+\]
+No target carries more than half the sum. In any translation the
+weighted mean of the log kernels is therefore at least the average
+of the two smallest. Choose the translation with least such mean.
+
+We improve the bound by giving less weight to the two outer
+translations. Take $\lambda_i=1$ for
+$11\le k\le23$. For $24\le k\le28$ take $\lambda_i=2$ except at
+the two ends, where $\lambda_0=\lambda_{m-1}=1$. Put
+$W=\sum_i\lambda_i$. Multiply the estimate for translation $i$ by
+$\lambda_i$ before summing in \eqref{eq:kernel}. Thus in computing
+$A_p(\lambda)$ we multiply \emph{every} contribution from translation
+$i$ by $\lambda_i$ before maximizing over the common starting residue.
+This includes the branch terms and any inactive loss. The least mean
+is at most the resulting weighted average. Hence the logarithm of the
+product of the two smallest kernels in the chosen translation is at most
+\begin{equation}\label{eq:pairbound}
+ \frac{2}{\sum_j d_j}
+ \left(C_Q+145(1-G)+\frac1W\sum_{p<k} A_p(\lambda)\log p\right).
+\end{equation}
+For $11\le k\le23$ the exponential of this bound is below
+$19\,000\,000$. For the remaining five lengths, upper bounds in
+millions, rounded upwards, are
+\[
+\begin{array}{c|rrrrr}
+ k&24&25&26&27&28\\ \hline
+ \text{equal weights}&43.4&57.5&64.9&54.0&60.8\\
+ \text{half weight at the ends}&18.2&29.1&42.9&48.7&46.8
+\end{array}
+\]
+Thus $49\,000\,000$ suffices. We retain the larger range
+$65\,000\,000$ of the enumeration.
+
+For (ii) take $D=28$, $L=11$ and give all $m=k-28$ translations
+equal weight. For a choice $J=(J_i)$ put
+\[
+ U(J)=\frac{mC_Q+\sum_{p<k}A_p(J)\log p}{m(G-1)},\qquad
+ W(J)=\frac{\sum_i\sum_{j\in J_i}d_j}{m(G-1)} .
+\]
+For $H\ge35$, \eqref{eq:kernel} gives $H\le U(\varnothing)$.
+Suppose at most one term has kernel at most $3000$. Omit its position
+$e$, or any position if there is none, and take
+$J_i(e)=\{j:i+j\ne e\}$ among the eight targets. Every selected
+log kernel exceeds $\log3000$. Thus
+$H\le U(J(e))-W(J(e))\log3000$. The bounds below are rounded up.
+\[
+\begin{array}{c|rrrr}
+ k&29&30&31&32\\ \hline
+ U(\varnothing)/\log2&86&80&72&70\\
+ \max_e\{U(J(e))-W(J(e))\log3000\}&40.260&37.739&32.227&29.631\\
+ \text{maximizing position }e&7&8&8&4
+\end{array}
+\]
+In the second row one enumerates $0\le e<k$, maximizing the local
+costs for that fixed $e$ before passing to the next position.
+The first row gives $M<2^{90}$ and the second is below
+$\log(31\cdot10^{16})$. The program \path{check28.py} uses rational
+intervals for logarithms. It compares even the rounded upper bound
+$40260/1000$ with a rational lower bound for $\log(31\cdot10^{16})$.
+Both bounds hold immediately if $H<35$.
+\end{proof}
+
+\subsection{The continued-fraction search}
+The following observation makes the search independent of the
+number of multipliers below the height bound.
+Let $A<B$ be the distinct kernels, $Au^2,Bv^2$ the two terms,
+$e=Au^2-Bv^2$, and $1\le |e|\le r$. Write $D'=AB$ and
+$\alpha=\sqrt{D'}/A$. Then $\alpha$ is irrational and
+\[
+ \left|\frac uv-\alpha\right|
+ =\frac{|e|}{A v^2(u/v+\alpha)}
+ <\frac{r}{\sqrt{D'}v^2}.
+\]
+If $D'\ge4r^2$, Legendre's criterion makes the reduced fraction a
+convergent. Since $\rho=\gcd(u,v)$ satisfies $\rho^2\mid e$, try
+each positive multiplier $\rho$ with $\rho^2\le r$.
+
+For $D'<4r^2$ take consecutive convergents $p/q,P/Q$ with
+$Q\le v<Q'=tQ+q$, allowing $1/0$ as the initial predecessor.
+Write $(u,v)=i(P,Q)+j(p,q)$. Unimodularity gives
+\[
+ |j|=|Pv-Qu|<v/Q'+rQ/(\sqrt{D'}v)<1+r/\sqrt{D'}.
+\]
+It suffices to take $|j|\le J=1+\lfloor r/\lfloor\sqrt{D'}\rfloor\rfloor$
+and $1-J\le i\le t+1+J$, testing the denominator interval.
+Large squares need not be formed. Starting at $(m,d)=(0,A)$, if
+the current complete quotient $(\sqrt{D'}+m)/d$ has integer part $b$,
+put $m'=db-m$, $d'=(D'-m'^2)/d$. At convergent index $l$ starting
+at zero the difference is
+\[
+ e=(-1)^l(-d'i^2+2m'ij+dj^2).
+\]
+This follows at $l=0$ by expansion and at the next step by the
+change of basis for convergents.
+
+We use a common test for the searches here and below. For lengths
+$k\in[l,u_0]$, an occurrence $q\parallel t$ with $q\ge u_0$ in the
+interval suffices. In particular, at a specified term it suffices
+to find such occurrences at distances $d_-,d_+$ to the left and
+right with $d_-+d_+\le l$. An interval avoiding both would have
+at most $d_-+d_+-1$ terms. A hit at distance zero suffices by
+itself. For a pair, one can also test each placement containing
+both terms.
+
+\[
+\begin{array}{cccrrr}
+\toprule
+ k&\text{kernel range}&r&v_{\max}&\text{pairs}&\text{trials}\\
+\midrule
+11\text{--}28&AB\le65\,000\,000&8&2^{104}&245\,316\,345&47\,396\,865\\
+29\text{--}32&B\le3000&31&2^{45}&1\,662\,576&792\,667\\
+\bottomrule
+\end{array}
+\]
+Here $v_{\max}$ is the required bound on $v$. In the first row
+the program finishes the last denominator interval or the list of
+multipliers of a convergent even when this takes $v$ past the
+bound. The count includes $47\,234\,026$ trials within the bound
+and $162\,839$ extra trials. For the second row it suffices to
+test $M\ge31\cdot10^{16}$, so both
+terms exceed $31\cdot10^{16}-32$. The tests leave no placement in
+either row. For $11\le k\le28$ the starts $2\le a\le5\cdot10^8$
+are checked directly for a simple occurrence. After division by
+primes below $23000$ any remaining cofactor greater than one in a
+term is prime, since the term is below $23000^2$. The case $a=1$
+was excluded by $M\ge k^3$. This completes the argument for
+$11\le k\le28$.
+
+\section{Several cube divisors}\label{sec:cubes}
+
+A height bound alone leaves far too many starts. Choose a term
+whose kernel contains a prime $p\ge k$. No other term can supply
+a second factor of $p$, so the odd valuation in this term must be
+at least three. Two or three such divisibilities locate a possible
+interval by congruences on a single multiplier. We first count the
+terms available for this purpose.
+
+For $33\le k\le359$ use \eqref{eq:kernel} with all $J_i$ empty
+and take the best bound among $D=28,99,130$ with $D<k$. All the
+resulting cutoffs in the table below exceed $\exp(35)$, so the
+restriction on $H$ in Section~\ref{sec:forms} is harmless.
+For $29\le k\le32$ we have the remaining range of
+Proposition~\ref{prop:kernels}(ii).
+
+Let $p_i$ be the $i$th prime. At most $2^i$ terms have kernels
+supported on the first $i$ primes, since the kernels are distinct.
+Consequently at least
+\begin{equation}\label{eq:carriers}
+ N_k=\max_{1\le i\le7}
+       \left(k-2^i-\sum_{p_i<p<k}\lceil k/p\rceil\right)
+\end{equation}
+terms have an odd valuation at some prime $p\ge k$. For $29\le k\le32$
+one can take four such terms. Indeed the union of one residue class
+of positions for each $7\le p<k$ has size at most $k-12$.
+For lengths $28,29,31$ the sums of the ceilings for $7\le p<k$
+are $16,17,19$, respectively. We include length $28$ to bound the
+interior after removing both endpoints at length $30$. At length $30$ the class modulo $29$
+either occupies at most one place, giving at most $1+17=18$ places
+in all, or occupies both endpoints. In the latter case the other
+classes occupy at most $16$ of the $28$ interior places. At length
+$32$ apply the same argument modulo $31$. The bounds are $1+19$
+and $2+18$. Thus at least twelve places remain, of which at most
+eight have kernel supported on $2,3,5$.
+In all cases choose one such prime per term. The primes are distinct
+and their cubes divide the respective terms.
+
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$[l,u_0]$&strict bound on $M$&terms&$B_*$&$T$&$(r_2,r_3)$\\
+\midrule
+29--32&$31\cdot10^{16}$&4&480&22000&$(31,31)$\\
+33&$106\cdot10^{17}$&4&700&30000&$(32,32)$\\
+34&$15\cdot10^{17}$&4&460&16000&$(33,33)$\\
+35--39&$64\cdot10^{15}$&4&250&7000&$(38,38)$\\
+40--43&$11\cdot10^{15}$&4&185&5000&$(42,42)$\\
+44--48&$11\cdot10^{15}$&3&44&5000&$(23,0)$\\
+49--60&$93\cdot10^{14}$&4&210&5000&$(59,59)$\\
+61--75&$68\cdot10^{15}$&5&300&8500&$(37,74)$\\
+76--90&$44\cdot10^{16}$&6&380&11000&$(44,89)$\\
+91--104&$24\cdot10^{17}$&8&520&16000&$(51,51)$\\
+105--123&$175\cdot10^{17}$&8&800&31000&$(61,61)$\\
+124--139&$65\cdot10^{16}$&9&450&13000&$(69,46)$\\
+140--359&$36\cdot10^{14}$&9&140&5000&$(44,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the enumeration underlying the table. If any selected prime
+is at least $T$, test all multiples of its cube through the bound.
+Otherwise denote the required number of terms in the third column by
+$N_*$ and choose $2\le a_0\le N_*$.
+If $a_0$ or more primes are at least $B_*$, two corresponding terms
+are within $\lfloor(u_0-1)/(a_0-1)\rfloor$ by averaging consecutive
+gaps. Otherwise at least $N_*-a_0+1$ terms have primes below $B_*$.
+Pair successive gaps in this list disjointly. Some triple has
+diameter at most $\lfloor(u_0-1)/\lfloor(N_*-a_0)/2\rfloor\rfloor$.
+In each row one can choose $a_0$ so these bounds are at most
+$r_2,r_3$. When $B_*=l$ take $a_0=N_*$ and omit triples.
+
+For ordered cube moduli $A<B<C$ take a multiple $Az$. A second
+term at offset $-d$ imposes $z\equiv d A^{-1}\pmod B$. For a
+triple impose also $z\equiv e A^{-1}\pmod C$. Writing $[x]_m$ for reduction modulo $m$, we obtain
+$z\equiv dC[(AC)^{-1}]_B+eB[(AB)^{-1}]_C\pmod{BC}$. For pairs take
+both signs of $1\le d\le r_2$. For triples take $1\le d\le r_3$,
+$d-r_3\le e\le r_3$, $e\ne0,d$, and simultaneous negatives.
+Test all positive multipliers in each resulting class through the
+bound. Applying the two-sided test of Section~\ref{sec:pair}
+gives $516\,133\,785$ tests in the first row and $7\,448\,073\,190$
+in the other rows together, with no unresolved term.
+
+\section{A reciprocal quadratic for large lengths}\label{sec:large}
+
+To obtain more lines from one quadratic, prescribe the sum of a
+root and its reciprocal. A rational slope $r$ then gives a target
+at the shift $-d(r+r^{-1})$. The slopes $r$ and $r^{-1}$ come
+in pairs. Choosing $d$ with many small divisors makes many shifts
+integral while keeping the numerators and denominators small.
+This controls the archimedean cost of the lines.
+
+For $k\ge360$ take parameters as follows,
+with $x_0=J$ except in the first row, where $x_0=120$.
+\[
+\begin{array}{crrrr}
+\toprule
+ k&d&L&J&\text{signed shifts}\\
+\midrule
+ 360\text{--}439&30&21&185&18\\
+ 440\text{--}599&30&22&185&18\\
+ 600\text{--}739&60&25&255&24\\
+ 740\text{--}849&60&25&312&26\\
+ 850\text{--}1249&60&26&370&28\\
+ 1250\text{--}1999&60&28&458&32\\
+ 2000\text{--}2899&120&32&740&36\\
+ \ge2900&120&32&975&42\\
+\bottomrule
+\end{array}
+\]
+For $X=a+x$, $x_0\le x<k-x_0$, let $z>1$ satisfy
+$z+z^{-1}=X/d$. Since $(X-1)^2<X^2-4d^2<X^2$ by $M\ge k^3$,
+$E=\Q(z,\sqrt{-1})$ is totally imaginary and biquadratic.
+To distinguish the reduced trace from the form parameters of
+Section~\ref{sec:forms}, put $g_X=(X,d)$, $N_X=X/g_X$ and $D_X=d/g_X$.
+Thus $z+z^{-1}=N_X/D_X$ in lowest terms.
+
+For each coprime pair $1\le u<v$ with $uv\mid d$,
+$h=\sqrt{u^2+v^2}<L$ and $d h^2/(uv)\le J$, take
+\[
+ j=\pm d h^2/(uv),\qquad r=-\operatorname{sgn}(j)u/v .
+\]
+Use the target only when $X+j$ is in the interval. Its lines have
+slopes $r,r^{-1}$, both of primitive length $h$. The shifts are
+distinct by strict monotonicity of $t+t^{-1}$ on $(0,1)$.
+The branch terms $X\pm2d$ are always in the interval.
+
+\subsection{The local and archimedean estimates}
+For each signed shift put
+\[
+ B_j=\{p:p\mid d(v^2-u^2)\ \text{or}\ p^2\mid j-j'
+                 \text{ for some other signed shift }j'\}.
+\]
+Write $U_j(X)$ for the sum of $b\log p$ over $p^b\parallel X+j$
+with $p\notin B_j$, $b\ge2$. Each such prime occurs in only one
+of these sums. Write $P_d(y)=\prod_{p\parallel y,\ p\nmid d}p$.
+
+\begin{proposition}[Cost at one centre]\label{prop:reciprocal}
+Suppose $F_k(n)$ is powerful, $k\ge360$ and $M\ge k^3$. For the
+parameters above and each permitted $X$ we have
+\begin{equation}\label{eq:recip}
+ \sum_j v_j U_j(X)\le H+2B+\log2+4\Theta-s(X)
+ +\tfrac12\log(P_d(X-2d)P_d(X+2d))+\mathcal E ,
+\end{equation}
+where the sum uses only the available signed shifts, $s(X)$ is
+the saving at primes dividing $d$ given below, and $\mathcal E<0.001$
+includes the replacement of $\log(X+j)$ by $H$.
+\end{proposition}
+
+\begin{proof}
+The identity
+\[
+ (z-r)(z-r^{-1})=z(X+j)/d
+\]
+and simple lifting modulo $p$ give a matching slope at valuation
+$b$ in $\Q_p$. The involution exchanging $z$ and $z^{-1}$ gives
+half the local weight to each line. Use \eqref{eq:gain} with $l=2$.
+
+For an inactive place take $z$ or $z^{-1}$ integral. At $p\mid D_X$
+the polynomial $D_X Z^2-N_X Z+D_X$ has a simple root at zero modulo $p$.
+For odd $p\nmid D_X$ apply the inactive estimate to $N_X^2-4D_X^2$.
+At $2$ with $D_X$ odd, either $N_X$ is odd and reduction is separable,
+or $(N_X/2)^2-D_X^2$ has valuation zero or at least three, so the loss
+is at most one.
+Away from $d$ the total loss is at most
+$\frac12\log(P_d(X-2d)P_d(X+2d))$. At primes dividing $d$,
+subtracting the loss from $\log g_X$ still leaves at least
+\[
+ s(X)=\frac12\sum_{\substack{p\mid g_X\\p\ {\rm odd}}}\log p
+ +\log2\begin{cases}
+ {\bf1}_{2\parallel X},&2\parallel d,\\
+ {\bf1}_{2\mid X},&4\mid d .
+ \end{cases}
+\]
+Indeed when $D_X$ is odd, a loss at $2$ requires $N_X$ even,
+hence $v_2(X)>v_2(d)$. In that case the loss consumes at most
+one of the $v_2(d)$ units in $v_2(g_X)$. At an odd prime dividing
+$d$ but not $g_X$ there is no loss, while at any odd divisor of
+$g_X$ the loss is at most half a unit.
+
+Let $\lambda=(a_1,a_2)=b(N_X+2D_X)(z,1)/(1+z)$, with $b$ a positive
+integer tending to infinity. The sum and product of its entries are
+$b(N_X+2D_X)$ and $b^2D_X(N_X+2D_X)$, so both are integral. Two embeddings
+give the row $(a_1,a_2)$ and two give $(a_2,a_1)$. Thus
+\[
+ T^2=a_1^2+a_2^2=b^2N_X(N_X+2D_X),\qquad
+ \eta=\frac{2a_1a_2}{T^2}=\frac{2d}{X}.
+\]
+Adding the four outer products in $T_\lambda^*T_\lambda$ gives
+\[
+ \Xi=I_2+2T^2\exp(-B)\begin{pmatrix}1&\eta\\ \eta&1\end{pmatrix}.
+\]
+At a finite place, twice the smaller valuation equals the sum minus
+the absolute difference. Since $a_1/a_2=z$, this gives
+$2\delta_v=\nu_v(a_1a_2)-|\nu_v(z)|$. For $p\nmid D_X$ both $z$
+and its inverse are integral. For $p\mid D_X$ the trace has negative
+valuation, so the two summands $z,z^{-1}$ have unequal valuations
+and $|\nu_v(z)|=v_p(D_X)\log p$. Consequently
+\[
+ 2\sum_{v\ {\rm finite}}n_v\delta_v
+ =\log\bigl(b^2D_X(N_X+2D_X)\bigr)-\log D_X=2\log T-\log N_X .
+\]
+
+The eigenvalues of $\Xi$ are $1+2T^2\exp(-B)(1\pm\eta)$.
+Their product gives $j_\lambda\le2\log T+\log2-B+o(1)$. Bounding
+$\|\alpha_v\Xi^{-1/2}\|_2$ by $h$ divided by the square root of
+the smaller eigenvalue cancels the term $\log T$ in $j_\lambda/2$.
+Hence $S_v\le\log h-\frac12\log(1-\eta)+o(1)$. Applying \eqref{eq:spec}
+with $e=4$ and taking limits gives
+\eqref{eq:recip}.
+Here $v_j$ is as in \eqref{eq:v}. If there are $r_0$ signed
+shifts, the error including replacement of $\log(X+j)$ by $H$
+is bounded by
+\[
+ 1.01\,d\,5r_0\,\frac{3\log k}{R(k^3-k)}+
+ \frac{2.34}{k^2-1}<0.001 .
+\]
+Indeed $t<5$, $G<2.34$ and $\log M/(M-k)$ decreases for $M\ge k^3$.
+If stability fails, the same paired-line argument as before bounds
+the sum by $H/4+2B<H-\log d$, since every $v_j<1/4$.
+This also covers the missing targets at the ends in the first row.
+\end{proof}
+
+\subsection{Averaging}
+Let $m=k-2x_0$, $C=2B+\log2+4\Theta+0.001$ and let $S_m$
+be the lower bound on $\sum_X s(X)$ obtained by counting complete
+periods. For each signed shift and both branch shifts take the
+integer interval
+\[
+ I_j=[\max(0,x_0+j),\min(k,k-x_0+j)).
+\]
+For the branches alone use $v_j=1/2$ and $B_j=\{p:p\mid d\}$.
+The total cost of simple factors at $p<k$ outside the respective
+$B_j$, in units of $\log p$, is at most
+\[
+ A_p=\max_{0\le r<\min(p,k-p)}
+ \sum_{j:p\notin B_j}v_j
+ \left(\#\{i\in I_j:i\equiv r\pmod p\}
+                    -\left\lfloor |I_j|/p^2\right\rfloor\right).
+\]
+This follows by removing multiples of $p^2$ from multiples of $p$.
+For $k\ge2600$ the cruder count $\lceil m/p\rceil$ suffices in
+place of the cardinality.
+
+\begin{proposition}[Averaged height bound]\label{prop:averaged}
+Under the hypotheses of Proposition~\ref{prop:reciprocal}, put
+$B_0=\sum_j v_j|B_j|$ over the signed shifts. For $k\ge440$,
+\begin{equation}\label{eq:big}
+\begin{split}
+ ((G-1)m-B_0)H
+ &\le m C-S_m+\sum_{p<k}A_p\log p\\
+ &\quad+\sum_{j\ {\rm signed}} v_j
+            \sum_{p\in B_j}v_p((m-1)!)\log p .
+\end{split}
+\end{equation}
+For $360\le k\le439$ use the replacements below for the
+coefficient of $H$ and the last sum.
+\end{proposition}
+\begin{proof}
+For $k\ge440$ all intervals have length $m$. For a signed shift
+and $p\in B_j$, remove a term of highest valuation. At level $p^b$
+at most $\lfloor(m-1)/p^b\rfloor$ multiples remain. Hence the full
+cost is at most $H+v_p((m-1)!)\log p$.
+Summing \eqref{eq:recip} gives \eqref{eq:big}.
+The branch shifts enter only the simple-factor sum.
+
+For $360\le k\le439$ charge all signed shifts involving a given
+bad prime together. Put
+\[
+ W_p(i)=\sum_{\substack{j\ {\rm signed}\\p\in B_j}}v_j{\bf1}_{i\in I_j},
+ \qquad b_p=\max_i W_p(i),\qquad
+ C_{p,t}=\max_{r\bmod p^t}\sum_{i\equiv r\bmod p^t}W_p(i)
+\]
+on $0\le i<k$. At $p^t\ge k$ the last maximum equals $b_p$,
+and no exponent exceeds $H/\log p$. Thus in \eqref{eq:big}
+replace $(G-1)m-B_0$ and the final double sum by
+\[
+ \sum_{j\ {\rm signed}}v_j|I_j|-m-\sum_p b_p,\qquad
+ \sum_p\log p\sum_{t\ge1,\ p^t<k}(C_{p,t}-b_p),
+\]
+respectively.
+\end{proof}
+
+\subsection{The infinite range}
+For $k\ge12000$ the last row gives $m=k-1950$,
+$G=2.3307938$, $B_0=9.9913856$ and $C<3.2$.
+Fix a shift and a prime $p$. Number its terms from $0$ to $m-1$,
+and let $t$ maximize the valuation. At each other index $i$ the
+valuation is at most $v_p(|i-t|)$, by subtraction. Thus the cost
+in prime units away from $t$ is at most
+\[
+ v_p(t!(m-1-t)!)\le v_p((m-1)!).
+\]
+At $t$ a bad prime costs at most $H$ in logarithmic units.
+For the good primes only simple occurrences count, so their
+total cost at their respective maxima is at most
+$\vartheta(k)=\sum_{p\le k}\log p$. Including the two half-weight branches gives
+\[
+ (G-1-B_0/m)H\le C+(G+1)
+ \frac{\log((m-1)!)+\vartheta(k)}{m}.
+\]
+We have $\vartheta(k)\le k\log4$ by induction, since primes in
+$(u+1,2u+1]$ divide $\binom{2u+1}{u}\le4^u$.
+Also $\log((m-1)!)\le m\log m-m+1$ by integration. As $m\ge10050$,
+the fraction is at most $\log k+0.66$, giving
+\[
+ H\le\frac{3.2+3.34(\log k+0.66)}{1.33-11/10050}
+   <2.52\log k+4.1<3\log k .
+\]
+This contradicts $M\ge k^3$. Evaluating \eqref{eq:big} for
+$1050\le k<12000$ gives the same strict inequality $H<3\log k$.
+
+\subsection{The remaining cube multiples}
+The finite evaluations below $1050$ give the following bounds.
+The third column counts prime--multiplier pairs, so the same term
+may occur more than once.
+\[
+\begin{array}{crr}
+\toprule
+ {[l,u_0]}&\text{strict bound on }M&\text{pairs}\\
+\midrule
+360\text{--}439&12\cdot10^{16}&70\,316\,704\,845\\
+440\text{--}449&10^{17}&38\,358\,609\,122\\
+450\text{--}459&17\cdot10^{15}&6\,137\,601\,814\\
+460\text{--}479&45\cdot10^{14}&1\,577\,502\,959\\
+480\text{--}509&13\cdot10^{14}&404\,757\,875\\
+510\text{--}599&6\cdot10^{14}&162\,451\,271\\
+600\text{--}1049&2\cdot10^{13}&4\,047\,179\\
+\bottomrule
+\end{array}
+\]
+Since $n\ge k^3-k\ge k^2$, input (ii) gives a prime $p\ge k$
+with odd valuation. Some term $t$ must therefore be divisible
+by $p^3$. For each prime $p\ge l$ and each multiple $t$ of $p^3$
+through the indicated bound, test both $[t-r,t]$ and $[t,t+r]$
+with $r=\lfloor(l-1)/2\rfloor$. One of these intervals is contained
+in the original interval. Each has a term divisible exactly once
+by some prime $q\ge u_0$. For example on the right take
+$\delta=(-t)\bmod q$ and check $\delta\le r$ and
+$q^2\nmid t+\delta$. The test is periodic modulo $q^2$ in the
+multiplier of $p^3$, and negating that multiplier gives the left
+test. No side remains without a witness.
+
+\section{Proof of the theorem}\label{sec:proofs}
+
+\subsection{Numerical comparisons}
+The decimals used for the cutoffs are rational bounds.
+For example, after removing powers of two one can enclose
+$\log x$ on $1\le x\le2$ by summing the series for
+$2\operatorname{artanh} z$, $z=(x-1)/(x+1)$. After $s$ terms
+the omitted part lies between zero and
+$2z^{2s+1}/((2s+1)(1-z^2))$. Use upper or lower endpoints
+according to the sign of each multiplier. For the bound on $\Theta$
+one may use $\gamma>0.577$ from
+$\sum_{j=1}^{4096}1/j-\log4097$ and
+$\frac12\log(2\pi\exp(1))>1.418$. Floors in \eqref{eq:gain}
+are checked by raising positive quantities to integer powers.
+The rational comparisons and the enumerations are supplied
+separately so that checking the height reductions does not require
+repeating the longest searches.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Sections~\ref{sec:short} and~\ref{sec:lattice} exclude $3\le k\le10$.
+The pair search of Section~\ref{sec:pair} excludes $11\le k\le28$
+and reduces $29\le k\le32$ to the first row of the cube search in
+Section~\ref{sec:cubes}. That search covers through $359$.
+Section~\ref{sec:large} excludes $360\le k\le1049$ by one cube
+divisor and larger $k$ by the incompatible height bounds.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+At length three there are two independent tasks. One must bound
+the centres that can occur and one must exclude every centre in
+that range. The weighted bound in \eqref{eq:three} makes the second
+task feasible by shortening the range of $h$ as $b$ increases.
+At length eleven the argument reverses the order of the search.
+One first enumerates the pair of kernels and only then recovers
+the two terms. A bound on the largest term alone would lose the
+information used at this step.
+
+\section{Verification and disclosure}\label{sec:status}
+
+\subsection*{What Lean establishes}
+The files in \cite{Records} include the proofs of Section~\ref{sec:inputs}
+and the change of indexing $a=n+1$. In Table~\ref{tab:check},
+Nanoda checks the proofs with their dependencies in a second kernel.
+Comparator checks the statement against a reference using the same
+premise definitions. Neither proves the hypotheses.
+
+\begin{table}[htbp]
+\caption{All-length deductions in \texttt{E137Cert}. Counts refer to
+top-level hypotheses. In each row the first input groups several hypotheses.}\label{tab:check}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Lean declaration & Premises & Nanoda & Comparator\\
+\midrule
+\path{all_widths} & 14 & Yes & Matched\\
+\path{all_widths_after_scan} & 13 & Yes & Matched\\
+\path{all_widths_from_local} & 13 & Yes & Matched\\
+\path{Lattice.all_widths_reduced} & 13 & Yes & Matched\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Comparator rejected $k\ge2$ in each row and a change from $31$ to $30$
+in \path{test2} in the last. Row two supplies \path{small_starts} for
+$2\le a\le5\cdot10^8$ at $12\le k\le28$. Deleting an endpoint
+handles eleven. Row three proves the averaging step for $k\ge12000$.
+Row four uses the shorter ranges of Section~\ref{sec:shorten}.
+
+\subsection*{Checking the statement}
+One AI reviewer wrote a Lean specification from the manuscript alone.
+Another translated the Lean declarations back into English without
+seeing the manuscript. A third, given $28$ pairs of clauses without
+the key, accepted the $14$ faithful pairs and detected all seven
+changes in each language.
+
+Lean proves that the conclusions agree, including at $n=0$.
+Nanoda checked all four proofs and \path{Round137.round_trip},
+which derives the conclusion from the thirteen inputs as read from
+Appendix~\ref{app:premises}. The same centre choice governs selection
+and coverage. In (13) Lean verifies the rounding step. The pointwise
+estimate remains a hypothesis.
+
+\subsection*{Search certificates}
+Lean checks Pratt witnesses \cite{Pratt} and job assignments.
+A separate kernel replay covers the integral reduction of
+Section~\ref{sec:lattice}, termination of Gauss reduction from
+a spanning basis and survival of a solution under the sign and
+norm tests. We still need to verify that the programs supply spanning
+bases, apply the remaining filters correctly and exhaust each range.
+
+\subsection*{Hypotheses from the literature}
+We use Theorems~1.1, 3.5 and 15.3 and Lemmas~2.7 and 15.12
+of \cite{EMW} as normalized in Sections~\ref{sec:cited}
+and~\ref{sec:spectral}. The changes of forms in Sections~\ref{sec:forms}
+and~\ref{sec:large} require the spectral inequality itself.
+
+\subsection*{Use of AI systems}
+The author developed and operated the Jocelyn research harness.
+Using Lean and exact arithmetic, agents in Jocelyn produced the
+counting results \cite{Counting} and the arithmetic argument in
+Section~\ref{sec:inputs}. The latter combines bounds on products
+of squarefree kernels with restrictions on their prime factors.
+
+For $k\ge1050$, the lower bound $M\ge k^3$ from this work
+contradicts the spectral upper bound. For $360\le k\le1049$,
+the odd-valuation theorem forces a prime cube into any putative
+example and makes the search over its multiples sufficient. The
+lower bound also gives the distinctness of the kernels used in
+Sections~\ref{sec:pair} and~\ref{sec:cubes}.
+
+AI coding assistants operated by the author outside the harness
+contributed further mathematical arguments and formal proofs,
+implemented finite searches, checked computational records and
+prepared and revised this manuscript. The author chose the problem,
+set the research objectives, selected the results and commissioned
+the reviews, and takes responsibility for the manuscript. All
+mathematical reviews to date were carried out by AI systems.
+There has been no human mathematical review.
+
+\subsection*{Independent computations}
+A second implementation of Section~\ref{sec:pair}, using adjacent
+rational rays, agreed with the pair counts in both rows and all
+twelve parts of the first row. A separate sieve covered the starts
+$2\le a\le5\cdot10^8$ at lengths $11$ through $28$. In
+Section~\ref{sec:cubes} a second implementation reproduced all
+$39$ counts, with no unresolved placement in $7\,964\,206\,975$
+tests. In Section~\ref{sec:large} a second sieve found witnesses on
+both sides of all $116\,961\,675\,065$ prime--multiplier pairs.
+
+For lengths three and four we checked the compiled cutoffs by integer
+inequalities for every $b$. For lengths six through ten,
+\path{centres.py} checks the choice of centres modulo prime squares.
+A second enumeration of the direct ranges at nine and ten reproduced
+all $13$ counts and left none of $731\,130\,596$ trials unresolved.
+For the complementary lattice ranges at these lengths we repeated
+one job. Independent enumeration of the full lattice ranges at
+three, four, nine and ten remains outstanding.
+
+\subsection*{What a replay establishes}
+Witnesses exclude all $54$ listed centres. Completeness also requires
+the parametrization of Section~\ref{sec:lattice} and coverage within
+each job. Checks of assignments and results for $418$ jobs at length
+three, $2\,543$ at four and $2\,548$ at nine and ten detect a missing
+job but can miss a skipped branch.
+
+\subsection*{Reproduction}
+The guide in \cite{Records} gives the inputs, commands and receipts.
+The numerical checks use \path{limits.py} in Section~\ref{sec:short},
+\path{check_weights.py} and \path{check28.py} in
+Proposition~\ref{prop:kernels}, \path{verify.py} in Section~\ref{sec:cubes}
+and \path{numerics.py} with \path{audit.py} in Section~\ref{sec:large}.
+
+\section*{Acknowledgements}
+The author thanks the Mathlib community for the formal library used here.
+
+\appendix
+\section{Lean declarations}\label{app:lean}
+
+In Section~\ref{sec:inputs}, (i) is \path{es75_subcubic_all_k}.
+For (ii) the prefix \path{es75_l2_even_large_prime_impossible_}
+takes the suffixes \path{small_band}, \path{band} and \path{tail}
+on $360$--$506$, $507$--$999$ and $1000$--$1049$, respectively.
+All four sources are in \path{supplementary/extension/}.
+
+\begingroup
+\raggedright
+Table~\ref{tab:lean} uses the namespaces \path{WidthThree.CompleteClosure}
+(rows 1--2), \path{FixedWidth.WidthFourFiveClosure} (rows 3--6)
+and \path{E137Cert} thereafter. Row 2 requires \path{EMWConsecutiveTriple},
+\path{EMWOddCenterHeightBound} and \path{OddLatticeEnumerationComplete}.
+The last follows from \path{BoundedThreeSearch} by \path{tighten_three}.
+Rows 4 and 6 require the length-three conclusion and
+\path{WidthFourSixClassesClosed}.
+\par
+\endgroup
+
+\begin{table}[!ht]
+\renewcommand{\arraystretch}{0.93}
+\centering
+\caption{Scope of the formal checks.}\label{tab:lean}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration\\
+\midrule
+Exclusion of the $54$ centres & \path{all_54_certified_pairs_excluded}\\
+Length three, conditional & \path{erdos137_width_three_closed}\\
+Reduction modulo $36$ & \path{width_four_reduces_to_six_classes_mod_36}\\
+Length four, conditional & \path{erdos137_width_four_closed}\\
+Four implies five & \path{k4_implies_k5}\\
+Length five, conditional & \path{erdos137_width_five_closed}\\
+\midrule
+Bounds on $b$ & \path{kernel_cap}, \path{familyC_cap}\\
+Bounded enumeration suffices & \path{tighten_three}\\
+Simple prime in an interval & \path{hit_window}\\
+Length-four list & \path{excluded_four}\\
+Additional centres & \path{excluded_three_factor}\\
+Residual list & \path{excluded_tail}\\
+Endpoint deletions & \path{seven_to_six}, \path{eleven_to_ten}\\
+Range and stride coverage & \path{covered} and $19$ instances in \path{Manifest.lean}\\
+Lattice loops and sectors & \path{final24_loops}, \path{Sectors.reaches_primitive}\\
+Norm and height cutoffs & \path{Cutoffs.both_sides}, \path{Cutoffs.height_safe}\\
+Interior vectors & \path{Branches.sign_test}, \path{Branches.interior}\\
+Termination & \path{Branches.finite_tree}\\
+Integral lattice reduction & \path{Entry.reduce}, \path{Entry.represented}\\
+Basis reduction and sectors & \path{Entry.gaussHit}, \path{Entry.safe}\\
+Centre to lattice & \path{Entry.oddCentre}, \path{Entry.fourCentre}, \path{Entry.lateCentre}\\
+Discriminants & \path{Branches.rayTwo_disc}, \path{Branches.rayThree_disc}\\
+\midrule
+Arithmetic inputs & \path{arithmetic_lower}, \path{arithmetic_odd}\\
+Residue filter & \path{KernelFilter.all_safe}\\
+Earlier pair search & \path{Reuse.fits}, \path{Reuse.filtered}\\
+Averaging & \path{PrimeCost.interval}, \path{PrimeCost.averaged}\\
+Prime cubes at $29\le k\le359$ & \path{Coverage.enough}\\
+Large lengths, conditional & \path{Bands.large}\\
+Small starts at $12\le k\le28$ & \path{small_starts}\\
+Cube centres & \path{Cube.cubes}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Hypotheses of the reduced deduction}\label{app:premises}
+The thirteen inputs to \path{Lattice.all_widths_reduced} are listed
+in the order of \path{lattice/AfterTails.lean}. In \cite{EMW},
+Theorem~1.1 gives the progression exclusion used in (1) and (2),
+and Theorem~15.3 gives the three-term estimate \eqref{eq:three}
+used in (1), (2) and (5). Items (5), (7), (9), (11) and (13) use
+the spectral inequality of \cite[Theorem~3.5]{EMW} with
+Lemmas~2.7 and~15.12 of the same paper.
+
+An \emph{estimate} is a derivation here with numerical bounds.
+A \emph{search} is a finite enumeration whose completeness the
+deduction assumes. A hit is a prime occurring exactly once in the
+indicated product, subject to any stated lower bound.
+
+\begin{enumerate}[leftmargin=*,label=\textup{(\arabic*)},itemsep=4pt]
+\item \path{first} \emph{(\cite{EMW}, estimates and searches).}
+The progression exclusion rules out three consecutive powerful terms.
+Equation~\eqref{eq:three} gives the odd-centre and length-four estimates
+in Section~\ref{sec:short}. The other two inputs require coverage of
+the reduced lists at lengths three and four. A hit in $N-1$ also
+suffices, at a prime $\ge3$ or $\ge5$, respectively.
+\item \path{select} \emph{(\cite{EMW}, estimates and residue tests).}
+At $k=6,8,9,10$, assuming the smaller lengths excluded and $M\ge k^3$,
+a counterexample gives a centre and bound from Section~\ref{s:centres}.
+The choice uses the progression exclusion and \eqref{eq:three}.
+\item \path{oldList} \emph{(search).} For $k=6,8$ the bounded search
+of Section~\ref{s:centres} with $P=3,6$ gives a listed centre or a hit
+in the interval.
+\item \path{filtered} \emph{(search).} For $k=9,10$ every centre
+retained by the residue tests and bounds of Section~\ref{sec:shorten}
+gives a hit. This uses both the direct and lattice searches.
+\item \path{pairBound} \emph{(\cite{EMW} and estimates).}
+For $12\le k\le28$, $a>5\cdot10^8$ and $M\ge k^3$,
+Proposition~\ref{prop:kernels}(i) gives $M<2^{208}$ and two terms
+within distance eight with kernel product at most $64\,999\,999$
+in any counterexample.
+\item \path{test1} \emph{(search).} Every such distinct-kernel pair
+gives a hit by Section~\ref{sec:pair}. In both pair tests $\gcd(u,v)^2$
+is at most the distance bound.
+\item \path{dichotomy} \emph{(\cite{EMW} and estimates).}
+For $29\le k\le32$ and $M\ge k^3$, Proposition~\ref{prop:kernels}(ii)
+gives either $M<31\cdot10^{16}$ or $M<2^{90}$ and two terms within
+distance $31$ with kernels at most $3000$ each in any counterexample.
+\item \path{test2} \emph{(search).} For $29\le k\le32$ and
+$31\cdot10^{16}\le M<2^{90}$, each such distinct-kernel pair gives
+a hit by Section~\ref{sec:pair}.
+\item \path{midBound} \emph{(\cite{EMW} and estimates).} For $33\le k\le359$
+a counterexample with $M\ge k^3$ lies below the corresponding strict
+bound in Section~\ref{sec:cubes}.
+\item \path{multiSieve} \emph{(search).} For $29\le k\le359$ below
+the bounds of Section~\ref{sec:cubes}, every placement with the required
+prime cubes gives a hit.
+\item \path{finite} \emph{(\cite{EMW} and estimates).} For $360\le k<12000$
+a counterexample with $M\ge k^3$ satisfies the logarithmic bound
+in its row of \path{Bands.actual}, by Proposition~\ref{prop:averaged}.
+\item \path{sieve} \emph{(search).} For each finite cube-search row
+in Section~\ref{sec:large}, every permitted prime multiple has both
+the left and the right witnesses specified there.
+\item \path{localBound} \emph{(\cite{EMW} and estimates).} For $k\ge12000$
+and $M\ge k^3$, the pointwise estimate of
+Proposition~\ref{prop:reciprocal} gives \path{PrimeCost.Local} at each
+of the $k-1950$ centres of a counterexample. The Lean proof
+\path{Round137.raw_to_release} bounds the constant, including the
+change of logarithms, by $3.19+0.001G<3.2$ and checks the $42$ signed
+shifts and both branches.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BBC} P.~Bajpai, M.~A.~Bennett and T.~H.~Chan,
+\emph{Arithmetic progressions in squarefull numbers},
+\href{https://doi.org/10.1142/S1793042124500027}{Int. J. Number Theory
+\textbf{20} (2024), 19--45}.
+
+\bibitem{Bloom} T.~F.~Bloom, \emph{Erd\H{o}s problems},
+Problem \#137, \url{https://www.erdosproblems.com/137}.
+
+\bibitem{Chan} T.~H.~Chan, \emph{A note on three consecutive powerful
+numbers}, \href{https://doi.org/10.5281/zenodo.14679327}{Integers
+\textbf{25} (2025), A7}.
+
+\bibitem{Erdos76} P.~Erd\H{o}s, \emph{Problems and results on consecutive
+integers}, Publ. Math. Debrecen \textbf{23} (1976), 272--282.
+
+\bibitem{ErdosManitoba} P.~Erd\H{o}s, \emph{Problems and results on number
+theoretic properties of consecutive integers and related questions}, in:
+Proc. Fifth Manitoba Conf. Numer. Math. (1975), 1976, 25--44.
+
+\bibitem{Erdos82} P.~Erd\H{o}s, \emph{Miscellaneous problems in number
+theory}, \href{https://www.renyi.hu/~p_erdos/1982-08.pdf}{Congr. Numer.
+\textbf{34} (1982), 25--45}.
+
+\bibitem{ES} P.~Erd\H{o}s and J.~L.~Selfridge, \emph{The product of
+consecutive integers is never a power}, Illinois J. Math.
+\textbf{19} (1975), 292--301.
+
+\bibitem{Community} Erd\H{o}s Problem a Day, \emph{Problem \#137},
+\href{https://www.erdosproblemaday.com/problem/137}{problem record} and
+\href{https://www.erdosproblemaday.com/submission/rw2vfw}{computational
+review of A.~H.~Sahir's submission}, updated 11 December 2026.
+
+\bibitem{Golomb} S.~W.~Golomb, \emph{Powerful numbers}, Amer. Math. Monthly
+\textbf{77} (1970), 848--852.
+
+\bibitem{Granville} A.~Granville, \emph{ABC allows us to count
+squarefrees}, \href{https://academic.oup.com/imrn/article-abstract/1998/19/991/721497}{Int. Math. Res. Not. (1998), no.~19, 991--1009}.
+
+\bibitem{GranvilleBinomial} A.~Granville, \emph{On the scarcity of
+powerful binomial coefficients},
+\href{https://dms.umontreal.ca/~andrew/PDF/powerful.pdf}{Mathematika
+\textbf{46} (1999), 397--410}.
+
+\bibitem{Hughes} S.~D.~Hughes, \emph{Erd\H{o}s problem \#137:
+powerful products of consecutive integers}, Lean~4 development,
+\url{https://github.com/scottdhughes/erdos137}.
+
+\bibitem{Jain} B.~Jain, \emph{Cube-full numbers with a powerful
+neighbour up to $10^{31}$: an exhaustive search for Erd\H{o}s problems
+\#366, \#364 and \#137}, \href{https://doi.org/10.5281/zenodo.25139770}{Zenodo 25139770} (2026).
+
+\bibitem{Kawane} R.~Kawane, \emph{Unconditional infinite-n closures,
+exact modulo-$108$ closure to $10^{24}$, higher-k frontiers, and strict
+abc-quality bounds for Erd\H{o}s Problem 137},
+\href{https://doi.org/10.5281/zenodo.25120529}{Zenodo 25120529} (2026).
+
+\bibitem{ABC} OpenAI, \emph{The abc conjecture},
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex}{preprint, 11 December 2026}.
+
+\bibitem{EMW} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture
+and gaps in powerful progressions}, preprint, 14 December 2026.
+Source in \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex}{\texttt{openai/math}}, revision
+\texttt{d8a83e95f2784780115951f4e26343f0de305676}.
+
+\bibitem{Counting} D.~Plymesser, \emph{Counting powerful products
+of consecutive integers}, preprint, version 1.0.1, 2026,
+\url{https://doi.org/10.5281/zenodo.23614742}.
+
+\bibitem{Records} D.~Plymesser, \emph{Computational records for
+Erd\H{o}s problem \#137}, \href{https://github.com/dannyply/math-frontier/tree/v1.2.0/verification/erdos137-small-widths}{\texttt{math-frontier} v1.2.0},
+\path{verification/erdos137-small-widths/}. The SHA-256 digest of
+\path{SHA256SUMS} is
+\texttt{a74bb4d5a367fb53b71758557fa0456c}\allowbreak\texttt{c1bc3c4497ef185e1ddc0ec4defbaf26}.
+
+\bibitem{Pratt} V.~R.~Pratt, \emph{Every prime has a succinct
+certificate}, \href{https://doi.org/10.1137/0204018}{SIAM J. Comput.
+\textbf{4} (1975), 214--220}.
+
+\bibitem{Prizmic} M.~V.~Prizmic, \emph{Erd\H{o}s Problem \#373 and other
+abc consequences proved unconditionally in Lean via OpenAI's abc
+theorem, with OEIS conjecture proofs}, snapshot of 13 December 2026, b,
+\href{https://doi.org/10.5281/zenodo.25135074}{Zenodo 25135074}.
+
+\bibitem{Sahir} A.~H.~Sahir, \emph{Three consecutive powerful numbers:
+local sieves, perfect-power middle terms, and large-scale verification},
+\href{https://doi.org/10.2139/ssrn.7760142}{SSRN 7760142} (2026).
+
+\bibitem{Tao} T.~Tao, \emph{Products of consecutive integers with unusual
+anatomy}, \href{https://arxiv.org/abs/2603.27990v3}{arXiv:2603.27990v3} (2026).
+
+\bibitem{Venkat} S.~Venkat, \emph{Ramanujan primes and primes of
+exponent one in products of consecutive integers},
+\href{https://hexagonmath.org/pdf/2611.00598v1}{preprint 2611.00598v1} (2026).
+
+\bibitem{Walker} D.~T.~Walker, \emph{Consecutive integer pairs of powerful
+numbers and related Diophantine equations}, Fibonacci Quart. \textbf{14}
+(1976), 111--116.
+
+\end{thebibliography}
+
+\end{document}

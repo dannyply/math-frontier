@@ -1,0 +1,120 @@
+{
+  "axiom_reports": {
+    "E137Cert.Cube.cubes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Cube.in_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Cube.sound_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.all_widths_reduced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.b_bound": [
+      "propext"
+    ],
+    "E137Cert.Lattice.counts": [
+      "propext"
+    ],
+    "E137Cert.Lattice.cutoffs": [
+      "propext"
+    ],
+    "E137Cert.Lattice.earlier_loops": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.four_mode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.four_parts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.four_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.odd_mode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.odd_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.reduced_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.reduced_loops": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.round_height": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Lattice.three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "bridges_receipt_sha256": "42616c145c53a7cec9a8d2e9abfe655f1ea83b41e47bf33bdf40002c344b2994",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lost_witness_rejected": true,
+  "manifest_sha256": "05edaaf9cea91d221c6129ee06aad37a6d782c3a753c052f7c293f7dc4431b5f",
+  "missing_row_rejected": true,
+  "partitions_sha256": "a06368ec7d3e6d04c4a7e1d36e2fcaffa508a48125e40c5eed63d57ddc167844",
+  "scope": "Pure cubes through root 16000000, reduced lattice ranges, and earlier loop models. The all-width implication still assumes the remaining searches and estimates.",
+  "source_sha256": {
+    "AfterTails.lean": "c23e662b7d168c94942e09f47e35df9799bd1bd8d69c63fb8d8b394388d1757b",
+    "CubeBits.lean": "864995e6b25f3bbe473bae73673da0da715a7f0aa149d7f028fe5fd38e3e5ca6",
+    "CubeClosure.lean": "471069eaf6c4db8d1b68027bcabffeb75de31df85c9cf78d7ec6dc3976d86167",
+    "CubeData.lean": "d698659056e8bbe526feeb0a346b68235c58fd7c62297a5c91e7e55b51c2845f",
+    "CubePrime.lean": "44bd73a01e332266f9c7fd02a9308ebb4080a610477016c269694e9d31dc9afe",
+    "CubeSound.lean": "ba4c40a6fa4a9fc43939ffc020352483469673de986fbbc5e70b1c263aa327ce",
+    "Early.lean": "a238e3409378d655bf116e713b513e53a101cc31031601baad37eb97938c3911",
+    "EarlyLoops.lean": "4058204818905e12e7618a03e3563d034798666d7092c31dbdddd0f850ca22db",
+    "JobCounts.lean": "31dfee19a1b325bec009df9a87b4cf73e98ed22d09cc4655d7f3caffffb6ce4a",
+    "Late.lean": "20d94485ffd7e390ccb208ba40302b4c929556a4e2f6375f9b3cd0678120f800",
+    "Routing.lean": "cb35d5dc86aff3904b9192c68a958877ccaed346e578f82485d55a18ea82cbf7",
+    "ShortBounds.lean": "d91ab05ffb926908dd795e1364813910a63631c4e85cb4796cca2f8b43255fdb",
+    "Tails.lean": "b9a112f9d820e3f5cafc5fa8c7aff135ee71d9fbcccecf9bd64743f49e5d3bb7"
+  }
+}

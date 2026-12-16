@@ -1,6 +1,7 @@
 # Reproducing the mathematics and verification
 
-The repository contains admitted results for Papers 0 and 1. Consult
+The repository contains admitted results for Papers 0 and 1 and a
+[candidate manuscript on Erdős Problem #137](#erdős-problem-137). Consult
 [RESULTS.md](RESULTS.md) and the registry records before interpreting a check:
 a successful compilation is not an independent kernel replay, and an existing
 Paper 0 receipt does not cover Paper 1's claims.
@@ -66,16 +67,16 @@ scripts/replay.sh --skip-build --jobs 1 --nanoda-threads 1 --max-export-mib 4096
   --receipt-name consecutive-counting-negative.json
 ```
 
-The first command covers the 29 selected manifest declarations and their
-dependency closures. The committed shared receipt records a broader 38-interface
-check at its recorded source commit; each selected declaration and all bound
-proof files are unchanged. The independent statement file retains its full
-checked contents; the driver compares the declarations selected by the manifest. The second must reject the deliberately false strengthening of
+The first command covers the 36 selected declarations and their dependencies.
+The shared receipt covers the 29 admitted targets as part of a 38-interface
+check. The seven Erdős #137 candidate statements have a
+[separate replay](replay/receipts/erdos137-small-widths.json).
+The driver compares the declarations selected by the manifest. The second must reject the deliberately false strengthening of
 A13 with a Comparator mismatch. A nonzero exit for a missing dependency,
 resource limit or failed compilation is not a successful negative control.
 The committed receipts use this serial, streamed statement-comparison mode
-with pinned local dependencies. The release target selects the formal
-interfaces used by the two listed papers; verification does not assert publication.
+with pinned local dependencies. The release target includes candidate statements. A successful check does
+not confer admission.
 
 For the Paper 0 negative control, select
 `JocelynWorkspace.Formalization.PowerfulCounting.CountingClosure.Erdos137Final.counting_thm_k3`
@@ -112,6 +113,7 @@ Mathlib and the other dependency libraries were not rebuilt from source.
 ```sh
 scripts/build-paper.sh powerful-counting
 scripts/build-paper.sh powerful-polynomial-values
+scripts/build-paper.sh powerful-products
 ```
 
 Each command builds the named TeX source using cached Tectonic resources and
@@ -127,3 +129,134 @@ Paper 0 supplies its certificates under
 [papers/powerful-counting/supplementary](papers/powerful-counting/supplementary/README).
 Run `certificates.py` and `endpoint_cert.py` there to reproduce the recorded
 exact calculations.
+
+## Erdős Problem 137
+
+Start with the [evidence by width](verification/erdos137-small-widths/README.md).
+The registry, the supplement and the recorded searches are separate checks.
+The original seven-statement receipts identify the development commit on
+which they were produced. That commit is outside this branch's history.
+The [candidate record](registry/erdos137-small-widths.json) gives the
+corresponding input hashes. To check the included sources from a fresh
+checkout, use the files in [18] and the replay procedures below.
+
+### Identifying the evidence in reference [18]
+
+The digest in [the paper](papers/powerful-products/main.pdf) identifies
+[the file list](verification/erdos137-small-widths/SHA256SUMS) by SHA-256.
+From the repository root run the following commands. The first line should
+give the digest in [18]. The second checks the files in that list.
+
+```sh
+shasum -a 256 verification/erdos137-small-widths/SHA256SUMS
+shasum -a 256 -c verification/erdos137-small-widths/SHA256SUMS
+```
+
+The list covers the source inputs and verification records. It excludes
+the citing manuscript, its PDF, its BibTeX entry and the list itself.
+Checking these bytes establishes which files the paper cites. It cannot
+establish the completeness of the underlying searches.
+
+### Lean supplement
+
+From the repository root, with the pinned library already built, run
+
+```sh
+bash papers/powerful-products/supplementary/replay.sh
+```
+
+This works from the archived inputs without Git history. For a quick
+data check without Lean, run
+`python3 -B papers/powerful-products/supplementary/check_snapshot.py`.
+The full replay regenerates the data,
+checks digests, compiles 17 modules and requires rejection of a missing
+residue. It prints the build directory. For the optional Nanoda check,
+follow the [supplement guide](papers/powerful-products/supplementary/README.md#independent-kernel-check)
+to supply the exact exporter and kernel binaries. The
+[recorded result](papers/powerful-products/supplementary/kernel-result.json)
+covers 611 named theorems. These modules are separate from the 36 manifest
+targets and have no independent Comparator receipt.
+
+The [extension guide](papers/powerful-products/supplementary/extension/README.md)
+uses that same temporary directory to rebuild the arithmetic inputs and
+the conditional deduction for all widths. The [linked Nanoda replay](papers/powerful-products/supplementary/extension/linked-result.json)
+checks 62 named theorems, including the application of those inputs.
+The all-width deduction still has 14 explicit premises.
+A [statement comparison](papers/powerful-products/supplementary/extension/README.md#checking-the-statement)
+matched `all_widths` and rejected a change to the minimum width.
+A [second comparison](papers/powerful-products/supplementary/lattice/README.md#statement-comparison)
+matched the three 13-input statements. It rejected a changed minimum width for
+each one and a shortened pair search in the reduced statement. All four
+comparisons share the premise definitions.
+
+The [small-start replay](papers/powerful-products/supplementary/starts/README.md#replay)
+checks all starts from 2 to 500 million for widths 12–28 and requires
+rejection of a missing witness. The new implication has 13 premises.
+
+The [lattice replay](papers/powerful-products/supplementary/lattice/README.md#replay)
+checks the shorter ranges and the 222 jobs they remove from consideration.
+The [joint kernel check](papers/powerful-products/supplementary/lattice/README.md#independent-kernel-replay)
+covers all four conditional deductions. The strongest still uses 13 inputs.
+
+The [independent statement audit](papers/powerful-products/supplementary/translation/README.md)
+uses that lattice build. It scores 28 paired clauses, checks 338 alterations
+of the cost table in Lean and derives the rounding step from the paper's
+pointwise inequality. The Nanoda replay includes the conditional deduction
+from the reconstructed hypotheses. The underlying estimate and complete
+lattice coverage remain separate obligations.
+The [lattice entry check](papers/powerful-products/supplementary/entry/README.md#replay)
+covers the construction of the ideal pair, basis reduction and the modeled
+branch tests. It does not replay the production enumerations.
+
+### Independent enumeration checks
+
+```sh
+bash verification/erdos137-checks/replay.sh
+bash verification/erdos137-checks/replay.sh --compute
+```
+
+The first command checks records and rational bounds. The second also builds
+and runs the separate local enumerations. See the [guide](verification/erdos137-checks/README.md)
+for compiler requirements, exact ranges and exclusions. The lattice example
+is one job. No remote workers are invoked.
+
+To check the 731,130,596 direct trials at widths 9 and 10 separately, use
+`bash verification/erdos137-checks/replay.sh --direct`.
+
+### Inspect the saved results for widths 9 and 10
+
+From the repository root, run
+
+```sh
+(
+  cd verification/erdos137-final24 || exit 1
+  python3 -B remaining.py modal_910.jsonl &&
+  python3 -OB strict_verify_910.py modal_910.jsonl
+)
+```
+
+The first check uses assertions, so run it with ordinary Python. The second
+uses explicit checks that also work with optimization enabled. Expect
+`all results covered, no hits` and `STRICT_VERIFY_PASSED: 2548/2548`
+with `hits=0`. These checks compare the expected jobs and recorded
+outputs. They neither rerun those workers nor prove that every candidate
+was visited. See the [remaining obligations](papers/powerful-products/supplementary/PLAN.md).
+
+### Other certificates and controls
+
+Use a disposable copy of the repository for these commands. The width-three
+and width-four generators write certificate files, and the control script
+compiles C++ programs. Review each package's instructions for prerequisites
+and the scope of the checks.
+
+```sh
+python3 verification/erdos137-k3/verify_witnesses.py verification/erdos137-k3/results/hits.txt
+python3 verification/erdos137-k3/certify_k3.py
+python3 verification/erdos137-k4-k5/certify_k4.py
+(cd verification/erdos137-gap-closure && sh README_checks.sh && python3 -B finish6.py P6.jsonl)
+python3 -B verification/erdos137-large-k/bounds.py
+python3 -B verification/erdos137-large-k/controls.py
+python3 -B verification/erdos137-large-k/referee/audit.py
+```
+
+See the package READMEs under `verification/erdos137-{k3,k4-k5,gap-closure,final24,large-k}/` for C++ differential checks, cube sieves, and shard manifests.

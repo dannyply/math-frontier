@@ -1,0 +1,87 @@
+{
+  "checker_sha256": "f64b7498560d29c3b84e10ef3b8de7df13e9decfcd5e7883d113b14c0773f685",
+  "checks": {
+    "E137Cert.Lattice.all_widths_reduced": {
+      "expected": {
+        "comparison": {
+          "axiom_audit": true,
+          "builtin_kernel_replay": false,
+          "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+          "declarations": 49943,
+          "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+          "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "lean_version": "4.33.1",
+          "proof_accepted": false,
+          "schema": "jocelyn.comparator-diagnostics.v1",
+          "statement_comparison": true,
+          "theorem_name": "E137Cert.Lattice.all_widths_reduced"
+        },
+        "reference_export_sha256": "b5fe1d3f5a999698267cd6a2d0567cd34401cffd3acd124d42be962b9a487b6f",
+        "source_sha256": "2ba6c884d57227107955ca0e97cb0c9f582014d47af5c5d3b8d223784495daf6"
+      },
+      "shorter_pair_search": {
+        "reference_export_sha256": "c07fa1621eab1f895abbdf778ca1f79e1c4a4e6caa9958e010eee38c3a217944",
+        "result": "mismatch",
+        "source_sha256": "9016795830e1e93dfa9ff97d2d55a5ac94161bc9912df3248c3df56e2adb2869"
+      },
+      "width_two": {
+        "reference_export_sha256": "0af3b10ff5c26b43107bdc851db09643ba4833bc85c3249e1065737263226102",
+        "result": "mismatch",
+        "source_sha256": "96f379a8fc35c3b79ba50884edbee3f3b8e6863a2a5b7d649bb72161fc57fa27"
+      }
+    },
+    "E137Cert.all_widths_after_scan": {
+      "expected": {
+        "comparison": {
+          "axiom_audit": true,
+          "builtin_kernel_replay": false,
+          "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+          "declarations": 49943,
+          "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+          "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "lean_version": "4.33.1",
+          "proof_accepted": false,
+          "schema": "jocelyn.comparator-diagnostics.v1",
+          "statement_comparison": true,
+          "theorem_name": "E137Cert.all_widths_after_scan"
+        },
+        "reference_export_sha256": "0a37f8ad2b651c7e5372d121a24b4327016b4af43414ee5cdc0f0307c94dd1ad",
+        "source_sha256": "241d9c39a58ba5c652f057d869d917009aa28e6a7d4ffdea389c18816564458e"
+      },
+      "width_two": {
+        "reference_export_sha256": "ba1c35f6e043ca6c0172f0a476e53c946f611660c82638b784c59eefcfb483f9",
+        "result": "mismatch",
+        "source_sha256": "d3d631dad6d8398e900a1fc44de7ef5c6cf53840d53d1ba031b9de962a579522"
+      }
+    },
+    "E137Cert.all_widths_from_local": {
+      "expected": {
+        "comparison": {
+          "axiom_audit": true,
+          "builtin_kernel_replay": false,
+          "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+          "declarations": 49943,
+          "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+          "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "lean_version": "4.33.1",
+          "proof_accepted": false,
+          "schema": "jocelyn.comparator-diagnostics.v1",
+          "statement_comparison": true,
+          "theorem_name": "E137Cert.all_widths_from_local"
+        },
+        "reference_export_sha256": "4d88c55e75c04f825908b88c558c1374631e7e1b52efeddb623581caecb3aed4",
+        "source_sha256": "e0ff9241ff087c32510f3d1d7a5fb3f8ecac9d58a57a82e92bb0e8c695da79c5"
+      },
+      "width_two": {
+        "reference_export_sha256": "35528c984dd8a7bc66e9af07e962f588a46225fcc2e1943c201907ee84739b19",
+        "result": "mismatch",
+        "source_sha256": "b900824c0ec18e21082b5b7d52f2d253044c24dadcfc5a1d5bfd66dcf9703c86"
+      }
+    }
+  },
+  "comparator_sha256": "01df717056c9efc5107c42a8cf36d5f17a89b1e7c3dd780990b6dc13769bb2ba",
+  "exporter_sha256": "f6d3227aea5b3d57dab1923db15d99c1d81853f7a6a1c9f58fd6f38ab9571384",
+  "proof_export_sha256": "ee52f4ca2e59670c4a566e54f94666482056f166edfa5b7c5c9d26020d12aa81",
+  "reference_sha256": "2ba6c884d57227107955ca0e97cb0c9f582014d47af5c5d3b8d223784495daf6",
+  "scope": "Three conditional statements with shared predicate definitions. No proof of the premises."
+}

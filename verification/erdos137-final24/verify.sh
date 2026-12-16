@@ -1,0 +1,17 @@
+set -eu
+export PYTHONDONTWRITEBYTECODE=1
+python3 product.py
+python3 independent.py
+python3 audit.py
+python3 summary.py
+python3 blocks.py
+python3 checks.py
+python3 manifest.py
+python3 negative.py
+python3 costcalc.py
+python3 filter.py
+python3 provenance.py
+python3 remaining.py
+python3 budget.py
+python3 cleancheck.py
+python3 guard.py

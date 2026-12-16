@@ -1,0 +1,16 @@
+dcdd4c7c3743ea0ffa9661f900c466efacb771201edc8d463472b9a76e6fbcc9  ../erdos137-gap-closer-20261215/model.py
+5a2aad7ac3ad74d247c63499f4a11b73e745f552cc37b142362f3c31bf863abc  ../erdos137-gap-closer-20261215/tuned.py
+795f1348aeb7826777e29ec8b1cb4822f8b58223b0327dca511b5fb4f90a736c  ../erdos137-gap-closer-20261215/bands.py
+d5c9aa7cc88c106b526104ab2a6a825154a7645ec4c4983973e4a5b58e199d02  ../erdos137-gap-closer-20261215/refine.py
+f8dab8212a79ec68bc8a4ef430c6147393db641bdd681142cc54d62fd17a23ef  ../erdos137-gap-closer-20261215/residual.py
+37cc5b4190a22ae94a45076b28a955764815e43bec9f8be0e4cf490a82861332  ../erdos137-gap-closer-20261215/small.py
+a49da695876c32d70b223b765f82ccabce661be375b52fb6e7828f4ac2424104  ../erdos137-gap-closer-20261215/families.py
+925b931c49a1b1883603997d9c0d5b5b8e749e2fb6c596320cdf0db55e89eb02  ../erdos137-gap-closer-20261215/GAP_REPORT.md
+fcc2b52ece95b96e13562e44c9a6d2fc37a88a4d5bfa8e5822400662b2d182f9  ../erdos137-gap-closer-20261215/k6.cpp
+88eac44e22cadd25ba86f8c0c619f95608062814fde694b3fb0ed9f800cbf913  ../erdos137-gap-closer-20261215/P6.jsonl
+af3739b250a9533f4393988d0b5c86be854af342a95091681cb74a8b96f42539  ../erdos137-gap-closer-20261215/remaining6.txt
+ec02de07ef9b4f9a7160e5159232b30727f5d6d185edabd5d348cc328098fb17  ../erdos137-gap-closer-20261215/P3.jsonl
+a6ae72988f22b0873eb662d173e20f0e939a14cfc46873d2794f2cd01e0a2a9a  ../erdos137-gap-referee-20261215/main.tex
+57a343d62294986406cdd983f6e7fe35460a3dd8970951bbedf276aa6a0b2eca  ../erdos137-gap-referee-20261215/REFEREE_REPORT.md
+7a461f585d29e0e671506b78ad44f5edab9ffaa3c1afab43e7721a1377496ea3  ../erdos137-gap-referee-20261215/exact.py
+ebc165014886d1fe9340ad54b643095f0f9cee3cae05df4884921d42fb076a34  ../jocelyn_runs/erdos137-formal-frontier/JocelynWorkspace/Erdos137/LargeWidth/ES75/SubcubicAllKRootReduction.lean

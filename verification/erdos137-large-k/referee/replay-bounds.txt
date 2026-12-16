@@ -1,0 +1,9 @@
+440 449 100000000000000000 minimum log margin (millionths), k: (55355, 440)
+450 459 17000000000000000 minimum log margin (millionths), k: (97014, 450)
+460 479 4500000000000000 minimum log margin (millionths), k: (106742, 460)
+480 509 1300000000000000 minimum log margin (millionths), k: (137767, 480)
+510 599 600000000000000 minimum log margin (millionths), k: (357572, 510)
+600 1049 20000000000000 minimum log margin (millionths), k: (494466, 600)
+1050 2599 None minimum log margin (millionths), k: (362079, 1050)
+2600 11999 None minimum log margin (millionths), k: (938874, 2600)
+tail 42 23307938 99913856 31140036 scale 10000000

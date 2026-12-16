@@ -1,0 +1,45 @@
+import Early
+import Late
+import Average
+
+/- Reference for Appendix B, in the order of its thirteen items.
+   The comparison shares definitions of the named predicates. No import
+   of AfterTails, AfterAverage, AfterScan or AllWidths. -/
+namespace E137Cert
+open JocelynWorkspace.Erdos137.WidthThree.CompleteClosure
+
+theorem Lattice.all_widths_reduced
+    (small : Lattice.Early)
+    (centres : Short.Selection)
+    (reuse : Short.OldList)
+    (retained : Lattice.ReducedFiltered)
+    (firstEstimate : ∀ start length : Nat, 500000000 < start →
+      12 ≤ length → length ≤ 28 → length ^ 3 ≤ start + length - 1 →
+      IsPowerful (block start length) →
+      Pairs.HasPair start length 8 64999999 (2 ^ 208))
+    (firstEnumeration : ∀ start length : Nat, 500000000 < start →
+      12 ≤ length → length ≤ 28 → Pairs.PairTest start length 8 64999999 (2 ^ 208))
+    (secondEstimate : ∀ start length : Nat, 1 ≤ start →
+      29 ≤ length → length ≤ 32 → length ^ 3 ≤ start + length - 1 →
+      IsPowerful (block start length) →
+      Pairs.HasPair start length 31 9000000 (2 ^ 90) ∨
+      start + length - 1 < Assembly.midcap length)
+    (secondEnumeration : ∀ start length : Nat, 1 ≤ start →
+      29 ≤ length → length ≤ 32 → Assembly.midcap length ≤ start + length - 1 →
+      Pairs.PairTest start length 31 9000000 (2 ^ 90))
+    (intermediateEstimate : ∀ start length : Nat, 1 ≤ start →
+      33 ≤ length → length ≤ 359 → length ^ 3 ≤ start + length - 1 →
+      IsPowerful (block start length) → start + length - 1 < Assembly.midcap length)
+    (severalCubes : ∀ start length : Nat, 1 ≤ start →
+      29 ≤ length → length ≤ 359 → start + length - 1 < Assembly.midcap length →
+      Assembly.Carriers start length → Hit 0 (block start length))
+    (estimates : Bands.FiniteEstimates Bands.actual)
+    (oneCube : Bands.Sieve Bands.actual)
+    (localEstimate : PrimeCost.Local)
+    (n k : Nat) (minimum : 3 ≤ k) :
+    ∃ q : Nat, Nat.Prime q ∧
+      q ∣ (∏ i ∈ Finset.Ioc n (n + k), i) ∧
+      ¬ q ^ 2 ∣ (∏ i ∈ Finset.Ioc n (n + k), i) :=
+  REFERENCE_ONLY
+
+end E137Cert

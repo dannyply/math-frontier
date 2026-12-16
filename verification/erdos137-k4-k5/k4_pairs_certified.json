@@ -1,0 +1,1431 @@
+{
+  "theorem": "Complete k=4 closure across all 6 non-k3-excluded classes {3,9,12,21,24,30} mod 36 (0 survivors)",
+  "counts": {
+    "famA_9_24": 12,
+    "famB1_3": 55,
+    "famB2_30": 4,
+    "famC1_21": 0,
+    "famC2_12": 26,
+    "total_pairs": 97,
+    "survivors": 0
+  },
+  "families": {
+    "famA": [
+      {
+        "b": 1,
+        "N": "242",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 241
+      },
+      {
+        "b": 1,
+        "N": "228167522",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 23
+      },
+      {
+        "b": 1,
+        "N": "214682365584962",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 47
+      },
+      {
+        "b": 61,
+        "N": "1496855645842794362",
+        "target": "N-1",
+        "hit_multiplicity": 1,
+        "witness_prime": 3167
+      },
+      {
+        "b": 1,
+        "N": "201994208413931878802",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 201994208413931878801
+      },
+      {
+        "b": 843,
+        "N": "37751187544696502855525574",
+        "target": "N-1",
+        "hit_multiplicity": 1,
+        "witness_prime": 13
+      },
+      {
+        "b": 13,
+        "N": "53261539248665717071305866",
+        "target": "N-1",
+        "hit_multiplicity": 1,
+        "witness_prime": 5
+      },
+      {
+        "b": 1,
+        "N": "190055946708036994535929682",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 61729
+      },
+      {
+        "b": 1,
+        "N": "8879073977749098914809658738",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 521
+      },
+      {
+        "b": 3,
+        "N": "125562190647884085305306464374",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 211
+      },
+      {
+        "b": 1,
+        "N": "178823260145496597876453234526082",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 383
+      },
+      {
+        "b": 1,
+        "N": "81627295053490267986463853396084418",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 43441
+      }
+    ],
+    "famB1": [
+      {
+        "b": 2,
+        "N": "8",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 7
+      },
+      {
+        "b": 2,
+        "N": "288",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 7
+      },
+      {
+        "b": 2,
+        "N": "9800",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 41
+      },
+      {
+        "b": 6,
+        "N": "235224",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 71
+      },
+      {
+        "b": 2,
+        "N": "332928",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 7
+      },
+      {
+        "b": 1,
+        "N": "465124",
+        "target": "(N-1)/3",
+        "hit_multiplicity": 8,
+        "witness_prime": 227
+      },
+      {
+        "b": 3,
+        "N": "1825200",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 1153
+      },
+      {
+        "b": 2,
+        "N": "11309768",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 7
+      },
+      {
+        "b": 2,
+        "N": "384199200",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 23
+      },
+      {
+        "b": 46,
+        "N": "592192224",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 7
+      },
+      {
+        "b": 2,
+        "N": "13051463048",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 7
+      },
+      {
+        "b": 6,
+        "N": "221322261600",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 2713
+      },
+      {
+        "b": 2,
+        "N": "443365544448",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 7
+      },
+      {
+        "b": 5,
+        "N": "865363202000",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 37591
+      },
+      {
+        "b": 430,
+        "N": "8192480787000",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 151
+      },
+      {
+        "b": 3,
+        "N": "13325427460800",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 13325427460799
+      },
+      {
+        "b": 2,
+        "N": "15061377048200",
+        "target": "N-1",
+        "hit_multiplicity": 8,
+        "witness_prime": 103
+      },
+      {
+        "b": 2,
+        "N": "511643454094368",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 239
+      },
+      {
+        "b": 10,
+        "N": "1558709801289000",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 1151
+      },
+      {
+        "b": 2,
+        "N": "17380816062160328",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 47
+      },
+      {
+        "b": 6,
+        "N": "208241673295152024",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 208241673295152023
+      },
+      {
+        "b": 2,
+        "N": "590436102659356800",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 41
+      },
+      {
+        "b": 46,
+        "N": "1402766523033033600",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 41
+      },
+      {
+        "b": 1,
+        "N": "1610006506595061124",
+        "target": "(N-1)/3",
+        "hit_multiplicity": 4,
+        "witness_prime": 79
+      },
+      {
+        "b": 2,
+        "N": "20057446674355970888",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 3,
+        "N": "97286307456665386800",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 23
+      },
+      {
+        "b": 14,
+        "N": "117725514040791821024",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 6291487
+      },
+      {
+        "b": 1022,
+        "N": "161461422688535037152",
+        "target": "N-1",
+        "hit_multiplicity": 1,
+        "witness_prime": 75659
+      },
+      {
+        "b": 2,
+        "N": "681362750825443653408",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 2,
+        "N": "23146276081390728245000",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 424577
+      },
+      {
+        "b": 6,
+        "N": "195934173919840627286400",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 370385962041286630031
+      },
+      {
+        "b": 2,
+        "N": "786292024016459316676608",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 5,
+        "N": "2995413885506232668808000",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 28591
+      },
+      {
+        "b": 2,
+        "N": "26710782540478226038759688",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 430,
+        "N": "268466965781489327399148000",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 953
+      },
+      {
+        "b": 1817,
+        "N": "572997580527574550955733568",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 3,
+        "N": "710268068052224243856403200",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 530641
+      },
+      {
+        "b": 2,
+        "N": "907380314352243226001152800",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 41
+      },
+      {
+        "b": 46,
+        "N": "3322829710916250618861165024",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 53719847633183
+      },
+      {
+        "b": 21,
+        "N": "9482766332091483269809558224",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 1319
+      },
+      {
+        "b": 2,
+        "N": "30824219905435791458000435528",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 6,
+        "N": "184354072372621964859224505624",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 8039
+      },
+      {
+        "b": 2,
+        "N": "1047116096470464666346013655168",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 1,
+        "N": "2130548494946799848717665989136",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 5
+      },
+      {
+        "b": 1,
+        "N": "5572961543154964861345352253124",
+        "target": "(N-1)/3",
+        "hit_multiplicity": 4,
+        "witness_prime": 13
+      },
+      {
+        "b": 10,
+        "N": "9718304978537581699085289156000",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 6449
+      },
+      {
+        "b": 2,
+        "N": "35571123060090362864306463840200",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 2297
+      },
+      {
+        "b": 7,
+        "N": "1162834202118564035131803216645888",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 31
+      },
+      {
+        "b": 2,
+        "N": "1208371067946601872720073756911648",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 3,
+        "N": "5185526531771717577687859533630000",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 80259937
+      },
+      {
+        "b": 2,
+        "N": "41049045187124373309618201271155848",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 6,
+        "N": "173458377987059327318194778265794400",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 1954367
+      },
+      {
+        "b": 2,
+        "N": "1394459165294282090654298769462387200",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 239
+      },
+      {
+        "b": 5,
+        "N": "10368483805113730400717798943564818000",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 46558679
+      },
+      {
+        "b": 2,
+        "N": "47370562574818466708936539960450008968",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      }
+    ],
+    "famB2": [
+      {
+        "b": 2,
+        "N": "9800",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 41
+      },
+      {
+        "b": 5,
+        "N": "865363202000",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 37591
+      },
+      {
+        "b": 1022,
+        "N": "161461422688535037152",
+        "target": "N-1",
+        "hit_multiplicity": 1,
+        "witness_prime": 75659
+      },
+      {
+        "b": 2,
+        "N": "44774854379271411183392",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 17
+      }
+    ],
+    "famC1": [],
+    "famC2": [
+      {
+        "b": 1,
+        "N": "242",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 241
+      },
+      {
+        "b": 1,
+        "N": "23762",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 23761
+      },
+      {
+        "b": 61,
+        "N": "453962",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 453961
+      },
+      {
+        "b": 1,
+        "N": "2328482",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 73
+      },
+      {
+        "b": 1,
+        "N": "228167522",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 23
+      },
+      {
+        "b": 1,
+        "N": "22358088722",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 22358088721
+      },
+      {
+        "b": 1,
+        "N": "2190864527282",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 23
+      },
+      {
+        "b": 1,
+        "N": "214682365584962",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 47
+      },
+      {
+        "b": 1,
+        "N": "21036680962799042",
+        "target": "N-1",
+        "hit_multiplicity": 4,
+        "witness_prime": 32063
+      },
+      {
+        "b": 61,
+        "N": "1496855645842794362",
+        "target": "N-1",
+        "hit_multiplicity": 1,
+        "witness_prime": 3167
+      },
+      {
+        "b": 1,
+        "N": "2061380051988721202",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 409
+      },
+      {
+        "b": 1,
+        "N": "201994208413931878802",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 201994208413931878801
+      },
+      {
+        "b": 1,
+        "N": "19793371044513335401442",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 599
+      },
+      {
+        "b": 1,
+        "N": "1939548368153892937462562",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 99611141951
+      },
+      {
+        "b": 13,
+        "N": "53261539248665717071305866",
+        "target": "N-1",
+        "hit_multiplicity": 1,
+        "witness_prime": 5
+      },
+      {
+        "b": 1,
+        "N": "190055946708036994535929682",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 61729
+      },
+      {
+        "b": 1,
+        "N": "18623543229019471571583646322",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 71
+      },
+      {
+        "b": 1,
+        "N": "1824917180497200177020661409922",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 23
+      },
+      {
+        "b": 61,
+        "N": "4935598919496937610939297113562",
+        "target": "N-1",
+        "hit_multiplicity": 1,
+        "witness_prime": 8543
+      },
+      {
+        "b": 1,
+        "N": "178823260145496597876453234526082",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 383
+      },
+      {
+        "b": 1,
+        "N": "17522854577078169391715396322146162",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 23
+      },
+      {
+        "b": 1,
+        "N": "1717060925293515103790232386335797842",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 8783
+      },
+      {
+        "b": 1,
+        "N": "168254447824187402002051058464586042402",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 263
+      },
+      {
+        "b": 1,
+        "N": "387911222625857143928526864875853374450",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 7
+      },
+      {
+        "b": 1,
+        "N": "16487218825845071881097213497143096357602",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 71
+      },
+      {
+        "b": 1,
+        "N": "1615579190484992856945524871661558857002642",
+        "target": "N-1",
+        "hit_multiplicity": 2,
+        "witness_prime": 73
+      }
+    ]
+  },
+  "pratt_certificates": {
+    "2": {
+      "p": 2,
+      "method": "trial_division"
+    },
+    "3": {
+      "p": 3,
+      "method": "trial_division"
+    },
+    "5": {
+      "p": 5,
+      "method": "trial_division"
+    },
+    "7": {
+      "p": 7,
+      "method": "trial_division"
+    },
+    "11": {
+      "p": 11,
+      "method": "trial_division"
+    },
+    "13": {
+      "p": 13,
+      "method": "trial_division"
+    },
+    "17": {
+      "p": 17,
+      "method": "trial_division"
+    },
+    "19": {
+      "p": 19,
+      "method": "trial_division"
+    },
+    "23": {
+      "p": 23,
+      "method": "trial_division"
+    },
+    "29": {
+      "p": 29,
+      "method": "trial_division"
+    },
+    "31": {
+      "p": 31,
+      "method": "trial_division"
+    },
+    "37": {
+      "p": 37,
+      "method": "trial_division"
+    },
+    "41": {
+      "p": 41,
+      "method": "trial_division"
+    },
+    "47": {
+      "p": 47,
+      "method": "trial_division"
+    },
+    "71": {
+      "p": 71,
+      "method": "trial_division"
+    },
+    "73": {
+      "p": 73,
+      "method": "trial_division"
+    },
+    "79": {
+      "p": 79,
+      "method": "trial_division"
+    },
+    "89": {
+      "p": 89,
+      "method": "trial_division"
+    },
+    "97": {
+      "p": 97,
+      "method": "trial_division"
+    },
+    "103": {
+      "p": 103,
+      "method": "trial_division"
+    },
+    "109": {
+      "p": 109,
+      "method": "trial_division"
+    },
+    "127": {
+      "p": 127,
+      "method": "trial_division"
+    },
+    "131": {
+      "p": 131,
+      "method": "trial_division"
+    },
+    "151": {
+      "p": 151,
+      "method": "trial_division"
+    },
+    "181": {
+      "p": 181,
+      "method": "trial_division"
+    },
+    "211": {
+      "p": 211,
+      "method": "trial_division"
+    },
+    "227": {
+      "p": 227,
+      "method": "trial_division"
+    },
+    "239": {
+      "p": 239,
+      "method": "trial_division"
+    },
+    "241": {
+      "p": 241,
+      "method": "trial_division"
+    },
+    "263": {
+      "p": 263,
+      "method": "trial_division"
+    },
+    "283": {
+      "p": 283,
+      "method": "trial_division"
+    },
+    "311": {
+      "p": 311,
+      "method": "trial_division"
+    },
+    "373": {
+      "p": 373,
+      "method": "trial_division"
+    },
+    "383": {
+      "p": 383,
+      "method": "trial_division"
+    },
+    "409": {
+      "p": 409,
+      "method": "trial_division"
+    },
+    "443": {
+      "p": 443,
+      "method": "trial_division"
+    },
+    "521": {
+      "p": 521,
+      "method": "trial_division"
+    },
+    "599": {
+      "p": 599,
+      "method": "trial_division"
+    },
+    "647": {
+      "p": 647,
+      "method": "trial_division"
+    },
+    "659": {
+      "p": 659,
+      "method": "trial_division"
+    },
+    "757": {
+      "p": 757,
+      "method": "trial_division"
+    },
+    "853": {
+      "p": 853,
+      "method": "trial_division"
+    },
+    "953": {
+      "p": 953,
+      "method": "trial_division"
+    },
+    "1151": {
+      "p": 1151,
+      "method": "trial_division"
+    },
+    "1153": {
+      "p": 1153,
+      "method": "trial_division"
+    },
+    "1163": {
+      "p": 1163,
+      "method": "trial_division"
+    },
+    "1279": {
+      "p": 1279,
+      "method": "trial_division"
+    },
+    "1319": {
+      "p": 1319,
+      "method": "trial_division"
+    },
+    "1447": {
+      "p": 1447,
+      "method": "trial_division"
+    },
+    "1901": {
+      "p": 1901,
+      "method": "trial_division"
+    },
+    "2297": {
+      "p": 2297,
+      "method": "trial_division"
+    },
+    "2713": {
+      "p": 2713,
+      "method": "trial_division"
+    },
+    "3167": {
+      "p": 3167,
+      "method": "trial_division"
+    },
+    "4597": {
+      "p": 4597,
+      "method": "trial_division"
+    },
+    "5563": {
+      "p": 5563,
+      "method": "trial_division"
+    },
+    "6449": {
+      "p": 6449,
+      "method": "trial_division"
+    },
+    "8039": {
+      "p": 8039,
+      "method": "trial_division"
+    },
+    "8543": {
+      "p": 8543,
+      "method": "trial_division"
+    },
+    "8783": {
+      "p": 8783,
+      "method": "trial_division"
+    },
+    "9173": {
+      "p": 9173,
+      "method": "trial_division"
+    },
+    "12479": {
+      "p": 12479,
+      "method": "trial_division"
+    },
+    "23761": {
+      "p": 23761,
+      "method": "trial_division"
+    },
+    "28591": {
+      "p": 28591,
+      "method": "trial_division"
+    },
+    "32063": {
+      "p": 32063,
+      "method": "trial_division"
+    },
+    "37591": {
+      "p": 37591,
+      "method": "trial_division"
+    },
+    "42409": {
+      "p": 42409,
+      "method": "trial_division"
+    },
+    "43441": {
+      "p": 43441,
+      "method": "trial_division"
+    },
+    "61729": {
+      "p": 61729,
+      "method": "trial_division"
+    },
+    "75659": {
+      "p": 75659,
+      "method": "trial_division"
+    },
+    "226013": {
+      "p": 226013,
+      "method": "trial_division"
+    },
+    "274957": {
+      "p": 274957,
+      "method": "trial_division"
+    },
+    "424577": {
+      "p": 424577,
+      "method": "trial_division"
+    },
+    "453961": {
+      "p": 453961,
+      "method": "trial_division"
+    },
+    "530641": {
+      "p": 530641,
+      "method": "trial_division"
+    },
+    "796337": {
+      "p": 796337,
+      "method": "trial_division"
+    },
+    "977183": {
+      "p": 977183,
+      "method": "trial_division"
+    },
+    "1557641": {
+      "p": 1557641,
+      "method": "pratt",
+      "z": 3,
+      "p_minus_1_factors": [
+        [
+          2,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          5563,
+          1
+        ]
+      ]
+    },
+    "1954367": {
+      "p": 1954367,
+      "method": "pratt",
+      "z": 5,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          977183,
+          1
+        ]
+      ]
+    },
+    "1984079": {
+      "p": 1984079,
+      "method": "pratt",
+      "z": 11,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          853,
+          1
+        ],
+        [
+          1163,
+          1
+        ]
+      ]
+    },
+    "2192273": {
+      "p": 2192273,
+      "method": "pratt",
+      "z": 3,
+      "p_minus_1_factors": [
+        [
+          2,
+          4
+        ],
+        [
+          181,
+          1
+        ],
+        [
+          757,
+          1
+        ]
+      ]
+    },
+    "6291487": {
+      "p": 6291487,
+      "method": "pratt",
+      "z": 5,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          263,
+          1
+        ],
+        [
+          443,
+          1
+        ]
+      ]
+    },
+    "46558679": {
+      "p": 46558679,
+      "method": "pratt",
+      "z": 13,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          103,
+          1
+        ],
+        [
+          226013,
+          1
+        ]
+      ]
+    },
+    "80259937": {
+      "p": 80259937,
+      "method": "pratt",
+      "z": 5,
+      "p_minus_1_factors": [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          127,
+          1
+        ],
+        [
+          227,
+          1
+        ]
+      ]
+    },
+    "88526929": {
+      "p": 88526929,
+      "method": "pratt",
+      "z": 23,
+      "p_minus_1_factors": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          283,
+          1
+        ]
+      ]
+    },
+    "223611847": {
+      "p": 223611847,
+      "method": "pratt",
+      "z": 3,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          2192273,
+          1
+        ]
+      ]
+    },
+    "22358088721": {
+      "p": 22358088721,
+      "method": "pratt",
+      "z": 13,
+      "p_minus_1_factors": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          97,
+          1
+        ],
+        [
+          109,
+          1
+        ]
+      ]
+    },
+    "99611141951": {
+      "p": 99611141951,
+      "method": "pratt",
+      "z": 17,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          1279,
+          1
+        ],
+        [
+          1557641,
+          1
+        ]
+      ]
+    },
+    "6662713730399": {
+      "p": 6662713730399,
+      "method": "pratt",
+      "z": 11,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          311,
+          1
+        ],
+        [
+          88526929,
+          1
+        ]
+      ]
+    },
+    "13325427460799": {
+      "p": 13325427460799,
+      "method": "pratt",
+      "z": 11,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          6662713730399,
+          1
+        ]
+      ]
+    },
+    "53719847633183": {
+      "p": 53719847633183,
+      "method": "pratt",
+      "z": 5,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          796337,
+          1
+        ],
+        [
+          1984079,
+          1
+        ]
+      ]
+    },
+    "208241673295152023": {
+      "p": 208241673295152023,
+      "method": "pratt",
+      "z": 5,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          373,
+          1
+        ],
+        [
+          647,
+          1
+        ],
+        [
+          42409,
+          1
+        ],
+        [
+          274957,
+          1
+        ]
+      ]
+    },
+    "201994208413931878801": {
+      "p": 201994208413931878801,
+      "method": "pratt",
+      "z": 7,
+      "p_minus_1_factors": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          109,
+          1
+        ],
+        [
+          131,
+          1
+        ],
+        [
+          659,
+          1
+        ],
+        [
+          1901,
+          1
+        ],
+        [
+          4597,
+          1
+        ]
+      ]
+    },
+    "370385962041286630031": {
+      "p": 370385962041286630031,
+      "method": "pratt",
+      "z": 13,
+      "p_minus_1_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          1447,
+          1
+        ],
+        [
+          9173,
+          1
+        ],
+        [
+          12479,
+          1
+        ],
+        [
+          223611847,
+          1
+        ]
+      ]
+    }
+  }
+}

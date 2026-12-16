@@ -1,0 +1,182 @@
+{
+  "axiom_reports": {
+    "E137Cert.Assembly.statement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Bands.envelope": [
+      "propext"
+    ],
+    "E137Cert.Bands.large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Coverage.at32": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Coverage.capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Coverage.enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Coverage.listed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.CubeBands.band_excludes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Decompose.entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.InfiniteTail.contradiction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.KernelFilter.all_safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.KernelFilter.filter_safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Pairs.pair_excludes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Short.initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Short.routed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.all_widths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.arithmetic_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.arithmetic_odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.conditional_all_widths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base_sha256": {
+    "Branches.lean": "17b6c0cdc2b5a4e043a1755526470940089ededa1bbcfd48d3fb6a3a6193b329",
+    "Consequences.lean": "fd5c29494f1be700cc9e72ac5fd5039e18d48aa4637d180c5548a11c018f68ca",
+    "Cutoffs.lean": "ac51e02d42a4ee603afc1bc398c5fe35ddfb94a38adfab6585f798f7077f4871",
+    "Descent.lean": "fd11a14cf234ba0ef779a62249636443dab603308bfbb596ec42260776841b7a",
+    "Endpoints.lean": "6bbe0e29275c9463abe26af085a0c7a0d42a74b77a89d02b7abcc10cda988085",
+    "Four.lean": "f1135ba05682759d833daeaea3e00a9a2577b36eb7b814144bc00b68e7155247",
+    "Lucas.lean": "4054894e7625cccb95e86e0867c0efad64741fb959c5ea0090285b724201377c",
+    "Manifest.lean": "05edaaf9cea91d221c6129ee06aad37a6d782c3a753c052f7c293f7dc4431b5f",
+    "MorePrimes.lean": "2120fb4e385adb7901103ee6e4158e24b592d558b376b225e8b622447911a1ee",
+    "Partition.lean": "ae4633bdd4b31af0ae1900c5d4111861d765758d0e47f73e70be40aa06ddb616",
+    "Primes.lean": "ff74692edcd3fcd922b7ac0727ae04974ba404bf1625019c65762463aa4f4ee7",
+    "Sectors.lean": "4acfa6a88792a5088d8526db9eb58529845ff618f2fb53882803bedc07a985ca",
+    "Soundness.lean": "0f6b003f8913d21fb030390bdacc77ec978a5e36a2720d8670e53ef8591705b2",
+    "Stopping.lean": "7004778336e7b0dbaef96a4b005fc4034b11c92d2b2e1e2935443b3e90cde049",
+    "Tail.lean": "8a503d6d95c61a65451f034ddb61d781940a4d752bae5aee4fb589a2faff427b",
+    "ThreeFactor.lean": "8b7e29a128d02e7c38e562e7feae0bb697925e6da2f48e1124f6733e0b990a62",
+    "Traversal.lean": "1c9f42a8407e440d52a86e795556332b696feb3b20ded296f8e348331c087397"
+  },
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "removed_residue_rejected": true,
+  "scope": "Conditional proof with explicit hypotheses. No search replay or statement comparison.",
+  "source_sha256": {
+    "AllWidths.lean": "8d02bdcd9dd0167b1654bd232f7c862722152cda6c8e3e523142d9347caaeb9c",
+    "Assembly.lean": "58c6191af202a7d6ea094af1ad8e7303f375fd97e8dd9a9c827a9ceabd4fb4f6",
+    "Bands.lean": "90acf333615a9b228185d7d473bf7017424d3d16686264c62baf29233a8e6790",
+    "Carriers.lean": "c6d6a53dadd71286cef41ef0247deb21cb6990156fde40d99b85ccfb1a4994bf",
+    "Coverage.lean": "92576e201f18e5a7a100adbb8162b6006bff20107c9e6d3a888f6bf2a76e0c37",
+    "CubeBands.lean": "535204ecdd5b88bf8bd1df6a4fc48cb727f52a1196ca8d17892ff5f9200c4ffa",
+    "Decompose.lean": "7cb058d9ecc584a178e804d3572e750740b183c870add9f120159633229428ac",
+    "Envelope.lean": "82e8bdf33d5a7cdd8c0457901d634a3387d196711096cf475f00c923af21e4d7",
+    "InfiniteTail.lean": "12c81b5a25f2ea5e687ef5be794fb17daea87525e4e40d068f6047983d8d1515",
+    "JocelynWorkspace/Definitions.lean": "2184f7564bebdce037dc5fcedcfc837a86e81e8b93601f40ceb5ede115d36b25",
+    "JocelynWorkspace/Erdos137/LargeWidth/BoundaryMidpointFloorLeRefine.lean": "f7e5cca1e9ce37e2f8accda17e54aa94c5918cfa49740c6a5e2b54bf9af91c76",
+    "JocelynWorkspace/Erdos137/LargeWidth/BoundaryWindowNotPowerful.lean": "4284c5e19ff6fcdc36f0ea975b1e9dca50c217cd17ccab96d8845f26df49912c",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/BandKernelCaps.lean": "8ecc21aa468a5617f4fd1b3363d7e505e0a29233bcc25fb2df2df8d3fe519553",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/BandKernelFamily.lean": "96ce44078d98ecbe1edb4d4e963430f2850db77b9fcad83cf607c8a54cc7f577",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/CardSquarefreeSupportedLePowAddDvdFibers.lean": "c786e20e0cbb9a69e8df880327a322ccc8f9413675c39c9e07a6cd7278f953b5",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/DistinctSquarefreeKernelProductLower.lean": "4f81e6d22573af29f374edb7a7aa742a4161499b9389c6c7f9eeab2140972adb",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/EnvelopeLegendrePrefixLower.lean": "3641595aedcf93c78d8478ab1dd8a6e0d99fc870ed1fb5cec8a8ba657356955b",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FiniteSquarefreeKernelProduct.lean": "247add2005fdc8c61e2317e06a5f34fffa26f21d482daedd1e5619182d5f7a6d",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FprimeBandContradictionConsumer.lean": "48dc7f51bb42a387833759ad8ba6ed3d0bd9e4aa115840c623d550fde99b7ad9",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FprimeBandCorrectionMulDvd.lean": "81ac6a96dbefd5cd3625e6ce9d0761c38167aba791c547777ecbc33a4a8f602b",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FprimeCoarseCap3ViaQuotients.lean": "2ed4d6408dc5ac0ec2d34a47d80c71fae66ad48d4cfe66f972a8524b049d7399",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FprimeCoarseCap57ViaQuotients.lean": "e1ccc58e80bafb5aadb20f0a9a11fa80e264b06e6e4bff9733179d9545ff5823",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FprimeCoarseCorrectionMulDvd.lean": "7024382279e2bf32cc5b4372fc8154a63f4305234482f37058a86db2f9f490c0",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FprimeCoarseNumericTail.lean": "efd6ad327f4a5f29297e77dd47aa7be5f094bce964204924250287503401fa58",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FprimeCoarseQuotientBudgetCore.lean": "66485d7ab617ce08b0b825aa865c4f8317a2cec9858b3dbab7145730dd90a183",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/FprimeExactBudget507999.lean": "8707f22694e1d36a2a790c6761790319e18d3f0604c4c278f855a4054252e90a",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/GprimeBudget5506.lean": "e0b43dab59896d574942c8a9a7bd14fe14c6edf0b5db87f1cfbd7fccbb0baba8",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/IocRangeKernelReindex.lean": "86c72943fe237dfc5a333f6704651b7302bc2f2d5ee8528049e25029ab305c5d",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/IocWindowFilterDvdCard.lean": "f521858e5fbecf65e7ec96450b302495d564167cccd8143e3e5b2969929ab5a3",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/KernelDistinct.lean": "50a23e8442df761d51a98c2363a27a3ceb5c95fb04beb221a163e8a56e98140c",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/KernelParity.lean": "9348bddb5d19743ddd31ef9b849af853db8dec20acac5b9f5ed92c4854e9f4fc",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/KernelProductDvd.lean": "a1e15348d9656cb36bfcbcc37fac2e62aa40c4187a1f23e70f6009a31c37aa69",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/L2EvenLargePrimeImpossibleBand.lean": "976bd7e7289b007f33aa7a3510a7fabb30a01e38e2c775eb01bbb0f2b35a3b39",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/OddValuationRowCaps.lean": "32dc00b98822ed8701eb81448434fbd3138c5de2f1df18faf9ff7eacd501b915",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/PrimeCorrectionDvd.lean": "0c66a7c749c6bdb6a212dda8ed328228ea90eaad712c758dc59c1daecee4cdda",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/RowDecomposition.lean": "7a7c9303e327679a4f80a70db486bcdbf4a57a90e7d39ccb17ca8b1921bc1889",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/SequenceStep577OfIoc900CardLe.lean": "c429bb95f79148ebf0dacd87d16185789b8d79bbe89f219f3d16ebf82941a0dd",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/Sieve900NonsquarefreeCount.lean": "d65818fe604c03ada8b1639f6cafdaf5ba5d3e164fffff07c21e9de89caf3e4e",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/SquarefreeNthThreeHalves.lean": "74beb0570a2675c3bae9d195dc4280841249a256f185725277e66c6233100b34",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/SquarefreeProductBoundFrom63.lean": "d5bfb18d8e95171b2a7cd7692dfad20ce716ee3d1dbce1ad1b5de8816c402d8a",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/SquarefreeProductThreeHalves.lean": "2890f216f77974c5948e1d6943a63bb6ff0224cc39d6c70edf8e094362cd04e7",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/SquarefreeZeroIndexBoundOf900Step.lean": "18c21c69873dbc89c7540a01246a41f219e6e5b2a7094bf46d53d1afc1f29779",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/SubcubicAllKRootReduction.lean": "ebc165014886d1fe9340ad54b643095f0f9cee3cae05df4884921d42fb076a34",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/SubcubicBand507999.lean": "a8409bd8c173a793d951fe52d3efa27f67b537a5fcea85c0000f329cd544339d",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/SubcubicBelow507.lean": "e1727ba993c26d47c027c687ef613f155e3c2f73ace8158b34746bf8c4334f70",
+    "JocelynWorkspace/Erdos137/LargeWidth/ES75/WindowDvdCount.lean": "3526a0ec91d0fa80c6aeea22c221946e44ffcb7ef2e656ed1145c4c5de653f63",
+    "JocelynWorkspace/Erdos137/LargeWidth/LowerScaleNotPowerfulOfSylvesterSupplier.lean": "53b14308d01dca2d2bc0b9df2d7403677ac1313aa915f2f40bd3d2426513661e",
+    "JocelynWorkspace/Erdos137/LargeWidth/ProductNotPowerfulOfUniqueExactPrimeForBoundary.lean": "313e2c20966a20e39a333c12db439af7a1ad38611a868daf1232c5bf59d32822",
+    "JocelynWorkspace/Erdos137/LargeWidth/StrictBandWindowFactorizationLtThree.lean": "d68bd83ca3db379564bec844a9e4dfed1e329af650df14adddc03a146307cdfe",
+    "JocelynWorkspace/Erdos137/LargeWidth/StrictQuadraticSliceWindowNotPowerful.lean": "c3a791a3bd7ae30a85c0ed373cb49549eb43b51cf91aee99413af41c102ae73e",
+    "JocelynWorkspace/Erdos137/LargeWidth/StrictSubquadraticClosure.lean": "6932663927f6e789eb3f2d89b7cb1af0efce993db10002deae5cde9ae93cb19f",
+    "JocelynWorkspace/Erdos137/LargeWidth/StrictSubquadraticWindowNotPowerfulOfCapacityGap.lean": "0abe403fd456247885d48724847a2168fd603e19e47fa283922f3ca6d87401b8",
+    "JocelynWorkspace/Erdos137/LargeWidth/SylvesterSchur.lean": "8a8435cb89319df28e5bca00db151740df0eacc062caf54404ff781e6e022662",
+    "JocelynWorkspace/Erdos137/WidthSix/SubcubicWindowNotPowerful.lean": "54b0645d813248f492c7ce227779703e9053d60a7925f28300863d75ce90e21f",
+    "JocelynWorkspace/Erdos137/WidthThree/SubcubicWindowNotPowerful.lean": "0f0b2d77a1878740b1e6db23de2a72cf9cf3b663c70d4eeb7deea8c79ed96c6c",
+    "KernelFilter.lean": "404ef6407fcbe487583fa690a4a3ddcc54a5668475f78cc03a729ce954ac82f2",
+    "Pairs.lean": "43cd914a68fbe4103d7fece6c5d5ce317af01f23c1e60a55ff352ba8c1114d55",
+    "Production.lean": "a15f93e5796bafaee66aa84dc48ba0e294b470777f8cb43e39d70d63a80bcb12",
+    "SectionTwo.lean": "96dcf78248c0108b4e8a0739e11fdd330ea52e911f627907cb79e262643940c1",
+    "Short.lean": "c0711dfc0b5c188a002a1f585b523b4539761d66689349cf5d919318932f075b",
+    "TableNine.lean": "36f42e476438fdb7a961913e45ca3b8e1d2c3b8eba90ef426d6c28f55fc5b711"
+  }
+}

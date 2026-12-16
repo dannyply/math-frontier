@@ -22,6 +22,24 @@
    "source_sha256": "2c8390ca29afb3e10ac731e7608a4821e150c6c8befe0812f0dd861408953931"
   },
   {
+   "module": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure",
+   "returncode": 0,
+   "warnings": 0,
+   "errors": 0,
+   "sorry": false,
+   "elapsed_s": 24.7,
+   "source_sha256": "e4c65429d470109a77c5a4e1106f0486b6d0f9cdfda22185d0debeb6fd04f060"
+  },
+  {
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "returncode": 0,
+   "warnings": 0,
+   "errors": 0,
+   "sorry": false,
+   "elapsed_s": 6.9,
+   "source_sha256": "37a1168c2537b49780132b3cf605901db670c14af5d9daf710d5a53ca248b628"
+  },
+  {
    "module": "JocelynWorkspace.Erdos137.WidthThree.CentralSet.SmallGapExclusion",
    "returncode": 0,
    "warnings": 0,
@@ -30,6 +48,15 @@
    "elapsed_s": null,
    "reused_completed_build": true,
    "source_sha256": "85d9d74c3b5616f9b90c6d5d6621e9b7dfc32eb818aed74c4550099215279b6e"
+  },
+  {
+   "module": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc",
+   "returncode": 0,
+   "warnings": 0,
+   "errors": 0,
+   "sorry": false,
+   "elapsed_s": 5.5,
+   "source_sha256": "03f9bed64803f3a3b004b4dc5e2ad58d9253fc5073cbd55daf266cc3f850f7ab"
   },
   {
    "module": "JocelynWorkspace.Formalization.PowerfulCounting.AllWidthFromPairAndUnion",
@@ -1847,10 +1874,9 @@
    "warnings": 0,
    "errors": 0,
    "sorry": false,
-   "elapsed_s": 12.3,
-   "reused_completed_build": false,
-   "source_sha256": "b609532950780f36af633a49719c8a88e2974615b11a39c5e34b39887fc879be"
+   "elapsed_s": 5.6,
+   "source_sha256": "601d5acd5fd9d1606db049cf5dbe2c16016258ede770c87cd4c698b67de8397a"
   }
  ],
- "execution": "Resumed interrupted verification; 129 prior successful module compilations reused after source/artifact checkpoint verification. Remaining modules executed in recovery process."
+ "execution": "The three new Erdős 137 modules and the library root were compiled with the pinned toolchain. The 184 unchanged modules use the existing local build. Their entries retain the base verification records."
 }

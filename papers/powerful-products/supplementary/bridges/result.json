@@ -1,0 +1,90 @@
+{
+  "altered_denominator_rejected": true,
+  "altered_weight_rejected": true,
+  "axiom_reports": {
+    "E137Cert.PrimeCost.averaged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.PrimeCost.factorial_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.PrimeCost.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.PrimeCost.one_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.PrimeCost.remove_peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.PrimeCost.totals": [
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Reuse.filtered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Reuse.fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Reuse.gcd_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Reuse.neighbors": [
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Reuse.reaches_old": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Reuse.sharpen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.Reuse.split_height": [
+      "propext"
+    ],
+    "E137Cert.Reuse.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E137Cert.all_widths_from_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "Conditional averaging from 44 local terms and transfer to the earlier pair list. Neither the spectral specialization nor the completeness of the lists is certified.",
+  "source_sha256": {
+    "AfterAverage.lean": "5353c9d1943678ca67586067981615bd9c8766595cc15639af55a4eff6971fcc",
+    "Average.lean": "7496a67ded57a02ec1aa78aa355f662daaf510b87719839367b547df99735f44",
+    "NormGuard.lean": "b1fb9c196b78725b13e1d3f727a7a552bf5bc9f36d7542f820641d074012759f",
+    "PrimeCost.lean": "8b57523f163a068d4e468e2bf7ce94f152b18833e5141c67b33122dbfe09c125",
+    "Reuse.lean": "38880fbeea2f1a1b04e8bdc94ed3c635968729c9ab5edff4ef68ede1edfc0caf",
+    "ReuseHeight.lean": "9287c181a5b9ea1c8e75c7453d9c46ac04dc12375b9c64674902e869821cda0d",
+    "ShiftCost.lean": "a4db8764cd7fd0354f554490c3b34691341fe69aca659063a88863d04b964d55",
+    "SplitFilter.lean": "084e1786a505a59cdbf012ee1f4bb5b4df25d0cefc5289ac64df1a7a5cf19c83"
+  },
+  "starts_receipt_sha256": "12f186ff61839f411e460158cd272af3da97d0224daa4651fc55b9682c1f88f3"
+}

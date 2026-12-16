@@ -1,0 +1,15 @@
+local10.jsonl 128 jobs 0 distinct hits 0b31f56b26afbc26ceadf304215a7fe7e3d3cc6e908fcf1bec9f3571b2310f4e
+bridge tested 93942426 4109 followups zero unresolved
+remaining 2548 [(0, 302), (1, 327), (2, 348), (3, 327), (7, 448), (8, 448), (9, 174), (11, 174)]
+0 302 11558 0.1618
+1 327 6727 0.0942
+2 348 12305 0.1723
+3 327 12082 0.1691
+7 448 21851 0.3059
+8 448 17744 0.2484
+9 174 2403 0.0336
+11 174 4572 0.064
+k 9 2374 84670 1.1854 3x 254010 3.5561
+k 10 2548 89242 1.2494 3x 267725 3.7482
+report links and 24 statuses verified
+exact report caps, analytic constants, low, CF, CRT, and direct evidence checked

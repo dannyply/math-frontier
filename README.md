@@ -8,13 +8,14 @@ reproduce known proofs, but take an open problem, find its own way in, and come
 back with something new that holds up to scrutiny?
 
 This repository is an attempt to answer that question with evidence rather than
-claims. Every result in it was obtained by running [Jocelyn](JOCELYN.md), an
+claims. It began with the results of running [Jocelyn](JOCELYN.md), an
 independently developed agentic research harness, on a mathematical problem. I
 chose the problem and set the objective of each research run; AI assistants
 turned my instructions into the run's brief, including what was already known.
-The harness did the mathematics: the ideas, the proofs and
-their formal verification. I used AI coding assistants to help write up and
-check the results; [who did what](#who-did-what) says exactly how.
+For the counting papers, the harness developed the mathematics and the
+formal proofs. In the new work on Erdős Problem #137, AI assistants outside
+the harness also contributed mathematics and code. The section on
+[who did what](#who-did-what) explains how.
 
 ## Why
 
@@ -69,8 +70,8 @@ The full checklist is in [ADMISSION.md](ADMISSION.md).
 
 **Counting powerful products of consecutive integers.** A number is *powerful*
 if every prime that divides it does so at least twice, as in 72 = 2³·3². Erdős
-asked whether a product of three or more consecutive integers can ever be
-powerful; nobody knows. This paper asks how often it can happen. For pairs of
+asked whether a product of three or more consecutive positive integers can
+ever be powerful. This paper asks how often it can happen. For pairs of
 consecutive powerful numbers it lowers the best exponent we know of from
 Reuss's 29/100 to 1/4. For products of three or more consecutive integers it gives the
 bound x^(77/320+ε), below what follows from earlier work, and the same bound
@@ -96,6 +97,24 @@ multiplicities. The counting framework becomes a tool for further discovery.
 Papers 0 and 1 are published preprints with admitted formal interfaces. [PAPERS.md](PAPERS.md) gives the scope and status of Papers 0 and 1;
 [RESULTS.md](RESULTS.md) lists the claims, assumptions and formal statements.
 
+## Conditional results
+
+**Simple prime factors of products of consecutive integers.** We give a
+conditional proof of [Erdős Problem #137](https://www.erdosproblems.com/137).
+Under the stated hypotheses, every product of three or more consecutive
+positive integers has a prime factor occurring exactly once.
+
+For a powerful product of $k\ge3$ terms, Jocelyn's arithmetic argument
+gives a lower bound of $k^3$ for the largest term. When $k\ge1050$,
+a spectral estimate puts that same term strictly below $k^3$. For shorter
+intervals we use squarefree kernels and prime cubes to reduce the problem
+to finite searches. The preprint states its external assumptions in §1 and lists the
+remaining formal premises in Appendix B.
+
+[Preprint v1.0.0](papers/powerful-products/main.pdf) ·
+[Record](registry/erdos137-small-widths.json) ·
+[Evidence and verification](verification/erdos137-small-widths/README.md)
+
 ## What is and is not claimed
 
 - The admitted formal proofs are checked by two independent kernels. A reader still has
@@ -108,14 +127,16 @@ Papers 0 and 1 are published preprints with admitted formal interfaces. [PAPERS.
 - Novelty rests on literature searches and is not certified. If you know of
   earlier work that anticipates a result here, that is exactly the kind of
   correction this repository wants.
-- These are contributions to open problems, not solutions of them.
+- The Erdős #137 result remains a [candidate](ADMISSION.md) because the
+  reduced Lean proof still assumes 13 premises, including spectral estimates
+  and the completeness of finite searches.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `RESULTS.md` | admitted results, assumptions and formal statements |
-| `PAPERS.md` | Paper 0 and standalone Paper 1 |
+| `RESULTS.md` | admitted results, candidate results and their formal assumptions |
+| `PAPERS.md` | Papers 0 and 1 and the Erdős #137 preprint |
 | `DISCOVERY.md` | how the powerful-product framework supports further results |
 | `REPRODUCIBILITY.md` | build, audit, replay and paper reproduction instructions |
 | `papers/<id>/` | manuscript source, supplied PDF and paper-specific supplementary files |
@@ -141,13 +162,12 @@ repository or a paper, see [CITATION.cff](CITATION.cff) and the
 
 ## Who did what
 
-The results and their proofs, written and formal, were produced by AI systems
-working in the Jocelyn harness. Much of the writing up and checking was done
-with AI coding assistants from several providers, which I operated outside the
-harness:
-revising the paper, the reviews of the written proofs and of the formal
-statements, the corrections that followed, and packaging the proofs for this
-repository, including the independent replay. I built the harness, chose the
+AI systems working in Jocelyn produced the counting results and the
+arithmetic arguments used in §2.2 of the Erdős preprint. I also worked with AI
+coding assistants from several providers outside the harness. They contributed
+further arguments and formal proofs to the Erdős work, implemented the
+finite searches and helped write, review and package the papers and proofs
+for independent replay. I built the harness, chose the
 problems, set the objectives of each research run, decided what is admitted
 here and take responsibility for it. [JOCELYN.md](JOCELYN.md)
 describes the harness.

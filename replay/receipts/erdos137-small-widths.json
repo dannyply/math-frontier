@@ -1,0 +1,1053 @@
+{
+ "schema": "math-frontier.replay-receipt.v1",
+ "started_utc": "2026-12-15T19:52:58+00:00",
+ "elapsed_s": 90.0,
+ "repository": {
+  "git_head": "7a5f102188e4acbe5e3fef52e0108c61eeca8937",
+  "git_tracked_dirty": false,
+  "git_tracked_changes": [],
+  "git_untracked": [],
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": {
+   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+   "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+   "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+   "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+   "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+   "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+   "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+   "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "packages_symlinked": [
+   ".lake/packages",
+   ".lake/packages/Cli",
+   ".lake/packages/LeanSearchClient",
+   ".lake/packages/Qq",
+   ".lake/packages/aesop",
+   ".lake/packages/batteries",
+   ".lake/packages/importGraph",
+   ".lake/packages/mathlib",
+   ".lake/packages/plausible",
+   ".lake/packages/proofwidgets"
+  ],
+  "dependency_mode": "local-deps",
+  "dependencies_checked_out": {
+   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+   "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+   "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+   "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+   "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+   "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+   "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+   "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "dependencies_match_manifest": true,
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "labels": [
+   "non-clean-deps"
+  ]
+ },
+ "declaration_source": "release/manifest.json",
+ "manifest_sha256": "3be8437bdf9ac8e3adc51ad32c883fc133248c388805427ad18910d5310200a3",
+ "tools": {
+  "exporter": {
+   "display_path": "<external>/lean4export",
+   "origin": "env:REPLAY_EXPORTER",
+   "source_repository": "https://github.com/leanprover/lean4export",
+   "source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+   "sha256": "f6d3227aea5b3d57dab1923db15d99c1d81853f7a6a1c9f58fd6f38ab9571384"
+  },
+  "kernel": {
+   "display_path": "<external>/nanoda_bin",
+   "origin": "env:REPLAY_NANODA",
+   "source_repository": "https://github.com/ammkrn/nanoda_lib",
+   "source_commit": "05055695879dfebb6628a67da88ceca6cd6b0421",
+   "sha256": "d6bd1d292f1036c12f89b34121a6006db3b2c321efac143d404a1af5d1df3938"
+  },
+  "comparator": {
+   "display_path": "<external>/replay-comparator",
+   "origin": "env:REPLAY_COMPARATOR",
+   "source_repository": "https://github.com/leanprover/comparator",
+   "source_commit": "575674928e239f5bc452aab72d1dd7b0f1326494",
+   "sha256": "01df717056c9efc5107c42a8cf36d5f17a89b1e7c3dd780990b6dc13769bb2ba"
+  }
+ },
+ "driver": {
+  "path": "replay/replay.py",
+  "sha256": "8cf1e5fddd9ce29acd35fe1f2bb53486b6af05d8d868186bf30fc73fe9c84dad",
+  "reference_cache_helper_sha256": "076cf0414d00a7f655fc555a1eafb5419a8c2f15c7eba21c4c4268b11a30b39a",
+  "audit_script_sha256": "89284ee30be5703f5184338e8d6ff764d14203b3d7579c5a13d84baea0d37ec1",
+  "export_roots": [
+   "Nat",
+   "String",
+   "String.mk",
+   "Char",
+   "Quot",
+   "Quot.mk",
+   "Quot.lift",
+   "Quot.ind",
+   "propext",
+   "Quot.sound",
+   "Classical.choice",
+   "Nat.add",
+   "Nat.sub",
+   "Nat.mul",
+   "Nat.pow",
+   "Nat.gcd",
+   "Nat.div",
+   "Nat.mod",
+   "Nat.beq",
+   "Nat.ble",
+   "Nat.land",
+   "Nat.lor",
+   "Nat.xor",
+   "Nat.shiftLeft",
+   "Nat.shiftRight",
+   "String.ofList",
+   "Char.ofNat",
+   "List",
+   "eagerReduce"
+  ],
+  "standard_axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "statement_mode": "streaming",
+  "l1_batch_size": 0,
+  "max_export_mib": 1024,
+  "proof_verdicts_reused": false,
+  "argv": [
+   "--skip-build",
+   "--local-deps",
+   "--jobs",
+   "1",
+   "--nanoda-threads",
+   "1",
+   "--min-free-gib",
+   "1",
+   "--max-export-mib",
+   "1024",
+   "--receipt-dir",
+   "<receipts>",
+   "--receipt-name",
+   "erdos137-small-widths.json",
+   "--statements",
+   "replay/statements/erdos137-small-widths/Statements.lean",
+   "--only",
+   "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+   "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+   "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+   "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+   "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+   "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+   "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+  ],
+  "host": "Darwin-arm64",
+  "min_free_disk_gib_seen": 6.37
+ },
+ "build": null,
+ "lean_audit_elapsed_s": 42.8,
+ "passes": {
+  "standard": {
+   "declarations": 7,
+   "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "elapsed_s": 8.8
+  },
+  "named_native": {
+   "declarations": 0,
+   "status": "not_applicable_no_native_decide_declarations",
+   "elapsed_s": 0.0
+  },
+  "comparator": {
+   "statement_files": 1,
+   "theorems": 7,
+   "files_failed_to_compile": [],
+   "statement_files_failed": [],
+   "mode": "streaming",
+   "comparison_occurrences": 7,
+   "elapsed_s": 30.3
+  }
+ },
+ "counts": {
+  "declarations": 7,
+  "duplicates_in_source": [],
+  "L1_standard_axioms_only": 7,
+  "L2_named_native_axioms": 0,
+  "rejected_other_axioms": 0,
+  "manifest_mismatches": {},
+  "nanoda_pass_standard_only": 7,
+  "nanoda_pass_with_named_native_axioms": 0,
+  "nanoda_standard_only_rejected_native_as_expected": 0,
+  "failures": [],
+  "distinct_native_axioms": 0,
+  "nanoda_runs": 1,
+  "nanoda_checked_declarations_total": 9005,
+  "nanoda_distinct_declarations_checked": 9005,
+  "export_bytes_total": 84543660,
+  "export_bytes_max": 42271830,
+  "comparator": {
+   "match": 7
+  },
+  "comparator_failures": [],
+  "comparator_statements_without_release_declaration": [],
+  "comparator_statement_files_failed": []
+ },
+ "declarations": [
+  {
+   "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+   "module": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure",
+   "kind": "theorem",
+   "evidence_level": "L1",
+   "manifest_evidence_level": "finite_certificate",
+   "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lean_axioms_raw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "native_axioms_raw": [],
+   "other_axioms": [],
+   "statement_sha256": "9e041c2c3d5853dad9c1cd0af2edee26d5fdd23188c22be52084ebc5a9267208",
+   "statement_pp_sha256": "f22e5f43ffd7d0b5207473d79ab17773393177f6d38d76a9aca4a3e8ac2f1e05",
+   "manifest_check": {
+    "ok": true,
+    "mismatches": []
+   },
+   "nanoda_standard": {
+    "status": "pass",
+    "run": "standard-combined"
+   },
+   "nanoda_native": {
+    "status": "not_applicable"
+   },
+   "comparator_comparisons": [
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+     "returncode": 0,
+     "elapsed_s": 1.22,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded"
+     }
+    }
+   ],
+   "comparator": {
+    "returncode": 0,
+    "elapsed_s": 1.22,
+    "status": "match",
+    "diagnostics": {
+     "axiom_audit": true,
+     "builtin_kernel_replay": false,
+     "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+     "declarations": 9005,
+     "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+     "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+     "lean_version": "4.33.1",
+     "proof_accepted": false,
+     "schema": "jocelyn.comparator-diagnostics.v1",
+     "statement_comparison": true,
+     "theorem_name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded"
+    }
+   }
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+   "module": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure",
+   "kind": "theorem",
+   "evidence_level": "L1",
+   "manifest_evidence_level": "conditional",
+   "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lean_axioms_raw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "native_axioms_raw": [],
+   "other_axioms": [],
+   "statement_sha256": "d358af8c240246abdbb2aeeed4da27739b02767f495a79abaa743cbbdfc3122c",
+   "statement_pp_sha256": "b9e40c843a5da1fb5d8e0e46801d36ae9c7d39597668b67a6f9491a41bc84351",
+   "manifest_check": {
+    "ok": true,
+    "mismatches": []
+   },
+   "nanoda_standard": {
+    "status": "pass",
+    "run": "standard-combined"
+   },
+   "nanoda_native": {
+    "status": "not_applicable"
+   },
+   "comparator_comparisons": [
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+     "returncode": 0,
+     "elapsed_s": 1.33,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed"
+     }
+    }
+   ],
+   "comparator": {
+    "returncode": 0,
+    "elapsed_s": 1.33,
+    "status": "match",
+    "diagnostics": {
+     "axiom_audit": true,
+     "builtin_kernel_replay": false,
+     "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+     "declarations": 9005,
+     "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+     "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+     "lean_version": "4.33.1",
+     "proof_accepted": false,
+     "schema": "jocelyn.comparator-diagnostics.v1",
+     "statement_comparison": true,
+     "theorem_name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed"
+    }
+   }
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "kind": "theorem",
+   "evidence_level": "L1",
+   "manifest_evidence_level": "lean_nanoda_standard",
+   "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lean_axioms_raw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "native_axioms_raw": [],
+   "other_axioms": [],
+   "statement_sha256": "6d70166a94cb15e0d2502971b0fc851fba2f6ca0061ea247fb9243fd0bd8377d",
+   "statement_pp_sha256": "47eeb127c13c9cf344bfa755a1cec5ec61084e907f15c3b59cb72f0aa37de641",
+   "manifest_check": {
+    "ok": true,
+    "mismatches": []
+   },
+   "nanoda_standard": {
+    "status": "pass",
+    "run": "standard-combined"
+   },
+   "nanoda_native": {
+    "status": "not_applicable"
+   },
+   "comparator_comparisons": [
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+     "returncode": 0,
+     "elapsed_s": 1.18,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36"
+     }
+    }
+   ],
+   "comparator": {
+    "returncode": 0,
+    "elapsed_s": 1.18,
+    "status": "match",
+    "diagnostics": {
+     "axiom_audit": true,
+     "builtin_kernel_replay": false,
+     "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+     "declarations": 9005,
+     "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+     "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+     "lean_version": "4.33.1",
+     "proof_accepted": false,
+     "schema": "jocelyn.comparator-diagnostics.v1",
+     "statement_comparison": true,
+     "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36"
+    }
+   }
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "kind": "theorem",
+   "evidence_level": "L1",
+   "manifest_evidence_level": "conditional",
+   "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lean_axioms_raw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "native_axioms_raw": [],
+   "other_axioms": [],
+   "statement_sha256": "c820b3665d3776ee12b70f0c5b95c76118524fb2cac6ef2f446e89d2bc255872",
+   "statement_pp_sha256": "aad814a2412e0c2342d59e9382c72dab6b9244a94597d1855974edef477b80f5",
+   "manifest_check": {
+    "ok": true,
+    "mismatches": []
+   },
+   "nanoda_standard": {
+    "status": "pass",
+    "run": "standard-combined"
+   },
+   "nanoda_native": {
+    "status": "not_applicable"
+   },
+   "comparator_comparisons": [
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+     "returncode": 0,
+     "elapsed_s": 1.2,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed"
+     }
+    }
+   ],
+   "comparator": {
+    "returncode": 0,
+    "elapsed_s": 1.2,
+    "status": "match",
+    "diagnostics": {
+     "axiom_audit": true,
+     "builtin_kernel_replay": false,
+     "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+     "declarations": 9005,
+     "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+     "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+     "lean_version": "4.33.1",
+     "proof_accepted": false,
+     "schema": "jocelyn.comparator-diagnostics.v1",
+     "statement_comparison": true,
+     "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed"
+    }
+   }
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "kind": "theorem",
+   "evidence_level": "L1",
+   "manifest_evidence_level": "lean_nanoda_standard",
+   "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lean_axioms_raw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "native_axioms_raw": [],
+   "other_axioms": [],
+   "statement_sha256": "65bddcc7c095db0867eb2aff1a955b16848557ebe0491206613a8ffa8e9c605d",
+   "statement_pp_sha256": "5ad43b9da9d8e033b2f8b73a417ea2a4827a5f8430da469a1175bd3f0fd860cc",
+   "manifest_check": {
+    "ok": true,
+    "mismatches": []
+   },
+   "nanoda_standard": {
+    "status": "pass",
+    "run": "standard-combined"
+   },
+   "nanoda_native": {
+    "status": "not_applicable"
+   },
+   "comparator_comparisons": [
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+     "returncode": 0,
+     "elapsed_s": 1.2,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5"
+     }
+    }
+   ],
+   "comparator": {
+    "returncode": 0,
+    "elapsed_s": 1.2,
+    "status": "match",
+    "diagnostics": {
+     "axiom_audit": true,
+     "builtin_kernel_replay": false,
+     "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+     "declarations": 9005,
+     "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+     "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+     "lean_version": "4.33.1",
+     "proof_accepted": false,
+     "schema": "jocelyn.comparator-diagnostics.v1",
+     "statement_comparison": true,
+     "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5"
+    }
+   }
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+   "module": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure",
+   "kind": "theorem",
+   "evidence_level": "L1",
+   "manifest_evidence_level": "conditional",
+   "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lean_axioms_raw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "native_axioms_raw": [],
+   "other_axioms": [],
+   "statement_sha256": "a8c76ccf17128ce8a66a1b715d9443beee3984eba287cb6427a4771da59852c9",
+   "statement_pp_sha256": "e794dc30d270e74dc12d0c1ac98381e9b5ad81bff93fe0f459cfd8edd87841da",
+   "manifest_check": {
+    "ok": true,
+    "mismatches": []
+   },
+   "nanoda_standard": {
+    "status": "pass",
+    "run": "standard-combined"
+   },
+   "nanoda_native": {
+    "status": "not_applicable"
+   },
+   "comparator_comparisons": [
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+     "returncode": 0,
+     "elapsed_s": 1.2,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed"
+     }
+    }
+   ],
+   "comparator": {
+    "returncode": 0,
+    "elapsed_s": 1.2,
+    "status": "match",
+    "diagnostics": {
+     "axiom_audit": true,
+     "builtin_kernel_replay": false,
+     "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+     "declarations": 9005,
+     "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+     "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+     "lean_version": "4.33.1",
+     "proof_accepted": false,
+     "schema": "jocelyn.comparator-diagnostics.v1",
+     "statement_comparison": true,
+     "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed"
+    }
+   }
+  },
+  {
+   "name": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed",
+   "module": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc",
+   "kind": "theorem",
+   "evidence_level": "L1",
+   "manifest_evidence_level": "conditional",
+   "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lean_axioms_raw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "native_axioms_raw": [],
+   "other_axioms": [],
+   "statement_sha256": "8896510dbc0b61f22e8297a8a0d8a642f303fa07e4c40f63523322f73cba4351",
+   "statement_pp_sha256": "3a67395a1440d15fd53ed7aab8aa9f845ed3794e7a5d212fdb92587a0d654e4b",
+   "manifest_check": {
+    "ok": true,
+    "mismatches": []
+   },
+   "nanoda_standard": {
+    "status": "pass",
+    "run": "standard-combined"
+   },
+   "nanoda_native": {
+    "status": "not_applicable"
+   },
+   "comparator_comparisons": [
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed",
+     "returncode": 0,
+     "elapsed_s": 1.24,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+     }
+    }
+   ],
+   "comparator": {
+    "returncode": 0,
+    "elapsed_s": 1.24,
+    "status": "match",
+    "diagnostics": {
+     "axiom_audit": true,
+     "builtin_kernel_replay": false,
+     "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+     "declarations": 9005,
+     "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+     "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+     "lean_version": "4.33.1",
+     "proof_accepted": false,
+     "schema": "jocelyn.comparator-diagnostics.v1",
+     "statement_comparison": true,
+     "theorem_name": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+    }
+   }
+  }
+ ],
+ "runs": [
+  {
+   "label": "standard-combined",
+   "declarations": [
+    "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+    "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+    "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+   ],
+   "export": {
+    "label": "standard-combined",
+    "module": "JocelynWorkspace",
+    "roots": [
+     "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+     "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+     "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+    ],
+    "returncode": 0,
+    "elapsed_s": 6.52,
+    "stderr_tail": "",
+    "path": "<work>/standard-combined.ndjson",
+    "max_export_bytes": 1073741824,
+    "sha256": "ce0102e40743d13fc415a213176dfbf1db5a1c3b15993cdfeb2a53c6dc15883a",
+    "bytes": 42271830,
+    "lines": 819523,
+    "declarations": 9005,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "meta": {
+     "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+     },
+     "format": {
+      "version": "3.1.0"
+     },
+     "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+     }
+    },
+    "deleted_after_check": true
+   },
+   "export_axioms_outside_permitted": [],
+   "nanoda": {
+    "label": "standard-combined",
+    "status": "pass",
+    "returncode": 0,
+    "checked_declarations": 9005,
+    "permitted_axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "num_threads": 1,
+    "stack_bytes": 66060288,
+    "elapsed_s": 1.73,
+    "stdout_tail": "Checked 9005 declarations with no errors\n",
+    "stderr_tail": "",
+    "config_sha256": "db830a180ddeff4dead3e85751fa1631624f3e4ef02c330fb0a3fa22ff5df8f0"
+   }
+  },
+  {
+   "label": "comparator-candidates-0",
+   "declarations": [
+    "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+    "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+    "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+   ],
+   "export": {
+    "label": "comparator-candidates-0",
+    "module": "JocelynWorkspace",
+    "roots": [
+     "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+     "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+     "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+    ],
+    "returncode": 0,
+    "elapsed_s": 9.75,
+    "stderr_tail": "",
+    "path": "<work>/comparator-candidates-0.ndjson",
+    "max_export_bytes": 1073741824,
+    "sha256": "ce0102e40743d13fc415a213176dfbf1db5a1c3b15993cdfeb2a53c6dc15883a",
+    "bytes": 42271830,
+    "lines": 819523,
+    "declarations": 9005,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "meta": {
+     "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+     },
+     "format": {
+      "version": "3.1.0"
+     },
+     "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+     }
+    },
+    "deleted_after_check": true
+   }
+  }
+ ],
+ "statements": [
+  {
+   "file": "replay/statements/erdos137-small-widths/Statements.lean",
+   "sha256": "be1439d8079067687c78eaf43a35874e538daaf8cfda7ad096593387d6505817",
+   "theorems": [
+    "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+    "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+    "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+    "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+   ],
+   "compile_returncode": 0,
+   "compile_elapsed_s": 6.9,
+   "compile_output_tail": "<work>/statements-0/ReplayStatements0.lean:89:8: warning: declaration uses `sorry`\n<work>/statements-0/ReplayStatements0.lean:92:8: warning: declaration uses `sorry`\n<work>/statements-0/ReplayStatements0.lean:104:8: warning: declaration uses `sorry`\n<work>/statements-0/ReplayStatements0.lean:115:8: warning: declaration uses `sorry`\n<work>/statements-0/ReplayStatements0.lean:120:8: warning: declaration uses `sorry`\n<work>/statements-0/ReplayStatements0.lean:124:8: warning: declaration uses `sorry`\n<work>/statements-0/ReplayStatements0.lean:153:8: warning: declaration uses `sorry`\n",
+   "reference_export": {
+    "label": "reference-statements-0",
+    "module": "ReplayStatements0",
+    "roots": [
+     "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+     "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+     "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+     "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+    ],
+    "returncode": 0,
+    "elapsed_s": 4.3,
+    "stderr_tail": "",
+    "path": "<work>/reference-statements-0.ndjson",
+    "max_export_bytes": 1073741824,
+    "sha256": "4d0c5a5ce0b1734c8fb5a1752c4a2fc257abeed44228f1ad195781d091fb1ebf",
+    "bytes": 9898738,
+    "lines": 190363,
+    "declarations": 2946,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "meta": {
+     "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+     },
+     "format": {
+      "version": "3.1.0"
+     },
+     "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+     }
+    },
+    "deleted_after_check": true
+   },
+   "comparisons": [
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded",
+     "returncode": 0,
+     "elapsed_s": 1.22,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.all_54_certified_pairs_excluded"
+     }
+    },
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed",
+     "returncode": 0,
+     "elapsed_s": 1.33,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.WidthThree.CompleteClosure.erdos137_width_three_closed"
+     }
+    },
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36",
+     "returncode": 0,
+     "elapsed_s": 1.18,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.width_four_reduces_to_six_classes_mod_36"
+     }
+    },
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed",
+     "returncode": 0,
+     "elapsed_s": 1.2,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_four_closed"
+     }
+    },
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5",
+     "returncode": 0,
+     "elapsed_s": 1.2,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.k4_implies_k5"
+     }
+    },
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed",
+     "returncode": 0,
+     "elapsed_s": 1.2,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.FixedWidth.WidthFourFiveClosure.erdos137_width_five_closed"
+     }
+    },
+    {
+     "file": "replay/statements/erdos137-small-widths/Statements.lean",
+     "statement_file_index": 0,
+     "name": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed",
+     "returncode": 0,
+     "elapsed_s": 1.24,
+     "status": "match",
+     "diagnostics": {
+      "axiom_audit": true,
+      "builtin_kernel_replay": false,
+      "comparator_source_commit": "14b5039e0b6a5171afa160920984e521817d4138",
+      "declarations": 9005,
+      "export_parser_source_commit": "411dce7db58a3afc60ecab2d211acd1042b593dc",
+      "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_version": "4.33.1",
+      "proof_accepted": false,
+      "schema": "jocelyn.comparator-diagnostics.v1",
+      "statement_comparison": true,
+      "theorem_name": "JocelynWorkspace.Erdos137.LargeWidth.AllLargeKFromAbc.erdos137_all_large_k_closed"
+     }
+    }
+   ],
+   "stream_scratch_removed": true
+  }
+ ],
+ "reference_cache": null
+}
